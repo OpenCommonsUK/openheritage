@@ -506,7 +506,10 @@ Then read the description as a stranger would. Take out what only you would unde
    Tokens: 1,580,000
    ```
 
-   - `Agent` is the program that you run in, `Model` is the name of the model without its version, and `Version` is the version alone. Take them from what your program tells you about itself, or ask the person. Never guess: leave a line empty if you don't know.
+   - `Agent` is the program that you run in, `Model` is the name of the model without its version, and `Version` is the full version alone.
+   - **Check each model's full version** in the session details or usage report of the agent that ran it. Keep every digit, including trailing zeros. A short name on screen can leave out part of the version.
+   - In Codex, look for the `model` field of the thread that did the work. For example, a model ID beginning with `gpt-6.3-` gives `Agent: Codex`, `Model: GPT` and `Version: 6.3`.
+   - If you only have a short name, ask the person for the full version. Report only what you can verify and leave unknown fields empty. Never guess a decimal or copy a version from an example.
    - If more than one model did a real part of the work, such as one that drew and another that corrected, give each a `Model:` line with its own `Version:` line under it. Put the one that drew the most first.
    - A model belongs to the agent above it. If a model ran in another program, such as GPT in Codex on work that you went on with in Claude Code, give that program an `Agent:` line of its own, with its models under it.
    - If a person made it without AI, write `By hand` instead of these lines.

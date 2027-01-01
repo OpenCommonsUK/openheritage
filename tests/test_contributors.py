@@ -159,6 +159,21 @@ def test_the_models_agents_and_tokens_are_added_up(merge, tmp_path):
     assert {"by_hand": True, "people": 1, "changes": 1} in rest
 
 
+def test_a_version_can_be_corrected_for_a_change_without_a_place(merge, tmp_path):
+    short = built("Agent: Codex", "Model: GPT", "Version: 6")
+    merge("maker", body=short)
+    merge("maker", "castle", body=built("Agent: Codex", "Model: GPT", "Version: 6.3"))
+    merge("maker", body=short)
+    full = {"model": "GPT", "version": "6.3"}
+    corrections = {"format": 1, "other_pulls": {"1": {"agent": "Codex", "models": [full]}}, "places": {}}
+    assert problems(corrections, "history") == []
+    (tmp_path / "history.json").write_text(json.dumps(corrections))
+    (maker,), _ = listed()
+    assert maker["models"] == [{**full, "changes": 2}, {"model": "GPT", "version": "6", "changes": 1}]
+    (codex,) = json.loads(c.contributors()[0])["agents"]
+    assert codex["models"][0] == {**full, "changes": 2, "places_added": maker["places_added"]}
+
+
 def test_the_total_for_somebodys_earlier_changes_is_used_in_place_of_what_they_say(merge, tmp_path):
     merge("maker", body=built(*OPUS, "Tokens: 1,000"))
     merge("maker", body="Nothing about it")
