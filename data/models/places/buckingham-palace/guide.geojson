@@ -61,7 +61,7 @@
           "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
           "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
         },
-        "view": {"from": [-0.14021445, 51.5024927], "to": [-0.1421, 51.5012]}
+        "view": {"from": [-0.14021445, 51.5024927], "to": [-0.1421, 51.5012], "to_height": 11}
       }
     },
     {
@@ -92,7 +92,7 @@
         "description": "The garden front, with its curved bay, looks over the lawn where thousands of guests come for garden parties.",
         "how": "This is a guess at the spot where [the garden front](commons-113624932) was photographed.",
         "evidence": {"position": {"basis": "guess", "sources": ["wikimedia-commons"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
-        "view": {"from": [-0.1446, 51.5003], "to": [-0.1431, 51.50075]}
+        "view": {"from": [-0.1446, 51.5003], "to": [-0.1431, 51.50075], "to_height": 11}
       }
     }
   ]
