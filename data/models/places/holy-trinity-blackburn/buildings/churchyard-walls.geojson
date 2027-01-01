@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "churchyard-walls",
+  "geometry": {"type": "Point", "coordinates": [-2.47464885, 53.75099292]},
+  "properties": {
+    "name": "Churchyard walls",
+    "barrier": "retaining_wall",
+    "ele": 126.61,
+    "how": "Placed and measured from the laser survey. The side to the street, with its gate piers, is drawn from a photograph of 2024. The other sides are plain walls, because no open photograph shows them.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The sides away from the street, which may be railings in places"}
+    }
+  },
+  "model": {"file": "churchyard-walls.scad", "turn": 42.12}
+}
