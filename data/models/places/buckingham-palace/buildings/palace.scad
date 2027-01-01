@@ -43,7 +43,8 @@ module shaft(x,y,z,h,r,m) translate([x,y,z]) {
 module balcony(w,out) {
   block(edge,0,-out,ledge-0.52,w,out+0.2,0.55);
   block(edge,0,-out,ledge+0.87,w,0.32,0.18);
-  block("balustrade",0,-out,ledge,w,0.21,0.95);
+  count = floor(w/0.71);
+  for(i=[1:count-1]) block("ashlar",-w/2+i*w/count,-out,ledge,0.215,0.21,0.95);
   for(s=[-1,1]) block(white,s*(w/2-0.15),-out,ledge,0.3,out+0.1,1);
 }
 
