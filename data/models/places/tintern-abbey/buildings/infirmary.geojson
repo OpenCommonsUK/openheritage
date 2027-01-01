@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "infirmary",
+  "geometry": {"type": "Point", "coordinates": [-2.67626092, 51.69713692]},
+  "properties": {
+    "name": "Infirmary",
+    "ele": 9.33,
+    "how": "Every wall was fitted to the [laser survey](welsh-lidar), and its broken top follows the heights that were measured. What the low walls look like is from photographs of [the infirmary cloister](commons-7444457) and [the hall](commons-7444529).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Where the low walls are broken by doorways, which the survey is too coarse to show"
+      },
+      "description": {"basis": "recorded", "sources": ["cadw-list", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "group": "Buildings",
+    "start_date": "128X~",
+    "description": "Monks who were old or ill were looked after here, in a long hall with beds in its side aisles. In the 1400s the aisles were divided into small rooms, each with its own fireplace. A covered walk joined the hall to the church. Only the foot of the walls is left, and what stood on it isn't known for certain.",
+    "photos": ["commons-7444529", "commons-7444457", "commons-72241034", "commons-7444381"],
+    "view": {"center": [-2.67623317, 51.69713182], "zoom": 18.6, "pitch": 52, "bearing": -122}
+  },
+  "model": {"file": "infirmary.scad", "turn": -17}
+}

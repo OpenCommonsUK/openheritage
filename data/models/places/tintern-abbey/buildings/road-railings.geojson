@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "road-railings",
+  "geometry": {"type": "Point", "coordinates": [-2.67786178, 51.69689684]},
+  "properties": {
+    "name": "Railings along the road",
+    "osm": "w990911287",
+    "ele": 12.72,
+    "how": "OpenStreetMap has a wall here, but [photographs of the west front](commons-151410279) show railings on a low kerb.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-151410279"]
+  },
+  "model": {"file": "road-railings.scad", "turn": 0}
+}

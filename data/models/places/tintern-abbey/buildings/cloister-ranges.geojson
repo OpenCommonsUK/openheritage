@@ -1,0 +1,39 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cloister-ranges",
+  "geometry": {"type": "Point", "coordinates": [-2.67718994, 51.69721382]},
+  "properties": {
+    "name": "Cloister buildings",
+    "ele": 11.35,
+    "how": "Every wall was fitted to the [laser survey](welsh-lidar), and its broken top follows the heights that were measured. The [refectory's windows and blind arches](commons-82605438), [the pillars of the day room](commons-7444627), [the warming house](commons-72231773) and [the refectory seen from inside](commons-7444828) are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Most doors and small windows, and the undersides of the vaulted rooms. The low kerbs of the cloister walk are left out. The rest is from [photographs](commons-123463033)"
+      },
+      "description": {"basis": "recorded", "sources": ["cadw-list"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "group": "Buildings",
+    "start_date": "12XX",
+    "description": "The monks lived round a square court on the north side of the church. On its east side are the chapter house, where they met each morning, and their day room, with a row of pillars down the middle. The dining hall on the north side still has some of its tall windows. Next to it is the warming house, where a fire was kept in winter. The lay brothers, who did much of the farm work, had the west side. Most of it was built in the 1200s.",
+    "photos": [
+      "commons-82605438",
+      "commons-7444828",
+      "commons-123463033",
+      "commons-7444627",
+      "commons-72231773",
+      "commons-82660600",
+      "commons-93781756",
+      "commons-7444850",
+      "commons-72236828"
+    ],
+    "view": {"center": [-2.67706253, 51.69722792], "zoom": 18.5, "pitch": 56, "bearing": 150}
+  },
+  "model": {"file": "cloister-ranges.scad", "turn": -17}
+}
