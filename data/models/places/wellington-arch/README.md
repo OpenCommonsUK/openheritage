@@ -20,6 +20,12 @@ These are in [guide.geojson](guide.geojson).
 
 - Hyde Park Corner (`arch-forecourt`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From Hyde Park Corner (`from-hyde-park-corner`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.
