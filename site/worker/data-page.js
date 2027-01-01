@@ -153,6 +153,7 @@ ${table(
 
 ${heading('place')}
 <p>Add <code>.json</code> to the address of a place, building, garden, walk, nation, county, organisation or tag to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>
+<p>For nearly every place in England, <code>laser_survey</code> in that file has the addresses of our copy of the open laser survey (lidar) of it and what is around it, as heights and as points.</p>
 ${
   place
     ? `<p>A place with a 3D model has more files.</p>

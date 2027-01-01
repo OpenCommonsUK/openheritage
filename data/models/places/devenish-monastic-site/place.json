@@ -14,6 +14,16 @@
     "winter": "S2B_29UNA_20260109_1_L2A"
   },
   "ground_photo": {"box": [622225, 846835, 622455, 847010], "source": "devenish-scan"},
-  "guide": ["round-tower", "st-marys-priory", "st-molaises-house", "teampull-mor", "high-cross", "graveyard", "museum"],
+  "guide": [
+    "round-tower",
+    "st-marys-priory",
+    "st-molaises-house",
+    "teampull-mor",
+    "high-cross",
+    "graveyard",
+    "museum",
+    "the-round-tower-from-the-path",
+    "across-the-island"
+  ],
   "water": "r12552"
 }

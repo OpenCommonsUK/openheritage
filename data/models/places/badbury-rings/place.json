@@ -13,5 +13,5 @@
   },
   "sun": {"azimuth": 218, "altitude": 40},
   "view": {"center": [-2.05233161, 50.82642751], "zoom": 16.1, "pitch": 48, "bearing": -25},
-  "guide": ["ramparts", "west-entrance", "south-ditch", "toposcope", "trig-point"]
+  "guide": ["ramparts", "west-entrance", "south-ditch", "toposcope", "trig-point", "the-west-entrance", "along-the-ramparts"]
 }

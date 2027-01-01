@@ -52,6 +52,40 @@
         "label_height": 2,
         "view": {"center": [-2.71683442, 51.81210869], "zoom": 20, "pitch": 50, "bearing": -30}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-parade-ground",
+      "geometry": {"type": "Point", "coordinates": [-2.7164, 51.81256]},
+      "properties": {
+        "name": "From the parade ground",
+        "group": "Viewpoints",
+        "photos": ["commons-123966542"],
+        "description": "What is left of the castle stands on one side of the square. King Henry V was born here in 1386 or 1387.",
+        "how": "The spot is close to where [the ruins](commons-123966542) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.7164, 51.81256], "to": [-2.71705, 51.81245]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-memorial-garden",
+      "geometry": {"type": "Point", "coordinates": [-2.71692, 51.81205]},
+      "properties": {
+        "name": "From the memorial garden",
+        "group": "Viewpoints",
+        "photos": ["commons-156139626"],
+        "description": "The garden below the castle has a good view of the broken walls of the great tower and the hall.",
+        "how": "The spot is close to where [the ruins above the garden](commons-156139626) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.71692, 51.81205], "to": [-2.71705, 51.8124]}
+      }
     }
   ]
 }

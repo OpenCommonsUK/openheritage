@@ -84,7 +84,9 @@
     "toll-house",
     "hedsor-church",
     "feathers-pub",
-    "lord-bostons-folly"
+    "lord-bostons-folly",
+    "the-parterre-from-the-terrace",
+    "the-house-from-the-far-end"
   ],
   "planting": [{"osm": ["w845366828"], "plant": "holm-oak", "taller_than": 4}, {"osm": ["w223169167"], "within": 5, "plant": "yew", "taller_than": 3}]
 }

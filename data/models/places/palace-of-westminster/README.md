@@ -14,4 +14,10 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Westminster Bridge | [westminster-bridge](buildings/westminster-bridge.geojson) | [w1254907848](https://www.openstreetmap.org/way/1254907848), [w920237507](https://www.openstreetmap.org/way/920237507), [w920237508](https://www.openstreetmap.org/way/920237508), [w216998718](https://www.openstreetmap.org/way/216998718), [w369912041](https://www.openstreetmap.org/way/369912041), [w369912042](https://www.openstreetmap.org/way/369912042), [w369912043](https://www.openstreetmap.org/way/369912043), [w369912044](https://www.openstreetmap.org/way/369912044), [w369912045](https://www.openstreetmap.org/way/369912045), [w369912046](https://www.openstreetmap.org/way/369912046) |
 | Westminster Hall | [westminster-hall](buildings/westminster-hall.geojson) | [w367642704](https://www.openstreetmap.org/way/367642704), [w367642724](https://www.openstreetmap.org/way/367642724), [NHLE 1226284](https://historicengland.org.uk/listing/the-list/list-entry/1226284), [Q114004148](https://www.wikidata.org/wiki/Q114004148) |
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From the Albert Embankment (`from-the-albert-embankment`)
+
 Another 191 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

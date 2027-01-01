@@ -34,6 +34,13 @@ These are in [guide.geojson](guide.geojson).
 - Upper Garden (`upper-garden`)
 - Trees behind the east wall (`east-wood`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From the upper terrace (`from-the-upper-terrace`)
+- From the south-west corner (`from-the-south-west-corner`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.

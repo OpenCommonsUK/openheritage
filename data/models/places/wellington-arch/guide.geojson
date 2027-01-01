@@ -18,6 +18,23 @@
         "photos": ["commons-123701441", "commons-138048139"],
         "view": {"center": [-0.1511, 51.5026], "zoom": 18, "pitch": 62, "bearing": 60}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "from-hyde-park-corner",
+      "geometry": {"type": "Point", "coordinates": [-0.1529, 51.50305]},
+      "properties": {
+        "name": "From Hyde Park Corner",
+        "group": "Viewpoints",
+        "photos": ["commons-105876797"],
+        "description": "The arch stands on an island in the middle of the traffic. The bronze group on top shows Peace coming down on a chariot of war.",
+        "how": "The spot is close to where [the arch](commons-105876797) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.1529, 51.50305], "to": [-0.1508, 51.50255]}
+      }
     }
   ]
 }

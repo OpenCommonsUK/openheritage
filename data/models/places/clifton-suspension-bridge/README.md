@@ -24,6 +24,14 @@ These are in [guide.geojson](guide.geojson).
 - Giant's Cave (`giants-cave`)
 - Clifton Down Camp (`clifton-down-camp`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From Leigh Woods (`from-leigh-woods`)
+- From the Observatory (`from-the-observatory`)
+- From Sion Hill (`from-sion-hill`)
+
 Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): st-vincents-rocks-1, st-vincents-rocks-2, st-vincents-rocks-3, st-vincents-rocks-4, st-vincents-rocks-5, st-vincents-rocks-6, st-vincents-rocks-7, st-vincents-rocks-8, leigh-woods-cliff.
 
 Another 496 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

@@ -19,6 +19,12 @@ These are in [guide.geojson](guide.geojson).
 
 - Old sea cliff (`old-sea-cliff`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The stone by the chapel (`the-stone-by-the-chapel`)
+
 Woods that the survey of tree heights misses, in [woods.geojson](woods.geojson): 1.
 
 Another 39 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

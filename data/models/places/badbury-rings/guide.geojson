@@ -58,6 +58,40 @@
         "photos": ["commons-129282766", "commons-139794366"],
         "view": {"center": [-2.05247192, 50.82492568], "zoom": 18.4, "pitch": 68, "bearing": 85}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "the-west-entrance",
+      "geometry": {"type": "Point", "coordinates": [-2.0562, 50.82705]},
+      "properties": {
+        "name": "The west entrance",
+        "group": "Viewpoints",
+        "photos": ["commons-139794355", "commons-174338786"],
+        "description": "The path into the hill fort passes between its great banks and ditches, as it did in the Iron Age.",
+        "how": "The spot is close to where [the ditches and banks](commons-139794355) and [the path in](commons-174338786) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.0562, 50.82705], "to": [-2.0545, 50.8267]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "along-the-ramparts",
+      "geometry": {"type": "Point", "coordinates": [-2.05035, 50.825808]},
+      "properties": {
+        "name": "Along the ramparts",
+        "group": "Viewpoints",
+        "photos": ["commons-126945589"],
+        "description": "From the top of the bank you can follow the three rings as they curve round the hill.",
+        "how": "This is the spot where [the earthworks](commons-126945589) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.05035, 50.825808], "to": [-2.052, 50.8252]}
+      }
     }
   ]
 }

@@ -321,6 +321,53 @@
         "view": {"center": [-1.05850525, 53.26153073], "zoom": 15.6, "pitch": 64, "bearing": 35},
         "ground_view": {"center": [-1.05950323, 53.26387577], "zoom": 19, "pitch": 80, "bearing": 60}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "the-chapel-across-the-lake",
+      "geometry": {"type": "Point", "coordinates": [-1.05901, 53.2633]},
+      "properties": {
+        "name": "The chapel across the lake",
+        "group": "Viewpoints",
+        "photos": ["commons-12328889"],
+        "description": "From the far side of the lake you see the tall spire of the chapel, standing by itself since the great house beside it was pulled down in 1938.",
+        "how": "This is the spot where [the chapel from the far side of the lake](commons-12328889) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-1.05901, 53.2633], "to": [-1.06187, 53.26478]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "down-the-lake-from-the-bridge",
+      "geometry": {"type": "Point", "coordinates": [-1.07047, 53.25785]},
+      "properties": {
+        "name": "Down the lake from the bridge",
+        "group": "Viewpoints",
+        "photos": ["commons-14403841", "commons-12409086"],
+        "description": "From the long stone bridge the lake runs away between the trees, with the spire of the chapel at the far end.",
+        "how": "The spot is close to where [the lake from the bridge](commons-14403841) and [the spire in the distance](commons-12409086) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-1.07047, 53.25785], "to": [-1.0625, 53.264], "height": 9}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-long-bridge",
+      "geometry": {"type": "Point", "coordinates": [-1.0708, 53.2573]},
+      "properties": {
+        "name": "Clumber Bridge from the water's edge",
+        "group": "Viewpoints",
+        "description": "The stone bridge crosses the narrow part of the lake on three round arches. From beside the water you can see right through them.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-1.0708, 53.2573], "to": [-1.07047, 53.25785]}
+      }
     }
   ]
 }

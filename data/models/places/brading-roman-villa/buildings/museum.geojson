@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "museum",
+  "geometry": {"type": "Point", "coordinates": [-1.15269151, 50.67302338]},
+  "properties": {
+    "name": "Visitor centre and museum",
+    "building": "museum",
+    "ele": 29.1,
+    "how": "The laser flights of 2021 and 2024 give the plan and the slopes of every roof: two parts of cones round the drum, and a long wing beside them. The front is from photographs of [2006](commons-12281441) and [2010](commons-14595918). The [people who supplied the planted roof](https://www.greenroofs.com/projects/brading-roman-villa-isle-of-wight/) describe the sedum, which is green at some times and red at others, so its colour here is between the two.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Only the east side is in open photographs. The other walls are drawn as plain boards, which is a guess, and so are the glass behind the porch and the fifth window of the drum. The Roman remains and mosaics inside aren't drawn."
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]}
+    },
+    "description": "Two planted roofs open like a fan round a wooden drum, over the remains of the villa and its mosaics. A glass link joins the hall to a long wing under a single sloping roof.",
+    "group": "Buildings",
+    "view": {"center": [-1.1527, 50.67296], "zoom": 18.9, "bearing": -62, "pitch": 62},
+    "photos": ["commons-14595918", "commons-12281441", "commons-14595919", "commons-35949282", "commons-28721830", "commons-74996525"],
+    "tourism": "museum",
+    "start_date": "2004"
+  },
+  "model": {"file": "museum.scad", "turn": -3.5}
+}

@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "house-behind-the-statue",
+  "geometry": {"type": "Point", "coordinates": [-1.31439519, 51.05988371]},
+  "properties": {
+    "name": "House behind the statue",
+    "osm": "w1331879228",
+    "building": "office",
+    "ele": 35.18,
+    "how": "The shape and heights are from the laser survey. The [stone and the sash windows](commons-194010000) of its east side are from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The other sides, and how many windows there are"}
+    },
+    "photos": ["commons-194010000"]
+  },
+  "model": {"file": "house-behind-the-statue.scad", "turn": 73.34}
+}

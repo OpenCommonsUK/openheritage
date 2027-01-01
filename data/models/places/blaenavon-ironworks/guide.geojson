@@ -1,0 +1,36 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "from-the-balance-tower",
+      "geometry": {"type": "Point", "coordinates": [-3.088627, 51.777258]},
+      "properties": {
+        "name": "From the top of the Balance Tower",
+        "group": "Viewpoints",
+        "photos": ["commons-105123352", "commons-121494239"],
+        "description": "The tower lifted trucks of iron up the hillside, using water as a weight. From its top you look down on the cast house and the furnaces.",
+        "how": "The spot is close to where [the cast house](commons-105123352) and [the yard](commons-121494239) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.088627, 51.777258], "to": [-3.089483, 51.777004], "height": 31}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-cast-house-and-furnaces",
+      "geometry": {"type": "Point", "coordinates": [-3.08888, 51.77642]},
+      "properties": {
+        "name": "The cast house and the furnaces",
+        "group": "Viewpoints",
+        "description": "The row of furnaces is built against the hillside, so that iron ore, coal and limestone could be tipped in at the top. Each had a cast house in front, where the iron ran out.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-3.08888, 51.77642], "to": [-3.0894, 51.7771]}
+      }
+    }
+  ]
+}

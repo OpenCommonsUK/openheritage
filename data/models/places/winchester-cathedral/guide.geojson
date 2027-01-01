@@ -1,0 +1,24 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "churchyard",
+      "geometry": {"type": "Point", "coordinates": [-1.3120768, 51.0604409]},
+      "properties": {
+        "name": "Churchyard",
+        "group": "Gardens",
+        "description": "Grass runs right round the north and east sides of the cathedral, with old tombs lying in it beyond the Lady Chapel.",
+        "how": "The grass and the path are from the brightness of the laser survey and from [photographs](commons-137766751). Only the tombs that [a photograph taken by drone](commons-174974415) or the laser survey shows are drawn.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "details": {"basis": "guess", "note": "How many tombs there are", "sources": ["wikimedia-commons"]}
+        },
+        "photos": ["commons-137766751"],
+        "view": {"center": [-1.3121627, 51.0604488], "zoom": 19, "pitch": 60, "bearing": -62}
+      }
+    }
+  ]
+}

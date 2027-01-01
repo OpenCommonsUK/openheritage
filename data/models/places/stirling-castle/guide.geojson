@@ -60,6 +60,23 @@
         },
         "view": {"center": [-3.94761593, 56.12335817], "zoom": 18.3, "pitch": 62, "bearing": -10}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-ladies-rock",
+      "geometry": {"type": "Point", "coordinates": [-3.94632, 56.12144]},
+      "properties": {
+        "name": "From the Ladies' Rock",
+        "group": "Viewpoints",
+        "photos": ["commons-151330258"],
+        "description": "The rock in the old graveyard has a clear view of the castle on its cliff. Ladies of the court are said to have watched tournaments from here.",
+        "how": "We chose the spot on the map, to give a view like the one in the photograph of [the view from the rock](commons-151330258).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.94632, 56.12144], "to": [-3.9474, 56.1235], "height": 5}
+      }
     }
   ]
 }

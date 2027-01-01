@@ -1,0 +1,67 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cathedral",
+  "geometry": {"type": "Point", "coordinates": [-1.31311486, 51.06069797]},
+  "properties": {
+    "name": "Winchester Cathedral",
+    "group": "Buildings",
+    "osm": "w41766672",
+    "listing": ["NHLE 1095509"],
+    "building": "cathedral",
+    "amenity": "place_of_worship",
+    "ele": 36.0,
+    "description": "One of the longest medieval cathedrals in Europe, begun by Bishop Walkelin in 1079. The heavy round-arched transepts and the low tower are still Norman. The nave round them was recast in the Gothic style from the 1340s, behind a west front with one enormous window. Jane Austen is buried in the north aisle. The buttresses along the south side were added in 1911, after the diver William Walker had spent years laying new foundations under the flooded walls.",
+    "how": "The plan, the roofs, the tower, the parapets and the buttresses are fitted to the laser points of 2021. The windows, doors and carving are scaled from photographs of the [west front](commons-137767120), the [north side](commons-137766847), the [south side](commons-137767005) and the [east end](commons-137766751), and the parts that can't be seen from the ground from photographs taken by drone from the [north-east](commons-175047739) and the [south-east](commons-174974415). Tracery and carving are simplified, and each stone colour is the nearest we have.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The roofs, parapets, turrets and tower are measured. The sills and heads of the windows are scaled from photographs"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-137767120", "commons-137766847", "commons-137767005", "commons-137766751", "commons-137766736", "commons-137767101"],
+    "start_date": "1079",
+    "wikidata": "Q476529",
+    "events": [
+      {"date": "1107", "what": "rebuilt", "note": "The central tower, after it fell", "sources": ["wikipedia"]},
+      {"date": "1202", "what": "extended", "note": "The retrochoir, begun by Bishop Godfrey de Luci", "sources": ["wikipedia"]},
+      {"date": "1346", "what": "altered", "note": "A new west front, begun by Bishop Edington, and then the nave", "sources": ["wikipedia"]},
+      {"date": "1905/1912", "what": "restored", "note": "New foundations, and the buttresses on the south side", "sources": ["wikipedia"]}
+    ],
+    "view": {"center": [-1.3133953, 51.0607358], "zoom": 18.1, "pitch": 60, "bearing": 40}
+  },
+  "model": {
+    "file": "cathedral.scad",
+    "turn": -17.25,
+    "parts": [
+      {"id": "nave", "name": "Nave", "start_date": "1346/1420~", "evidence": {"start_date": {"basis": "recorded", "sources": ["wikipedia"]}}},
+      {"id": "west-front", "name": "West front", "start_date": "1346~", "evidence": {"start_date": {"basis": "recorded", "sources": ["wikipedia"]}}},
+      {
+        "id": "transepts",
+        "name": "Transepts",
+        "start_date": "1079/1100~",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["wikipedia"]}}
+      },
+      {
+        "id": "slype",
+        "name": "Library range and passage",
+        "evidence": {"details": {"basis": "guess", "note": "The windows of its south wall, which only distant photographs show"}}
+      },
+      {"id": "tower", "name": "Tower", "start_date": "1107~", "evidence": {"start_date": {"basis": "recorded", "sources": ["wikipedia"]}}},
+      {"id": "choir", "name": "Choir", "start_date": "1458/1520", "evidence": {"start_date": {"basis": "recorded", "sources": ["wikipedia"]}}},
+      {"id": "retrochoir", "name": "Retrochoir", "start_date": "1202~", "evidence": {"start_date": {"basis": "recorded", "sources": ["wikipedia"]}}},
+      {
+        "id": "lady-chapel",
+        "name": "Lady Chapel",
+        "start_date": "1486/1492",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["wikipedia"]}}
+      }
+    ]
+  }
+}

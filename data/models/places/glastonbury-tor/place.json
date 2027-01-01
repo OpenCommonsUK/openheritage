@@ -41,7 +41,9 @@
     "st-benedicts-church",
     "abbey-barn",
     "wearyall-hill",
-    "gog-and-magog"
+    "gog-and-magog",
+    "the-town-and-the-levels",
+    "north-from-the-tower"
   ],
   "planting": [
     {"osm": ["w26034278"], "within": 3000, "plant": "broadleaf", "taller_than": 4, "every": true},
