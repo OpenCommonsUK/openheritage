@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "banqueting-house",
-  "geometry": {"type": "Point", "coordinates": [-0.12601772, 51.50437613]},
+  "geometry": {"type": "Point", "coordinates": [-0.12602024, 51.50438498]},
   "properties": {
     "name": "Banqueting House",
     "group": "Buildings",

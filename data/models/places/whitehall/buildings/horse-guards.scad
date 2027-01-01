@@ -7,7 +7,7 @@ STONE = "portland-stone";
 BAND = 6.1; // top of the ground floor
 ATTIC = 14.1; // top of the main cornice
 EAVES = 17.7; // of the four square corner towers
-END = 14.7; // eaves of the two pavilions at the ends
+END = 13.8; // eaves of the two pavilions at the ends
 LINK = 13.2; // of the ranges between them
 WING = 11.6; // of the wings beside Whitehall
 

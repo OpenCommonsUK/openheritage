@@ -120,9 +120,9 @@ part("hall") {
     balustrade([[WEST + 0.3, y], [EAST - 0.3, y]], TOP - CORNICE - 0.75, STONE, 0.33, 4);
   // the lead roof: four slopes and a flat top
   material("lead") polyhedron(
-    [[WEST + 0.5, SOUTH + 0.5, 21.6], [EAST - 0.5, SOUTH + 0.5, 21.6], [EAST - 0.5, NORTH - 0.5, 21.6], [WEST + 0.5, NORTH - 0.5, 21.6],
-     [WEST + 1.4, SOUTH + 2.6, 22.9], [EAST - 1.4, SOUTH + 2.6, 22.9], [EAST - 1.4, NORTH - 2.6, 22.9], [WEST + 1.4, NORTH - 2.6, 22.9],
-     [WEST + 6, SOUTH + 6.5, 25.7], [EAST - 6, SOUTH + 6.5, 25.7], [EAST - 6, NORTH - 6.5, 25.7], [WEST + 6, NORTH - 6.5, 25.7]],
+    [[WEST + 0.5, SOUTH + 0.5, 21.3], [EAST - 0.5, SOUTH + 0.5, 21.3], [EAST - 0.5, NORTH - 0.5, 21.3], [WEST + 0.5, NORTH - 0.5, 21.3],
+     [WEST + 1.4, SOUTH + 1.4, 22.2], [EAST - 1.4, SOUTH + 1.4, 22.2], [EAST - 1.4, NORTH - 1.4, 22.2], [WEST + 1.4, NORTH - 1.4, 22.2],
+     [WEST + 7.6, SOUTH + 7.8, 25.6], [EAST - 7.6, SOUTH + 7.8, 25.6], [EAST - 7.6, NORTH - 7.8, 25.6], [WEST + 7.6, NORTH - 7.8, 25.6]],
     [[0, 1, 2, 3], [1, 0, 4, 5], [2, 1, 5, 6], [3, 2, 6, 7], [0, 3, 7, 4], [5, 4, 8, 9], [6, 5, 9, 10], [7, 6, 10, 11], [4, 7, 11, 8], [11, 10, 9, 8]]);
   // the flagpole, and the slanting poles for banners over Whitehall
   material("white-paint") {

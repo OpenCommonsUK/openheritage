@@ -57,7 +57,11 @@ module along(ring, courts = false) for (i = [0 : len(ring) - 1]) {
 }
 module holes() for (k = [0 : $count - 1]) translate([($k0 + k) * $gap, 0, 0]) for (row = $grand ? GRAND : PLAIN) bay(row, k);
 
-module wall() linear_extrude(TOP - 1.1 - BASE) difference() { polygon(OUTLINE); for (c = COURTS) polygon(c); }
+// The roofs beside the courts are about two metres below the parapet
+module wall() {
+  linear_extrude(TOP - 2 - BASE) difference() { polygon(OUTLINE); for (c = COURTS) polygon(c); }
+  linear_extrude(TOP - 1.1 - BASE) difference() { polygon(OUTLINE); offset(delta = -0.9) polygon(OUTLINE); }
+}
 
 part("main") {
   openings() {
@@ -71,7 +75,7 @@ part("main") {
     if ($grand) for (row = [[8, 5.6], [16.2, 6.2]]) translate([$gap / 2, 0, row[0]]) if (k < $count - 1) pilaster(0.7, row[1], "corinthian", STONE, 0.3);
   }
   for (b = [[0.2, 0.35, 0.5], [7.4, 0.35, 0.5], [15.2, 0.45, 0.6], [CORNICE, 1, 1.1]]) cornice(OUTLINE, b[0], b[1], b[2], STONE, b[0] > 20 ? "brackets" : "moulded", closed = true);
-  for (c = COURTS) cornice(c, CORNICE, 0.6, 0.8, STONE, "moulded", closed = true);
+  for (c = COURTS) cornice(c, CORNICE - 1.2, 0.6, 0.8, STONE, "moulded", closed = true);
   // the balustrade, with a pier every four metres or so
   for (i = [0 : len(OUTLINE) - 1]) {
     a = OUTLINE[i]; b = OUTLINE[(i + 1) % len(OUTLINE)];
@@ -80,9 +84,11 @@ part("main") {
       material(STONE) { box([0, 0.2, TOP - 0.17], [long(a, b), 0.65, TOP]); for (k = [0 : max(1, floor(long(a, b) / 4.05))]) box([k * (long(a, b) - 0.9) / max(1, floor(long(a, b) / 4.05)), 0.15, CORNICE], [k * (long(a, b) - 0.9) / max(1, floor(long(a, b) / 4.05)) + 0.9, 0.7, TOP + 0.08]); }
     }
   }
-  material("lead") translate([0, 0, TOP - 1.2]) linear_extrude(0.25) difference() { offset(delta = -0.7) polygon(OUTLINE); for (c = COURTS) offset(delta = 0.5) polygon(c); }
-  material("slate") translate([0, 0, TOP - 1]) for (k = [0 : 3]) translate([0, 0, k * 0.5]) linear_extrude(0.52) difference() { offset(delta = -2.6 - k * 0.9) polygon(OUTLINE); for (c = COURTS) offset(delta = 2 + k * 0.9) polygon(c); }
-  for (c = CHIMNEYS) translate([c[0], c[1], TOP - 1]) rotate([0, 0, c[2] - 3.2]) chimney_stack([3.2, 1.1], 5.2, stone = STONE, cap = "moulded", pots = 6, pot_height = 0.5);
+  material("lead") translate([0, 0, TOP - 2.1]) linear_extrude(0.25) difference() { offset(delta = -0.7) polygon(OUTLINE); for (c = COURTS) offset(delta = 0.5) polygon(c); }
+  material("slate") translate([0, 0, TOP - 1.95]) for (k = [0 : 3]) translate([0, 0, k * 0.45]) linear_extrude(0.47) difference() { offset(delta = -1.6 - k * 0.5) polygon(OUTLINE); for (c = COURTS) offset(delta = 6 + k) polygon(c); }
+  // what is built over in the three small courts
+  material("lead") { translate([0, 0, -1]) { linear_extrude(4.9) polygon(COURTS[1]); linear_extrude(10.7) polygon(COURTS[2]); linear_extrude(4.5) polygon(COURTS[3]); } }
+  for (c = CHIMNEYS) translate([c[0], c[1], TOP - 2]) rotate([0, 0, c[2] - 3.2]) chimney_stack([3.2, 1.1], 5.2, stone = STONE, cap = "moulded", pots = 6, pot_height = 0.5);
 }
 CHIMNEYS = [[-69, 30, 90], [-69, 12, 90], [-88, -25, 90], [-64, -38, 0], [-33, -40, 0], [-12, -42, 0], [14, -43, 0], [36, -44, 0], [-10, 36, 0], [12, 35, 0], [34, 33.5, 0], [56, 8, 90], [55, -22, 90], [80, 30, 0], [90, 10, 90], [90, -20, 90], [70, -42, 0], [-36, 40, 0]];
 

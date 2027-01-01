@@ -35,6 +35,7 @@ These fill the gaps in the rules above. They were used to choose the first place
 | Eilean Donan | No | The family who own it still stay there |
 | Mount Stuart | No | Still the seat of the Marquess of Bute |
 | Windsor Castle, Buckingham Palace, Holyrood Palace, Balmoral, Sandringham, the Castle of Mey | Yes | Royal homes that open to visitors for all or part of the year |
+| Downing Street | Yes | Government offices as well as the home of the Prime Minister. Visitors see it through its gates |
 | Lighthouses that nobody can visit, such as the Eddystone, Bell Rock and Beachy Head | Yes | Lighthouses don't have to be open to visitors |
 | A lighthouse with a home near it, such as Girdle Ness | Yes | The tower itself is nobody's home, and its page is only about the tower |
 | A lighthouse that is a home, or is joined to one, such as Point Lynas, Lowestoft and Rua Reidh | No | It is, or may be, somebody's private home |
