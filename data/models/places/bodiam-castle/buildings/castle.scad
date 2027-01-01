@@ -131,7 +131,7 @@ module gallery(w,y,h,n) {
     wall(0,y,w+.12,1.05,h-.98,h-1.16);
     for(i=[0:n]) for(k=[0:2])
       wall((w-.44)*(i/n-.5),y+.45-k*.14,.38+k*.045,.52+k*.25,h-1.35,h-2.65+k*.39);
-    merlons(0,y-.16,w,n-1,h);
+    if(n==5) merlons(0,y-.16,w,n-1,h);
   }
 }
 translate([.22,0,0]) {
@@ -154,7 +154,7 @@ translate([.22,0,0]) {
   }
   for(s=[-1,1]) translate([5*s,28,0]) rotate(180) {
     gallery(5.55,-.29,15.9,5);
-    for(t=[-1,1]) translate([t*2.35,-.26,0]) material(stone) cylinder(r=.39,h=17,$fn=8);
+    for(t=[-1,1]) translate([t*2.35,-.26,-2.65]) material(stone) cylinder(r=.39,h=19.65,$fn=8);
     for(z=[3.5,7.45,11.5]) loop(0,0,z,.32,1.43);
     for(t=[-1,1]) material(stone) wall(t*2.18,-.075,.51,.34,13.6);
   }
@@ -172,9 +172,15 @@ translate([-.35,-24.45,0]) {
       hole(0,-3.4,-.5,2.06,3.6,7.2,"four-centred");
     }
     for(t=[-1,1]) wall(1.75*t,-3.4,.57,.45,13);
-    merlons(0,3,8.2,4,14.67);
+    wall(0,3,8.2,.6,14.85,14.6);
   }
-  gallery(8.67,-3.57,14.67,7);
+  gallery(8.67,-3.57,14.74,7);
+  for(i=[-3:3]) translate([i*1.17,-3.34,12.12]) material("shadow")
+    slab(.03,.035) arch("round",.77,1.34);
+  material(stone) {
+    wall(0,-3.55,3.52,.62,3.74,3.41);
+    wall(0,-3.55,3.4,.64,-.29,-3);
+  }
   for(z=[5.2,9.7]) loop(0,-3.33,z,.48,1.65);
   rotate(180) for(z=[4,9.4]) loop(-1,-3.33,z,.51,1.7);
 }
@@ -213,7 +219,7 @@ material("warm-rubble") {
 
 // The low stone causeway, remains of the barbican and modern timber deck.
 material("damp-ragstone") {
-  wall(.17,36.8,5.82,18.3,-.35);
+  wall(.17,35.6,5.82,20.7,-.35);
   translate([-.45,57.3,-2.7]) cylinder(r=6.4,h=2.19,$fn=8);
   wall(-1.26,90.8,6.4,4.5,-.51);
 }
@@ -225,11 +231,17 @@ material(stone) {
 module deck(x,y,len,z,rails) {
   translate([x,y,z]) material("silvered-timber") {
     wall(0,len/2,2.32,len,0,-.24);
+    if(rails) for(k=[1:floor(len/.23)]) wall(0,k*.23,2.3,.014,.006,-.03);
     for(s=[-1,1]) {
       for(i=[0:ceil(len/2.1)]) wall(s*1.08,i*len/ceil(len/2.1),.14,.14,rails?1.06:-.12,-2.7);
       if(rails) for(h=[.48,1]) wall(s*1.08,len/2,.12,len,h,h-.1);
     }
   }
+}
+material("worn-flagstone") {
+  wall(.21,20,3.62,11.9,-.15,-1.8);
+  wall(-.35,-24.3,2.38,7.88,-.28,-2.8);
+  wall(-.48,57.4,2.45,8.8,-.42,-.57);
 }
 deck(.2,25.9,18,-.21,false);
 deck(.18,43.8,9.8,-.34,true);
