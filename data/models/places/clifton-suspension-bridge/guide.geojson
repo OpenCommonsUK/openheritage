@@ -55,6 +55,53 @@
         },
         "view": {"center": [-2.627042, 51.45690729], "zoom": 17.6, "pitch": 55, "bearing": -30}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "from-leigh-woods",
+      "geometry": {"type": "Point", "coordinates": [-2.63, 51.45447]},
+      "properties": {
+        "name": "From Leigh Woods",
+        "group": "Viewpoints",
+        "description": "The west end of the bridge, with the white cliffs of the Avon Gorge across the river and the old Observatory on top of them.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it. The camera is higher than a person, so that our trees don't hide the bridge.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-2.63, 51.45447], "to": [-2.6262, 51.4557], "height": 6}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-observatory",
+      "geometry": {"type": "Point", "coordinates": [-2.62685, 51.4564]},
+      "properties": {
+        "name": "From the Observatory",
+        "group": "Viewpoints",
+        "photos": ["commons-128598830"],
+        "description": "The hill beside the Observatory looks along the whole bridge, 75 metres above the river. Keep behind the railings, as the cliff is steep.",
+        "how": "The spot is close to where [the bridge from the hill](commons-128598830) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.62685, 51.4564], "to": [-2.6294, 51.4538], "height": 3}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "from-sion-hill",
+      "geometry": {"type": "Point", "coordinates": [-2.6257, 51.4553]},
+      "properties": {
+        "name": "From Sion Hill",
+        "group": "Viewpoints",
+        "photos": ["commons-83052385"],
+        "description": "The grass bank on the Clifton side looks up at the chains, which hang between Brunel's two stone towers.",
+        "how": "The spot is close to where [the east end of the bridge](commons-83052385) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.6257, 51.4553], "to": [-2.6298, 51.4544], "height": 4}
+      }
     }
   ]
 }
