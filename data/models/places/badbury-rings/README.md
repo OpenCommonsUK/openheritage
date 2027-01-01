@@ -19,6 +19,13 @@ These are in [guide.geojson](guide.geojson).
 - Western entrance (`west-entrance`)
 - Southern ditch (`south-ditch`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The west entrance (`the-west-entrance`)
+- Along the ramparts (`along-the-ramparts`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.
