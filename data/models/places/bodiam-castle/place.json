@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [578600, 125600],
+  "extent": [578400, 125400, 578800, 125800],
+  "core": [578400, 125400, 578800, 125800],
+  "laser": {"survey": 2022, "flights": [2020, 2018]},
+  "sun": {"azimuth": 62, "altitude": 36},
+  "materials": {"walls": "brick", "roof": "roof_tiles"},
+  "view": {"center": [0.54354109, 51.00226623], "zoom": 17.75, "bearing": 155, "pitch": 56},
+  "sentinel": {
+    "spring": "S2B_30UYB_20260527_0_L2A",
+    "summer": "S2B_31UCS_20240729_0_L2A",
+    "autumn": "S2B_30UYB_20251009_0_L2A",
+    "winter": "S2B_30UYB_20251231_0_L2A"
+  },
+  "water": ["r9290955"],
+  "water_reach": 2.5,
+  "without_reeds": ["r9290955"],
+  "guide": ["castle"]
+}

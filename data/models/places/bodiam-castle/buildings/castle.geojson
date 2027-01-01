@@ -1,0 +1,53 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "castle",
+  "geometry": {"type": "Point", "coordinates": [0.54354109, 51.00226623]},
+  "properties": {
+    "name": "Bodiam Castle",
+    "osm": "r1246123",
+    "wikidata": "Q639208",
+    "building": "castle",
+    "historic": "castle",
+    "start_date": "1385~",
+    "ele": 8.9,
+    "how": "The [laser survey](environment-agency-lidar) gives the heights above the courtyard. The [aerial photograph](environment-agency-aerial-photo) shows the ruined ranges. Photographs show the [gatehouse](commons-90397974), [postern](commons-137760379) and [courtyard](commons-137760716). The [gatehouse detail](commons-137760477) shows the paired lights and stair projection. The [courtyard entrance](commons-137760716) shows a clear path through the ruined arch. The [bridge photograph](commons-90397974) shows turf beside the island path. The [south view](commons-90397975) shows the wall meeting the moat directly. The castle retains the higher courtyard above the water. The darker stone and the band at the waterline follow the [north front](commons-90397974) and [south front](commons-90397975).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "environment-agency-aerial-photo"],
+        "note": "The bridge follows the laser returns along the deck and the aerial view. The line across the island and through the barbican is interpolated."
+      },
+      "heights": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar"],
+        "note": "The main walls and towers are measured. At the north gate the 2018 and 2020 laser points separate the tower faces from the overhanging galleries. The walks behind them are about 15.6 m above the courtyard and the battlements reach about 17 m. Low ruins, parapet steps and bridge levels are approximate."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The spacing of the battlements, openings and corbels is approximate. The two small high projections on the courtyard side are interpreted as chimney heads. The arch mouldings and shields are simplified. The interior walls are simplified and the rooms, stairs and carvings are omitted. The depths of the hidden foundations and the step at the inner postern are approximate. The pattern of damp and discolouration is illustrative."
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"], "note": "The licence to fortify the castle dates from 1385. Building followed."},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "historic": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1044134"],
+    "description": "Four round towers rise straight from the moat. Look for the twin towers over the north entrance and the smaller gate opposite, where a drawbridge once led across the water.",
+    "view": {"center": [0.54354109, 51.00226623], "zoom": 18.45, "pitch": 64, "bearing": 163},
+    "photos": [
+      "commons-90397974",
+      "commons-137760379",
+      "commons-137760716",
+      "commons-137760166",
+      "commons-138189532",
+      "commons-137760053",
+      "commons-137760387",
+      "commons-72073666",
+      "commons-90397975"
+    ]
+  },
+  "model": {"file": "castle.scad", "turn": 0, "holds_ground": true}
+}

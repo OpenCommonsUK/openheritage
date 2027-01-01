@@ -101,6 +101,7 @@ Give a reader only pictures that were made after your last change. After about t
 
 ## Commands
 
+- **If Chromium opens a preview but never saves the picture, try Chrome Headless Shell.** At Bodiam Castle, Chromium timed out after three minutes. Setting `CHROME` to the path of `chrome-headless-shell` made the same preview in seconds.
 - **`landscape` can stop at `country` on a computer with 8 GB of memory.** It reads 200 satellite squares at once. Calling the same functions in `country.py` for a dozen squares at a time, and painting in a process of its own, gave the picture with less than that.
 - **Name the place when you run `build`.** Without one, it builds them all.
 - **Pictures of the map are slow.** `beside` and `screenshots` first build the place, then take 30 seconds to 2 minutes for each picture where there is no graphics card. Name the buildings that you changed, and run it in the background.
