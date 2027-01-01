@@ -118,6 +118,32 @@
         "label_height": 2,
         "view": {"center": [-5.4442799, 56.8695386], "zoom": 18, "pitch": 68, "bearing": -80}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "the-viaduct",
+      "geometry": {"type": "Point", "coordinates": [-5.4347, 56.8763]},
+      "properties": {
+        "name": "The viaduct",
+        "group": "Viewpoints",
+        "description": "The railway crosses the glen on 21 arches of concrete. Steam trains run over it from spring to autumn.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-5.4347, 56.8763], "to": [-5.431326, 56.8752]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-monument-and-the-loch",
+      "geometry": {"type": "Point", "coordinates": [-5.4351, 56.8706]},
+      "properties": {
+        "name": "The monument and the loch",
+        "group": "Viewpoints",
+        "description": "From the knoll behind the visitor centre, the monument stands at the head of Loch Shiel, with hills on both sides of the water.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-5.4351, 56.8706], "to": [-5.43706, 56.86922], "height": 5}
+      }
     }
   ]
 }
