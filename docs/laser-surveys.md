@@ -16,6 +16,28 @@ The counts are from 31 December 2026, at the pin of each place in [our list](../
 
 In England and Wales the count is of places inside a tile, and a tile can have gaps. Elsewhere it is of heights that were read.
 
+## Take ours first
+
+For places in England, we have cut the best open survey out around each one, so there is nothing to search for and no big download. What there is for a place is in `index.json`:
+
+```sh
+curl -s https://files.openheritage.uk/place/whitby-abbey/laser/index.json
+curl -fO https://files.openheritage.uk/place/whitby-abbey/laser/surface.tif
+```
+
+| File in `place/<slug>/laser/` | What it is |
+| --- | --- |
+| `ground.tif`, `surface.tif` | Heights every metre of the bare ground, and of the top of what stands on it. Buildings and trees are the second less the first |
+| `fine-ground.tif`, `fine-surface.tif` | The same every 25 or 50 cm, for places where the Agency has flown that since 2010 |
+| `points-<year>.laz` | What the laser measured that year. Walls, chimneys and how bright the ground is are only in here. There can be a later flight beside the national one, or two years that each have a part of the place |
+
+- **The area** is the place and what is around it: about 250 metres around a house or a church, and up to 1 km around a large estate. `box` in `index.json` is its west, south, east and north on the British National Grid.
+- **Look at `empty` first**, which is how much of a file has no heights. A later flight can also stop short of the edges.
+- **To open them**: GDAL, QGIS and rasterio read the `.tif` files, and can take a part of one straight from its address. `laspy` reads the `.laz` files, after `pip install -r requirements-landscape.txt`.
+- **All of them** are listed in [laser.json](https://files.openheritage.uk/laser.json), and you can [look through the folders](https://browse.files.openheritage.uk/place/). The licence and credit are [England's](#england), below.
+
+A place that was added since the copy was made has none yet. The rest of this page is for those, for a wider area, for older flights and for the other countries.
+
 ## Words
 
 - **DTM** is the bare ground, and **DSM** is the top of whatever stands on it. The second less the first is how high a building or a tree is.

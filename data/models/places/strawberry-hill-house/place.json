@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [515800, 172300],
+  "extent": [515500, 172000, 516100, 172600],
+  "core": [515600, 172100, 516000, 172500],
+  "sentinel": {
+    "spring": "S2B_30UXC_20250502_0_L2A",
+    "summer": "S2B_30UXC_20240626_0_L2A",
+    "autumn": "S2A_30UXC_20261031_0_L2A",
+    "winter": "S2C_30UXC_20260105_1_L2A"
+  },
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "brick", "roof": "slate"},
+  "view": {"center": [-0.3347482, 51.4381685], "zoom": 18.6, "pitch": 63, "bearing": -48},
+  "laser": {"survey": 2022, "fine": 2012, "flights": [2023, 2021, 2018]},
+  "photos": {
+    "left_out": [
+      "commons-110193484",
+      "commons-110193492",
+      "commons-110193501",
+      "commons-121853350",
+      "commons-131828497",
+      "commons-133845457",
+      "commons-144561761",
+      "commons-144561819",
+      "commons-144562162",
+      "commons-144562390"
+    ]
+  },
+  "guide": ["house", "garden-wall", "waldegrave-wing", "garden", "shell-bench", "college-ranges", "college-chapel"]
+}

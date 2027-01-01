@@ -14,7 +14,7 @@ import { openapi } from './openapi.js';
 import * as pages from './pages.js';
 import { listsOf } from './place-file.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
-import { withPlace } from './schema-org.js';
+import { withCreators, withPlace } from './schema-org.js';
 import { nearest } from './search.js';
 import { cropped, smallMap } from './small-map.js';
 import { listSources, listSourcesData, sources } from './sources.js';
@@ -162,6 +162,7 @@ async function listed(request, env, url) {
       headers: { location: `/places${url.search ? `${url.search}&` : '?'}`, 'cache-control': MINUTES },
     });
   if (/^\/[^/].*\/$/.test(path)) return moved(url, path.replace(/\/+$/, ''), 301);
+  if (path === '/tag/river-or-lake') return moved(url, '/tags', 301); // two tags since January 2027, "river" and "lake"
   if (/^\/sitemap(-[a-z0-9-]+)?\.xml$/.test(path)) return sitemap(env, url);
   const [, county, inCounty] = path.match(/^\/nation\/([a-z0-9-]+\/[a-z0-9-]+)(\.json)?$/) || [];
   const [, kind, id, ending] = county
@@ -319,7 +320,7 @@ async function page(request, env, all, slug, latest, id, own) {
     meta('property', 'og:url', url) +
     shared(all, env.FILES, ...pictures) +
     ((!thing || own) && geo ? position(geo) : '') +
-    (schema_org ? `<script type="application/ld+json">${inScript(schema_org)}</script>` : '');
+    (schema_org ? `<script type="application/ld+json">${inScript(withCreators(schema_org))}</script>` : '');
   const headers = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' });
   if (id === 'sources') {
     const [page, links] = await Promise.all([built('page.json'), bar()]);

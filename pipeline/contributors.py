@@ -47,7 +47,7 @@ def contributors():
         person["changes"] += 1
         added = [_place(slug) for slug in places_of.get(number, [])]
         person["places_added"] += added
-        built = said.get(number) or history.built_using(pull.get("body") or "") or {}
+        built = history.tidied(said.get(number, {})) or history.built_using(pull.get("body") or "") or {}
         if number <= (total := totals.get(who["login"], NO_TOTAL))["up_to"] and "by_hand" not in built:
             built = {"agent": total["agent"], **built}
             if built["agent"].casefold() == total["agent"].casefold():

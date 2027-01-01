@@ -460,7 +460,7 @@ span.thumbnail {
   margin-left: 0.25rem;
   padding: 0 0.5rem;
   border-radius: 999px;
-  background: #d9480f;
+  background: #cc420b;
   color: #fff;
   font-size: var(--text-xs);
   font-weight: 600;
@@ -621,7 +621,7 @@ span.thumbnail {
 }
 /* The cloud of tags. `--size` is from 0 to 1. The bigger ones are bolder and darker too. */
 .tags {
-  --big: 2.9rem;
+  --big: 3.1rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -638,7 +638,7 @@ span.thumbnail {
   display: block;
   padding: 0.15rem 0;
   color: color-mix(in oklab, #0b2f66 calc(var(--size) * var(--size) * 100%), #3671c2);
-  font-size: calc(0.95rem + pow(var(--size), 2.2) * var(--big));
+  font-size: calc(0.75rem + pow(var(--size), 2.2) * var(--big));
   font-weight: calc(400 + var(--size) * 400);
   letter-spacing: calc(var(--size) * -0.03em);
   text-decoration: none;
@@ -649,7 +649,7 @@ span.thumbnail {
 }
 @media (max-width: 760px) {
   .tags {
-    --big: 1.9rem;
+    --big: 2.1rem;
     gap: 0.35rem 0.9rem;
   }
 }

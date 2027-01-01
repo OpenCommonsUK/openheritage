@@ -34,7 +34,7 @@ const TYPES = {
 const NOT_A_CHURCH_NOW = ['ruin', 'church turned barn', 'church with a new job', 'holiday let'];
 // Countryside, which is no landmark or building unless something there is old enough to have a date or be in an official list
 const COUNTRYSIDE = new Set(
-  'cave|cliffs|coast|farmland|heath or moorland|hill or mountain|island|nature|river or lake|valley|viewpoint|waterfall or gorge|woodland'.split('|'),
+  'cave|cliffs|coast|farmland|heath or moorland|hill or mountain|island|lake|nature|river|valley|viewpoint|waterfall or gorge|woodland'.split('|'),
 );
 export function typesOf(place) {
   const tags = place.tags || [];
@@ -98,14 +98,42 @@ export const wikipedia = (page) => {
   return `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`;
 };
 
-// Who took a photo and who has the copyright, as far as we know. pipeline/pages.py does the same.
+// Who took a photo and who has the copyright, as far as we know. pipeline/pages.py does the same, but for joint credits.
 const NO_COPYRIGHT = { 'CC0-1.0': 'No rights reserved (CC0)', 'LicenseRef-public-domain': 'Public domain' };
 const ORGANISATION = /\b(Archive|Co\.|Government|Journal|Library)(?!\w)/;
+// The credits that name more than one person. They are listed, not worked out, because a credit alone doesn't tell: "Landscapes and
+// Aviation" is one account, and "Kabelleger / David Gubler" is one person with a username. Leave out any that aren't clear.
+const JOINT = {
+  'Adrian and Janet Quantock': ['Adrian Quantock', 'Janet Quantock'],
+  'Andrew and Annemarie': ['Andrew', 'Annemarie'],
+  'Brendan and Ruth McCartney': ['Brendan McCartney', 'Ruth McCartney'],
+  'Dmitry Tonkonog and Ksenia Fedosova': ['Dmitry Tonkonog', 'Ksenia Fedosova'],
+  'Ian Thomas, derivative work by Saibo': ['Ian Thomas', 'Saibo'],
+  'Jamesflomonosoff at English Wikipedia, cropped by Beyond My Ken': ['Jamesflomonosoff', 'Beyond My Ken'],
+  'Jerrye & Roy Klotz, MD': ['Jerrye Klotz', 'Roy Klotz'],
+  'Jo and Steve Turner': ['Jo Turner', 'Steve Turner'],
+  'Jules & Jenny': ['Jules', 'Jenny'],
+  'Jurek and Trish  Sienkiewicz': ['Jurek Sienkiewicz', 'Trish Sienkiewicz'],
+  'Karl and Ali': ['Karl', 'Ali'],
+  'Lorraine and Keith Bowdler': ['Lorraine Bowdler', 'Keith Bowdler'],
+  'Mary and Angus Hogg': ['Mary Hogg', 'Angus Hogg'],
+  'Mike and Kirsty Grundy': ['Mike Grundy', 'Kirsty Grundy'],
+  'Rictor Norton  & David Allen': ['Rictor Norton', 'David Allen'],
+  'Rose and Trev Clough': ['Rose Clough', 'Trev Clough'],
+};
+const creatorOf = (name) =>
+  Object.hasOwn(JOINT, name)
+    ? JOINT[name].map((name) => ({ '@type': 'Person', name }))
+    : { '@type': ORGANISATION.test(name) ? 'Organization' : 'Person', name };
+// What the pipeline has said, with each person of a joint credit. It is done here so that a new one doesn't build every model again.
+export const withCreators = (said) =>
+  JSON.parse(JSON.stringify(said), (key, value) => (key === 'creator' && Object.hasOwn(JOINT, value?.name ?? '') ? creatorOf(value.name) : value));
+
 const credit = ({ creator, license }) => {
   const known = creator && creator !== 'Unknown',
     copyrightNotice = NO_COPYRIGHT[license] || (known && `© ${creator}`);
   return {
-    ...(known && { creditText: creator, creator: { '@type': ORGANISATION.test(creator) ? 'Organization' : 'Person', name: creator } }),
+    ...(known && { creditText: creator, creator: creatorOf(creator) }),
     ...(copyrightNotice && { copyrightNotice }),
   };
 };

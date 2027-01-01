@@ -217,7 +217,7 @@ export const KINDS = [
     WATER,
     24,
     'M1.5 7.5c2.6-3.6 4.4-3.6 7 0s4.4 3.6 7 0 4.4-3.6 7 0v4c-2.6-3.6-4.4-3.6-7 0s-4.4 3.6-7 0-4.4-3.6-7 0zM1.5 15c2.6-3.6 4.4-3.6 7 0s4.4 3.6 7 0 4.4-3.6 7 0v4c-2.6-3.6-4.4-3.6-7 0s-4.4 3.6-7 0-4.4-3.6-7 0z',
-    'coast, river or lake, beach, marsh or wetland',
+    'coast, river, lake, beach, marsh or wetland',
     'island',
   ],
   [

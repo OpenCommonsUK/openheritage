@@ -1,0 +1,50 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "gatehouse",
+  "geometry": {"type": "Point", "coordinates": [-2.41312266, 53.82116214]},
+  "properties": {
+    "name": "Whalley Abbey Gatehouse",
+    "osm": "w635998722",
+    "wikidata": "Q68684932",
+    "building": "gatehouse",
+    "ele": 43.4,
+    "how": "The plan, the floor of the upper room and the tops of the walls are fitted to the points of the [laser survey](environment-agency-lidar). The east front follows [a photograph from the lane in autumn](commons-122563482) and [one from closer by](commons-104343501), and the passage [one taken at night](commons-131877826) and [one of the vault](commons-102298356). No open photograph shows the long sides, so their windows follow [the description of 1911](vch-lancashire-6).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "About 3 m from where OpenStreetMap has it"},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The walls, the floor of the upper room, the band of stone below the windows and the sill of the east window. The arches and the vault are from photographs"
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["vch-lancashire-6", "historic-england-list", "wikimedia-commons"],
+        "note": "The number of side windows, and which of them have lost their tracery, are recorded. Their exact size and pattern are a guess, and so are the west front, the floor of the upper room and how wide the passage is"
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["historic-england-list", "vch-lancashire-6"],
+        "others": [{"value": "1296/1310", "sources": ["english-heritage"]}]
+      },
+      "description": {"basis": "recorded", "sources": ["english-heritage", "vch-lancashire-6"]}
+    },
+    "ruins": "yes",
+    "group": "Buildings",
+    "listing": ["NHLE 1362365"],
+    "start_date": "130X~",
+    "description": "This was the abbey's outer gatehouse, built in the early 14th century across the main road up the Ribble valley. A lane still runs through it, under a ribbed stone vault. Inside, the way splits in two: a wide arch for carts and a small one for people on foot. The large room above, now open to the sky, was probably a chapel for guests and travellers. You can't go up to it, but its windows show best from the grass on the north side.",
+    "photos": [
+      "commons-122563482",
+      "commons-104343501",
+      "commons-185813899",
+      "commons-107880521",
+      "commons-104343486",
+      "commons-131877826",
+      "commons-102298356"
+    ],
+    "view": {"center": [-2.41302, 53.82118], "zoom": 19.2, "pitch": 66, "bearing": -30}
+  },
+  "model": {"file": "gatehouse.scad", "turn": -26.02}
+}

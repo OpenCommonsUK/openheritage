@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "crag",
+  "geometry": {"type": "Point", "coordinates": [-2.39309432, 53.87069624]},
+  "properties": {
+    "name": "The Castle Crag",
+    "natural": "bare_rock",
+    "ele": 110.0,
+    "how": "The shape is from the ground points of the [laser survey](environment-agency-lidar), with blocks and cracks added to look like [the rock in photographs](commons-106437582). Bare rock is shown where the slope is steep and low, as in [this photograph](commons-150138340).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Which parts are bare and which are covered in ivy and bushes is roughly as in photographs of 2010 and 2013"
+      },
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The blocks and cracks, up to half a metre high, are made up"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-106437582", "commons-150138340", "commons-116108514"]
+  },
+  "model": {"file": "crag.glb", "turn": 0, "lies_on_ground": true}
+}

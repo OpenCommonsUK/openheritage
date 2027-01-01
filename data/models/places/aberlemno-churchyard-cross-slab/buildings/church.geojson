@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "church",
+  "geometry": {"type": "Point", "coordinates": [-2.78130853, 56.68933789]},
+  "properties": {
+    "name": "Aberlemno Parish Church",
+    "group": "Buildings",
+    "osm": "w228895348",
+    "listing": ["HES LB4947"],
+    "start_date": "[..1560]",
+    "ele": 130.6,
+    "description": "The parish church behind the cross slab. A small, plain church stood here before the Reformation of 1560. The north aisle was added in 1722, which gave the church its T shape. Late in the 1800s it was given pointed windows and a vestry.",
+    "how": "The plan, the walls and the roofs are measured from the laser survey. The windows, the doors and the bell turret are drawn from photographs of [the north and west](commons-169473278) and [the south](commons-148561499).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The bench, the board and the south windows are placed by eye. No photograph shows the east end close up, or the north side of the vestry"
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["historic-environment-scotland-list"],
+        "note": "The list says that the oldest part is from before the Reformation, and gives no year"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "photos": ["commons-169473278", "commons-103163479", "commons-148561499", "commons-130338618"]
+  },
+  "model": {"file": "church.scad", "turn": 14.64}
+}

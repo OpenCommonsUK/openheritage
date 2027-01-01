@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "inside-the-hall",
+  "keeps_trees": true,
+  "how": "The grass inside the hall and beside the tower, between the walls that the laser survey shows. Photographs show it [mown and green](commons-192429950).",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.7170611, 51.81231591], [-2.71698596, 51.81233435], [-2.71698913, 51.81244312], [-2.71683537, 51.81244316], [-2.71682593, 51.81239647],
+            [-2.71676175, 51.81228267], [-2.71700465, 51.81223263], [-2.7170611, 51.81231591]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.7170611, 51.81231591], [-2.71698596, 51.81233435], [-2.71698913, 51.81244312], [-2.71683537, 51.81244316], [-2.71682593, 51.81239647],
+            [-2.71676175, 51.81228267], [-2.71700465, 51.81223263], [-2.7170611, 51.81231591]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    }
+  ]
+}

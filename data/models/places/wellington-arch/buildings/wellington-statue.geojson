@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "wellington-statue",
+  "geometry": {"type": "Point", "coordinates": [-0.1514358, 51.50293328]},
+  "properties": {
+    "name": "Duke of Wellington's Statue",
+    "osm": "w559265033",
+    "listing": ["NHLE 1231514"],
+    "wikidata": "Q13528921",
+    "historic": "memorial",
+    "ele": 16.33,
+    "how": "A neighbour of the arch, drawn simply. The granite plinth and the height of the horse's back are measured by laser. The Duke, his horse and the four soldiers are modelled by a program from [a photograph with the arch behind it](commons-138048139).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The plinth and the horse's back. The heads and the soldiers are from photographs"
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The figures are simple, and which soldier stands at which corner is partly a guess"
+      }
+    },
+    "photos": ["commons-138048139", "commons-138048107"],
+    "view": {"center": [-0.15143, 51.50293], "zoom": 20.2, "pitch": 74, "bearing": 200}
+  },
+  "model": {"file": "wellington-statue.glb", "turn": 18.41}
+}

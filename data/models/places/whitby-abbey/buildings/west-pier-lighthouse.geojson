@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "west-pier-lighthouse",
+  "geometry": {"type": "Point", "coordinates": [-0.61291945, 54.49286828]},
+  "properties": {
+    "name": "West Pier Lighthouse",
+    "osm": "n663046012",
+    "wikidata": "Q26545458",
+    "man_made": "lighthouse",
+    "ele": 8.2,
+    "how": "The heights and the size of the base are from the [laser survey](environment-agency-lidar). The rest follows photographs on Geograph [from the harbour mouth](https://www.geograph.org.uk/photo/5507739) and [from the pier](https://www.geograph.org.uk/photo/7963331).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "geograph"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["geograph"], "note": "How many flutes there are, and which sides of the lantern have glass"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "geograph"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1253731"],
+    "start_date": "1831",
+    "architect": "Francis Pickernell",
+    "description": "Francis Pickernell, the engineer of the harbour, designed this lighthouse in 1831 as a tall Greek column with grooves down its sides. A white lantern stands on top, under a lead dome.",
+    "view": {"center": [-0.61291945, 54.49286828], "zoom": 18.8, "pitch": 68, "bearing": -10}
+  },
+  "model": {"file": "west-pier-lighthouse.scad", "turn": -20.6}
+}

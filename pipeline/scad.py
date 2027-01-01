@@ -41,8 +41,8 @@ RUNNER = Path(__file__).with_name("scad.mjs")
 LIBRARY = SHARED / "shapes"
 
 OLDEST_NODE = (22, 13)
-LONGEST = 60  # seconds for one building
-MOST_MEMORY = 1024  # megabytes
+LONGEST = 100  # seconds for one building
+MOST_MEMORY = 2048  # megabytes
 PAGE = 1 / 16  # megabytes in a page of WebAssembly memory
 
 BUILDING = "/_building.scad"  # what the building's own file is called in there, which no shared file can be

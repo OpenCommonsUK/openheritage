@@ -27,6 +27,7 @@ const PROPER = new RegExp(
     'iron age',
     'italian',
     'jacobite',
+    'james bond',
     'james gibbs',
     'james wyatt',
     'john nash',

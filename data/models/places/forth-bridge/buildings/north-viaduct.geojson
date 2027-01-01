@@ -25,7 +25,7 @@
       "architect": {"basis": "recorded", "sources": ["wikipedia"]},
       "description": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "view": {"center": [-3.39282495, 56.00929524], "zoom": 15.8, "pitch": 68, "bearing": 76},
+    "view": {"center": [-3.391672, 56.008927], "zoom": 16.6, "pitch": 75, "bearing": 108},
     "ele": 0.0
   },
   "model": {"file": "north-viaduct.scad", "turn": 103.895}

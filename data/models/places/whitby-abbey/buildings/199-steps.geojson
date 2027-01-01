@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "199-steps",
+  "geometry": {"type": "Point", "coordinates": [-0.61126324, 54.48884436]},
+  "properties": {
+    "name": "199 Steps",
+    "osm": "w5190495",
+    "wikidata": "Q17526198",
+    "highway": "steps",
+    "ele": 28,
+    "how": "The edges and the slope are from the [laser survey](environment-agency-lidar), divided into 199 equal steps. The survey is too coarse to show each stone. The rails, lamp posts and low wall follow [a photograph taken near the top](commons-56464439) and two on Geograph, [from the bottom](https://www.geograph.org.uk/photo/5722317) and [halfway](https://www.geograph.org.uk/photo/5453961).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The slope is measured. That every step is equally high is a guess."},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where each step, post, lamp and bench is, and the walls below the steps"},
+      "description": {"basis": "recorded", "sources": ["english-heritage", "openstreetmap"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1316348"],
+    "description": "This long flight of stone steps climbs from the old town by the harbour to St Mary's Church and the abbey. Bram Stoker's *Dracula* mentions it.",
+    "photos": ["commons-56464439"],
+    "view": {"center": [-0.6111, 54.48885], "zoom": 18.7, "pitch": 64, "bearing": 60}
+  },
+  "model": {"file": "199-steps.scad", "turn": 0, "holds_ground": true}
+}

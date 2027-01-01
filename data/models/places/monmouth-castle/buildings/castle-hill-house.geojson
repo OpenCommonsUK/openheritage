@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "castle-hill-house",
+  "geometry": {"type": "Point", "coordinates": [-2.71596571, 51.81242935]},
+  "properties": {
+    "name": "Castle Hill House",
+    "osm": "w1217518985",
+    "building": "yes",
+    "ele": 29.33,
+    "how": "The shape and heights come from the laser survey. The blue walls and the windows are from [a photograph of the south side](commons-158034031) and [one from the air](commons-138456210).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The other sides have no windows, because no open photograph shows them, and the low parts may not all be blue"
+      }
+    },
+    "listing": ["Cadw 2246"],
+    "photos": ["commons-158034031", "commons-138456210"]
+  },
+  "model": {"file": "castle-hill-house.scad", "turn": 89.17}
+}

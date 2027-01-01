@@ -33,9 +33,9 @@ If you or your agent found out something the hard way, or a guide is wrong, add 
 
 Most places have no model yet. A place is its ground, trees and ordinary buildings, which are made from open surveys by one command, and the few things that people come to see, which somebody has to draw.
 
-Most people will want an AI agent for this. Give it this, with the name of the place:
+Most people will want an AI agent for this. Give it this, with the name of the place and its page on openheritage.uk:
 
-> Help me to add Kinwarton Dovecote to OpenHeritage. Follow the guide at https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md
+> Help me to make a 3D model of Kinwarton Dovecote (https://openheritage.uk/place/kinwarton-dovecote) for OpenHeritage. Follow the guide at https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md
 
 It needs an agent that can run programs on a computer, and not only a chat. Before you send its work, look at the pictures and compare them with photographs, because you are the one who sends it. A very small place took an agent about an hour and a half, much of it waiting for downloads. A castle or an estate takes far longer.
 

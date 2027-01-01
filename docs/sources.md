@@ -34,6 +34,8 @@ The line along the bottom of the map credits OpenStreetMap and every source with
 | [Geograph](https://www.geograph.org.uk) | Photographs. Don't download in bulk | Great Britain | CC-BY-SA-2.0 |
 | [Archaeology Data Service](https://archaeologydataservice.ac.uk/data-catalogue/) | Measured drawings, building reports and photographs of details: [how to use it](#archaeologists-records) | Some places, most of them in England | Each collection has its own. Many can't be used |
 | [Wellcome Collection](https://developers.wellcomecollection.org) | How a place used to look, in old photographs and prints: [how to use it](#old-pictures) | A few places | Each picture has its own. Most of the old ones are in the public domain |
+| [London Public Realm Trees](https://data.london.gov.uk/dataset/london-public-realm-trees-2r45m) | What kind each tree is, one by one: [how to use it](landscape.md#how-trees-get-their-kind) | London's streets and parks | OGL-UK-3.0 |
+| [Tree Species Map England](https://environment.data.gov.uk/dataset/0c7a4e86-5fb2-4e13-867b-3d24c332f257) | Which kinds are likely in a big wood. It was worked out from satellite pictures and is often wrong for one tree, so never record a kind from it | Woods in England | OGL-UK-3.0 |
 | [Wikidata](https://www.wikidata.org) | Ids and facts | Everywhere | CC0-1.0 |
 | [Openverse](https://openverse.org) | Nothing. It lists the same photographs as Wikimedia Commons, and asks AI agents to keep out | | |
 | Your own photographs and measurements | Everything | Where you have been | Yours to give |

@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbots-lodging",
+  "geometry": {"type": "Point", "coordinates": [-2.6761574, 51.69741793]},
+  "properties": {
+    "name": "Abbot's lodging",
+    "ele": 8.62,
+    "how": "Every wall was fitted to the [laser survey](welsh-lidar), and its broken top follows the heights that were measured. The [windows of the abbot's private rooms](commons-72240914) and [their broken top](commons-7444059) are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The exact places of the windows, and which gaps were doorways"},
+      "description": {"basis": "recorded", "sources": ["cadw-list", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "group": "Buildings",
+    "start_date": "12XX",
+    "description": "The abbot had a house of his own beside the river. It was begun in the 1200s and made much larger in the late 1300s, when abbots lived and received guests like great lords. The tallest piece still standing was part of his private rooms.",
+    "photos": ["commons-72240914", "commons-7444059", "commons-15358619", "commons-72241118"],
+    "view": {"center": [-2.67617128, 51.69742048], "zoom": 18.9, "pitch": 54, "bearing": 60}
+  },
+  "model": {"file": "abbots-lodging.scad", "turn": -17}
+}

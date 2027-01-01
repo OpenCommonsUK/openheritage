@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "viaduct",
+  "geometry": {"type": "Point", "coordinates": [-2.41419678, 53.82149376]},
+  "properties": {
+    "name": "Whalley Viaduct",
+    "osm": "w27496149",
+    "wikidata": "Q26457977",
+    "listing": ["NHLE 1164458"],
+    "bridge": "viaduct",
+    "group": "Buildings",
+    "start_date": "1850",
+    "ele": 43.5,
+    "description": "The railway crosses the Calder valley on 48 brick arches, known as Whalley Arches, and 31 of them are shown here. It opened in 1850. Where it passes close to the abbey's gatehouse, the arch over the lane has stone blocks at its springing, and the arches on either side are filled with brick, each with a tall pointed recess.",
+    "how": "The line, width, slope and height of the track and its parapets are measured from the [laser survey](environment-agency-lidar). It sees in under the arches, which gives where they stand. Their shape and the dark parapet follow [a photograph of 1980](commons-185813899) and [one of 2013](commons-122563482). The arches beside the lane follow the [official list](historic-england-list).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "Only the part inside the area is drawn. It goes on beyond both ends"
+      },
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The track and parapets. The tops of the arches are from photographs"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "historic-england-list"],
+        "note": "No open photograph was found of the arches beside the lane, so the size of their recesses is a guess. So is the west side"
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-185813899", "commons-122563482"],
+    "view": {"center": [-2.4141, 53.8214], "zoom": 17.9, "pitch": 66, "bearing": -62}
+  },
+  "model": {"file": "viaduct.scad", "turn": 64.78}
+}

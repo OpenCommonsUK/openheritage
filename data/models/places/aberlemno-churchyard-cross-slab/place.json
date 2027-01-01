@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [352200, 755600],
+  "extent": [352000, 755400, 352400, 755800],
+  "core": [352000, 755400, 352400, 755800],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "view": {"center": [-2.78135, 56.6893], "zoom": 20.3, "pitch": 68, "bearing": 48},
+  "sentinel": {
+    "spring": "S2C_30VWH_20250516_0_L2A",
+    "summer": "S2A_30VWH_20260709_0_L2A",
+    "autumn": "S2C_30VWH_20261018_0_L2A",
+    "winter": "S2C_30VWH_20260217_0_L2A"
+  },
+  "photos": {"left_out": ["commons-52427156", "commons-123094605"]},
+  "guide": ["cross-slab", "church", "churchyard"]
+}

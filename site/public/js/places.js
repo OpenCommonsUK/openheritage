@@ -210,9 +210,9 @@ function badge(colour, box, path) {
   g.fill(new Path2D(path));
   return finished(g);
 }
-// The picture of a place's model, from the front page, in a ring. Without one it is an orange dot.
+// The small picture of a place's model, in a ring. Without one it is an orange dot.
 async function picture(place) {
-  const image = Object.assign(new Image(), { src: `/img/places/${place.id}.webp` });
+  const image = Object.assign(new Image(), { src: `/img/places/small/${place.id}.webp` });
   await image.decode();
   const g = drawing(52),
     side = image.naturalHeight;

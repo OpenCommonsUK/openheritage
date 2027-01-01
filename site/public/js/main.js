@@ -24,7 +24,7 @@ import { shade, whiten, DARK } from './streets.js';
 import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade, snowFade, deepSnow } from './scene.js';
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
 import { EVERY, addPlaces, allHere, follow as openPlace, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
-import { licence, listing } from './credits.js';
+import { licence, listing, referred } from './credits.js';
 import { enlarge } from './lightbox.js';
 import { sayView, readView } from './camera-link.js';
 import { addGrades, addresses, chosen, ending, howFar, inShort, isViewpoint, links, onMapOf, parts, tabbed } from './guide.js';
@@ -1369,7 +1369,7 @@ const many = (links) => (links.length ? el('span', {}, ...links.flatMap((l, i) =
 const host = (url) => new URL(url).hostname.replace(/^www\./, '');
 // An official website, with the icon of the organisation whose site it is. docs/logos.md says what the icons are.
 const website = (url) => {
-  const to = link(url, host(url)),
+  const to = link(referred(url), host(url)),
     whose = D.organisations?.find((o) => host(o.website) === host(url)); // not there if the place was published before the icons
   if (whose) {
     const icon = el('img', { className: 'site-icon', src: `/img/logos/${whose.id}.svg`, alt: '' });
@@ -1706,7 +1706,7 @@ function open(q, move = true, replace = false) {
     );
     para(
       [
-        'The kind of tree is recorded in OpenStreetMap for this tree or row. Its size is measured by laser.',
+        'The kind is recorded for this tree or row, in OpenStreetMap, a list of trees or a photograph. Its size is measured by laser.',
         'Forestry England records this kind as the main one in this block of wood. The tree itself, its place and its height are measured by laser.',
         'The laser measured this tree, but nobody has recorded its kind. The woodland survey only says whether the wood is broadleaved or conifer.',
         'The garden is known to grow this, but the exact spot is a guess.',
@@ -1773,7 +1773,7 @@ function listFacts(id) {
       table([
         ['Looked after by', many(it.organisations.map((slug, i) => el('a', { href: `/organisation/${slug}`, textContent: it.operator[i] })))],
         ['Tags', it.tags && many(it.tags.map((tag) => el('a', { href: `/tag/${tagId(tag)}`, textContent: tagName(tag) })))],
-        ['Official website', it.websites && many(it.websites.map((url) => link(url, host(url))))],
+        ['Official website', it.websites && many(it.websites.map((url) => link(referred(url), host(url))))],
         ['Read more', many([...(wiki ? [wiki] : []), ...elsewhere])],
       ]),
     );

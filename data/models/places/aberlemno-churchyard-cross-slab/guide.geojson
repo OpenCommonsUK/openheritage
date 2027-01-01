@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "churchyard",
+      "geometry": {"type": "Point", "coordinates": [-2.78138, 56.68938]},
+      "properties": {
+        "name": "Churchyard",
+        "group": "Landscape",
+        "osm": "w320343191",
+        "description": "Gravestones stand on the grass all round the church, inside a dry stone wall. The way in is through the iron gates at the north-west corner, off the lane.",
+        "how": "The wall and 34 of the gravestones are measured from the laser survey. Five gravestones near the cross slab are placed from [photographs](commons-168619784). The others that [photographs show](commons-169473203) aren't drawn, because we can't tell where they stand.",
+        "evidence": {"position": {"basis": "measured", "sources": ["scottish-lidar"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "photos": ["commons-168614835", "commons-169473203"],
+        "view": {"center": [-2.7814, 56.68938], "zoom": 19.4, "pitch": 62, "bearing": 40}
+      }
+    }
+  ]
+}

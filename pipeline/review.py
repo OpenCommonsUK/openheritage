@@ -66,6 +66,7 @@ NEEDS_NONE = {
 KINDS = (
     ("photos.csv", "the photographs"),
     ("wildlife.csv", "the wildlife"),
+    ("trees.csv", "the list of trees"),
     ("gardens/", "a garden"),
     ("rocks.geojson", "the rocks"),
     ("woods.geojson", "the woods"),

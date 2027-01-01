@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lane-walls",
+  "geometry": {"type": "Point", "coordinates": [-2.41312266, 53.82116214]},
+  "properties": {
+    "name": "Walls of the lane",
+    "osm": "w1253297833;w1253297835;w1253297838;w1253297839",
+    "barrier": "wall",
+    "ele": 43.4,
+    "how": "The lines and heights of the walls are fitted to the points of the [laser survey](environment-agency-lidar). Their stone, the lamp and the sign follow [a photograph of 2013](commons-122563482).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The walls. The lamp and the sign are from the photograph"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-122563482", "commons-185813899"]
+  },
+  "model": {"file": "lane-walls.scad", "turn": -26.02}
+}

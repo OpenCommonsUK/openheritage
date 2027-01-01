@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "shell-bench",
+  "geometry": {"type": "Point", "coordinates": [-0.3343735, 51.4383828]},
+  "properties": {
+    "name": "Shell Bench",
+    "group": "Gardens",
+    "amenity": "bench",
+    "start_date": "2012",
+    "description": "Walpole had a garden seat made like an enormous sea shell, and it astonished his visitors. Only two drawings of it survive. This copy was made when the garden was restored in 2012.",
+    "how": "Drawn from [one photograph](commons-133831474). Its size is judged from the height of the seat. Its place is a guess from where the photograph was taken and the hedge behind it, and can be 10 metres out.",
+    "photos": ["commons-133831474"],
+    "ele": 9.8,
+    "evidence": {
+      "position": {"basis": "guess", "note": "From the position of the photograph, which is rough."},
+      "outline": {"basis": "guess", "note": "Judged from the height of the seat."},
+      "heights": {"basis": "guess", "note": "Judged from the height of the seat."},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.3343735, 51.4383828], "zoom": 21, "pitch": 62, "bearing": -12}
+  },
+  "model": {"file": "shell-bench.scad", "turn": 13.5}
+}

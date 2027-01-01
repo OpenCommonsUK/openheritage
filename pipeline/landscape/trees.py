@@ -19,6 +19,7 @@ from .osm import Osm
 
 RECORDED, WOOD, UNKNOWN, GUESSED = 0, 1, 2, 4
 SHORTEST, TALLEST = 2.2, 42  # metres. Anything taller is a bird, or a pylon
+PLAIN = ("broadleaf", "conifer")  # they say only whether a tree keeps its leaves
 OVER = 5  # metres that a crown can hang over a road from beside it
 CROWN = 6  # metres round a tree on OpenStreetMap that its crown is taken to reach at least
 SHRUB = 4  # metres. Shorter than this is a shrub
@@ -74,7 +75,27 @@ GENERA = {
     "Populus": "poplar",
     "Sequoiadendron": "giant-redwood",
     "Araucaria": "monkey-puzzle",
+    "Cedrus": "cedar",
 }
+# Names that aren't written as they are in data/models/shared/plants, and genera with nothing after them.
+ALSO = {
+    "Betula pendula": "silver-birch",
+    "Betula pubescens": "silver-birch",
+    "Betula utilis": "himalayan-birch",
+    "Betula jacquemontii": "himalayan-birch",
+    "Pinus nigra": "corsican-pine",
+    "Aesculus": "horse-chestnut",
+    "Alnus": "alder",
+    "Betula": "silver-birch",
+    "Carpinus": "hornbeam",
+    "Castanea": "sweet-chestnut",
+    "Crataegus": "hawthorn",
+    "Fagus": "beech",
+    "Fraxinus": "ash",
+    "Larix": "larch",
+    "Picea": "spruce",
+}
+LISTED = 5  # metres from where trees.csv has a tree to the top of its crown
 COPPER = re.compile("Fagus sylvatica.*purpurea", re.IGNORECASE)  # written many ways, such as 'Atropurpurea'
 SHAPED = "pleached"  # the form of a tree that somebody trained, which a tree isn't unless a garden's file says so
 WOODLAND = {"Conifer": 1, "Mixed mainly conifer": 1, "Broadleaved": 2, "Mixed mainly broadleaved": 2}
@@ -133,12 +154,17 @@ def run(job):
         name(plant, (stand == number[plant] + 1) & (height >= SHRUB), WOOD)
     trunks = cKDTree(np.c_[x, y])
     _single(osm, job.place.library.plants, number, trunks, kind, known)
+    if job.place.trees:
+        found = _listed(job.place.trees, job.place.library.plants, number, job.grid, trunks, kind, known)
+        print(f"  {found:,} of the {len(job.place.trees):,} trees in trees.csv have their kind")
     for rule in job.settings.get("planting", []):
         pick(rule, job.grid, trunks, number, kind, known)
         if "osm" not in rule:
             continue
         shapes = [LineString(osm.line(way)).buffer(rule["within"]) if "within" in rule else osm.area(way) for way in rule["osm"]]
         chosen = (burn(shapes, box, 1)[row, column] > 0) & _tall(rule, height)
+        if rule["plant"] in PLAIN:
+            chosen &= ~_named(kind, known, number)
         name(rule["plant"], chosen, RECORDED, rule.get("every", False))
     stands_there = ~_mistaken(job.settings.get("no_tree", []), job.grid, trunks, len(x))
     x, y, height, spread, kind, known = (each[stands_there] for each in (x, y, height, spread, kind, known))
@@ -155,6 +181,11 @@ def run(job):
     spread[slim] = np.minimum(spread[slim], np.maximum(height[slim] * SLIM, 0.8))
     np.savez(job.work / "trees.npz", x=x, y=y, height=height, spread=spread, kind=kind, known=known, kinds=np.array(kinds))
     print(f"  {len(x):,} trees: " + ", ".join(f"{n:,} {kinds[k]}" for k, n in Counter(kind.tolist()).most_common(8)))
+
+
+def _named(kind, known, number):
+    """Which trees are recorded as one kind. A line that says only that everything here is broadleaved knows less about them."""
+    return (known == RECORDED) & ~np.isin(kind, [number[plant] for plant in PLAIN])
 
 
 def _tall(rule, height):
@@ -335,17 +366,51 @@ def _mistaken(points, grid, trunks, count):
     return wrong
 
 
+def _plant_of(species, latin, genus=None):
+    """The plant that stands for a scientific name, or None if nothing in the library looks like it."""
+    if COPPER.match(species):
+        return "copper-beech"
+    species = species.strip()
+    plain = species.split(" '")[0]  # without the name of a variety
+    return latin.get(species) or latin.get(plain) or ALSO.get(plain) or GENERA.get(genus or species.split(" ")[0])
+
+
+def _latin(plants):
+    """The plants by their scientific names."""
+    named = {name: plant for name, plant in plants.items() if plant.get("scientificName") and plant["form"] != SHAPED}
+    return {plant["scientificName"]: name for name, plant in named.items()}
+
+
+def _listed(listed, plants, number, grid, trunks, kind, known):
+    """Trees that a council or a park's owner has listed one by one, in trees.csv. Returns how many now have their kind.
+
+    Somebody stood beside each one, so it doesn't matter what the satellite made of it. A tree of a kind that isn't in the
+    library stays as it was. Two that stand close together never share one trunk: the nearer one has it.
+    """
+    latin = _latin(plants)
+    points = grid.to_grid([(float(row["longitude"]), float(row["latitude"])) for row in listed])
+    far, tree = trunks.query(points, distance_upper_bound=LISTED)
+    taken = set()
+    for i in np.argsort(far):
+        if not np.isfinite(far[i]):
+            break
+        if tree[i] in taken:
+            continue
+        taken.add(tree[i])
+        if plant := _plant_of(listed[i]["species"], latin):
+            kind[tree[i]], known[tree[i]] = number[plant], RECORDED
+    return sum(1 for each in taken if known[each] == RECORDED)
+
+
 def _single(osm, plants, number, trees, kind, known):
     """Trees that OpenStreetMap maps one by one, with a species or genus."""
-    latin = {plant["scientificName"]: name for name, plant in plants.items() if plant.get("scientificName") and plant["form"] != SHAPED}
+    latin = _latin(plants)
     for node in osm.nodes:
         tags = osm.tags[node]
         if tags.get("natural") != "tree":
             continue
         species = tags.get("species") or tags.get("taxon") or ""
-        plant = latin.get(species) or GENERA.get(tags.get("genus") or species.split(" ")[0])
-        if COPPER.match(species):
-            plant = "copper-beech"
+        plant = _plant_of(species or tags.get("genus", ""), latin, tags.get("genus"))
         far, tree = trees.query(osm.point(node), distance_upper_bound=NEAR)
         if plant and np.isfinite(far):
             kind[tree], known[tree] = number[plant], RECORDED

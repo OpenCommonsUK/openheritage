@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [530300, 179500],
+  "extent": [530000, 179200, 530600, 179800],
+  "core": [530100, 179300, 530500, 179700],
+  "sentinel": {
+    "spring": "S2C_30UXC_20260525_0_L2A",
+    "summer": "S2B_30UXC_20260729_0_L2A",
+    "autumn": "S2C_30UXC_20251024_0_L2A",
+    "winter": "S2A_30UXC_20251225_0_L2A"
+  },
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "water": ["r28934"],
+  "water_colour": "#6e6044",
+  "view": {"center": [-0.12462653, 51.49942789], "zoom": 16.65, "pitch": 58, "bearing": -72},
+  "laser": {"survey": 2022, "fine": 2012, "flights": [2020, 2018]},
+  "photos": {
+    "left_out": [
+      "commons-119011251",
+      "commons-136797958",
+      "commons-136797959",
+      "commons-136797961",
+      "commons-136797962",
+      "commons-137272856",
+      "commons-137272858",
+      "commons-28353977",
+      "commons-28353981",
+      "commons-35141395",
+      "commons-42865004",
+      "commons-74488421"
+    ]
+  },
+  "guide": ["palace", "elizabeth-tower", "westminster-hall", "victoria-tower"]
+}

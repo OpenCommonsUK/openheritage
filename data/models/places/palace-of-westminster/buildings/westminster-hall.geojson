@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "westminster-hall",
+  "geometry": {"type": "Point", "coordinates": [-0.1253659, 51.49988948]},
+  "properties": {
+    "name": "Westminster Hall",
+    "osm": "w367642704;w367642724",
+    "wikidata": "Q114004148",
+    "building": "yes",
+    "ele": 4.3,
+    "how": "The ridge and eaves follow the laser survey. The [west side](commons-175371966) shows the lower range and the [slate roof](commons-175194815) shows its slope. The north doorway and window are approximate, following the [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1226284).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-aerial-photo"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The ridge and eaves follow the 2012 laser surface. The north doorway, finials and entrance heights are estimates."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The depths of the mouldings and the sizes of individual pinnacles are estimates."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "Westminster Hall dates from the reign of William II. The steep roof covers a single span of more than 20 metres. The great north window sits between two square towers.",
+    "photos": ["commons-175371966", "commons-175194815", "commons-175371971", "commons-35768815"],
+    "view": {"center": [-0.12537759, 51.49988458], "zoom": 18.2, "pitch": 56, "bearing": 150},
+    "listing": ["NHLE 1226284"]
+  },
+  "model": {"file": "westminster-hall.scad", "turn": -8.88}
+}

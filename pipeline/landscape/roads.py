@@ -26,7 +26,7 @@ SQUARE = 150  # metres. Streets are cut into squares of this size, so that each 
 LAP = 0.2  # metres that the pieces lie over each other, so that no gap shows
 
 
-def streets(osm, moved, box, without=()):
+def streets(osm, moved, box, without=(), infer_pavements=True):
     """The shapes of each hard surface and of the pavements, and the lines down the middle, all on the grid.
 
     OpenStreetMap seldom says whether a street has a pavement or a line, so both are guesses: a pavement where there are
@@ -52,7 +52,8 @@ def streets(osm, moved, box, without=()):
         line, wide = LineString(moved.get(way, osm.line(way))), _width(tags)
         if not line.intersects(here):
             continue
-        beside += _pavements(tags, line, wide, buildings, tree)
+        if infer_pavements or tags.get("sidewalk") or tags.get("sidewalk:both"):
+            beside += _pavements(tags, line, wide, buildings, tree)
         if surface == "asphalt" and _lined(tags) and wide >= NARROW:
             ends = [CLEAR if osm.ways[way][k] in joined else 0 for k in (0, -1)]
             if line.length > sum(ends) + 10:
@@ -129,7 +130,7 @@ def write(job, osm):
         return False
     moved = straightened(osm, np.load(job.work / "laser.npz")["brightness"], job.extent)
     laid_out = [garden.outline(osm) for garden in gardens.of(job.place)]  # which has paths of its own
-    shapes, lines = streets(osm, moved, job.extent, laid_out)
+    shapes, lines = streets(osm, moved, job.extent, laid_out, job.settings.get("infer_pavements", True))
     found = {kind: _squares(shape, job.extent, job.origin) for kind, shape in shapes.items()}
     if not any(found.values()):
         return False

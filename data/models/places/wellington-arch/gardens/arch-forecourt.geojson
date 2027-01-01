@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "arch-forecourt",
+  "keeps_trees": true,
+  "how": "The tarmac through the arch and all round it, and the wide path that leads to it on each side. Its edges follow the lawns and the footpath that OpenStreetMap has there, and photographs show that there is no grass inside them.",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.15172553, 51.50249271], [-0.15123667, 51.50246702], [-0.15103762, 51.50240093], [-0.15057683, 51.50239367],
+            [-0.15053181, 51.50243792], [-0.15021502, 51.50243293], [-0.15019225, 51.5026394], [-0.15056573, 51.50266777], [-0.15108412, 51.50267594],
+            [-0.15171862, 51.50266346], [-0.15172553, 51.50249271]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "tarmac",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.15168106, 51.50252348], [-0.15120678, 51.50249353], [-0.15112202, 51.50245172], [-0.15103678, 51.5024216], [-0.15076366, 51.50240561],
+            [-0.15060472, 51.50241659], [-0.15056007, 51.50245186], [-0.15025731, 51.50245607], [-0.15022214, 51.50261289],
+            [-0.15040915, 51.50262034], [-0.15056664, 51.5026453], [-0.15101303, 51.50265234], [-0.1511151, 51.50262248], [-0.15163367, 51.50262615],
+            [-0.15170494, 51.50264526], [-0.15168106, 51.50252348]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "asphalt"}
+    }
+  ]
+}

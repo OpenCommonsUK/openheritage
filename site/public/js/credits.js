@@ -21,6 +21,15 @@ export function listing(entry) {
   const [list, number] = entry.split(' ');
   return { NHLE: 'https://historicengland.org.uk/listing/the-list/list-entry/' + number }[list];
 }
+// The address of an official website as we link to it, which tells whoever runs it that the visitor came from us. The data has it without this.
+// Some websites say a page isn't there if its address has anything added, so links to those stay as they are.
+const AS_THEY_ARE = new Set(['www.theforthbridges.org']);
+export function referred(url) {
+  const to = new URL(url);
+  if (AS_THEY_ARE.has(to.hostname)) return url;
+  to.searchParams.set('ref', 'openheritage.uk');
+  return to.href;
+}
 export const SOFTWARE = [
   ['MapLibre GL JS 6.21.0', 'https://maplibre.org/', 'The map', 'BSD 3-Clause'],
   ['three.js r187', 'https://threejs.org/', 'Buildings, trees and plants in 3D', 'MIT'],

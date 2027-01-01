@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "east-pier-extension",
+  "geometry": {"type": "Point", "coordinates": [-0.61172081, 54.49356814]},
+  "properties": {
+    "name": "East Pier extension",
+    "osm": "w162295173",
+    "man_made": "breakwater",
+    "ele": 0,
+    "how": "The line, the width and the heights are from the [laser survey](environment-agency-lidar). The posts, the rails and the light follow photographs on Geograph of [the end](https://www.geograph.org.uk/photo/5582701) and [its side facing the harbour](https://www.geograph.org.uk/photo/5507734).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["geograph"],
+        "note": "How far apart the posts are, the shape of the footbridge, and how the wall goes on under the sea"
+      }
+    }
+  },
+  "model": {"file": "east-pier-extension.scad", "turn": 0, "holds_ground": true}
+}

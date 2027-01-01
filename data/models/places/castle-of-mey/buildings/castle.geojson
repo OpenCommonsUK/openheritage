@@ -1,0 +1,39 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "castle",
+  "geometry": {"type": "Point", "coordinates": [-3.22504353, 58.64711325]},
+  "properties": {
+    "name": "Castle of Mey",
+    "osm": "r3958084",
+    "wikidata": "Q1049589",
+    "building": "yes",
+    "historic": "castle",
+    "ele": 25.3,
+    "how": "The outline follows [OpenStreetMap](openstreetmap). The towers on opposite corners follow the [1911 inventory](caithness-inventory). We estimated the heights from the width of the [south front](commons-66780103), then used the [west side](commons-107805916), [court](commons-144385199), [rear roof](commons-35094413) and [entrance](commons-62816455) for the details.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["openstreetmap", "caithness-inventory", "wikimedia-commons"],
+        "note": "The mapped footprint is simplified. The south-east tower is drawn 8.9 m wide by eye from the [south front](commons-66780103). The porch angles, tower junctions and depth of the rear wings are estimates."
+      },
+      "heights": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "os-terrain-50"],
+        "note": "No open laser survey was found here. The ground level comes from the 2013 OS Terrain 50 tile ND27. All building heights are estimates from photographs."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "historic-environment-scotland-list"],
+        "note": "Windows and turrets follow the photographs. The numbers of battlements and chimney pots are approximate. The camera positions for the [west corner](commons-117894485) and [porch](commons-62816455) are estimates from matching features, uncertain by about 3 m. The porch arcade does not align closely. Carving is simplified and unseen courtyard and east walls are left plain."
+      }
+    },
+    "listing": ["HES LB1797"],
+    "group": "Buildings",
+    "view": {"center": [-3.22478546, 58.64712469], "zoom": 19.25, "pitch": 67, "bearing": 16},
+    "description": "Three small dormers line the slate roof between the corner turrets. Above the arched entrance, five narrow windows light the hall. The square tower to the right rises five storeys.",
+    "photos": ["commons-66780103", "commons-107805916", "commons-117894485", "commons-135699645", "commons-144385199", "commons-62816455"]
+  },
+  "model": {"file": "castle.scad", "turn": 0}
+}

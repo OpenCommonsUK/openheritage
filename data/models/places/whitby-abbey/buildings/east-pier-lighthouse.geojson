@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "east-pier-lighthouse",
+  "geometry": {"type": "Point", "coordinates": [-0.61184884, 54.49286498]},
+  "properties": {
+    "name": "East Pier Lighthouse",
+    "osm": "n689391586",
+    "wikidata": "Q26552565",
+    "man_made": "lighthouse",
+    "ele": 7.9,
+    "how": "The heights and the width of the gallery are from the [laser survey](environment-agency-lidar). The rest follows photographs on Geograph of [the side with the door](https://www.geograph.org.uk/photo/700071) and [the side facing the harbour](https://www.geograph.org.uk/photo/7963332).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "geograph"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["geograph"], "note": "The side that faces the sea"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "geograph"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"], "others": [{"value": "1855", "sources": ["wikipedia"]}]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1261631"],
+    "start_date": "1854",
+    "description": "This lighthouse is shorter and plainer than the one across the harbour mouth, and more than 20 years younger. Steps lead up to its door, and the lantern has eight sides.",
+    "view": {"center": [-0.61184884, 54.49286498], "zoom": 18.6, "pitch": 62, "bearing": -20}
+  },
+  "model": {"file": "east-pier-lighthouse.scad", "turn": 11.5}
+}

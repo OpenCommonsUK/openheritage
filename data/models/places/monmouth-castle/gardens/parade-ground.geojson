@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "parade-ground",
+  "keeps_trees": true,
+  "how": "The edges are where OpenStreetMap and the laser survey have the walls. Photographs show [tarmac right up to the house](commons-166340715).",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["welsh-lidar", "openstreetmap"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.71694427, 51.81244969], [-2.71687091, 51.8124888], [-2.71687632, 51.81264702], [-2.7160046, 51.81265234], [-2.71599788, 51.81259483],
+            [-2.71605769, 51.81252434], [-2.71639275, 51.81252229], [-2.71632958, 51.81219809], [-2.71667888, 51.81217977],
+            [-2.71680136, 51.81240201], [-2.71681218, 51.8124442], [-2.71694427, 51.81244969]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "tarmac",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.71694427, 51.81244969], [-2.71687091, 51.8124888], [-2.71687632, 51.81264702], [-2.7160046, 51.81265234], [-2.71599788, 51.81259483],
+            [-2.71605769, 51.81252434], [-2.71639275, 51.81252229], [-2.71632958, 51.81219809], [-2.71667888, 51.81217977],
+            [-2.71680136, 51.81240201], [-2.71681218, 51.8124442], [-2.71694427, 51.81244969]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "asphalt"}
+    }
+  ]
+}
