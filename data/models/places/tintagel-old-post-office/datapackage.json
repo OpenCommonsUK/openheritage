@@ -7,7 +7,12 @@
   "sources": [
     {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2027-01-01"},
     {"name": "environment-agency-lidar", "used_for": "Ground and surface heights", "accessed": "2027-01-01"},
-    {"name": "wikimedia-commons", "used_for": "Photographs, and what buildings look like", "accessed": "2027-01-01"}
+    {"name": "wikimedia-commons", "used_for": "Photographs, and what buildings look like", "accessed": "2027-01-01"},
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2027-01-01"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2027-01-01"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2027-01-01"},
+    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2027-01-01"},
+    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2027-01-01"}
   ],
   "resources": [
     {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
