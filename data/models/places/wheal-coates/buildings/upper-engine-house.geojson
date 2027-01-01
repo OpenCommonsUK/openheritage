@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "upper-engine-house",
+  "geometry": {"type": "Point", "coordinates": [-5.23186958, 50.30529603]},
+  "properties": {
+    "name": "Upper engine house",
+    "osm": "w511123637",
+    "ele": 94.3,
+    "group": "Buildings",
+    "description": "The upper engine house stands above the coastal pumping house. Its side walls are open to the sky.",
+    "how": "The [first photograph](commons-12995806) and [another view](commons-148100203) show the form and materials. The broken edges and sizes of the openings are approximate.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The outline was fitted to the mapped feature and the one-metre surface returns. Edges are approximate."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The principal height follows the surface survey. Smaller details and any missing upper courses are estimates."
+      },
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The broken edges and sizes of the openings are approximate."},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-12995806", "commons-148100203", "commons-141014169"],
+    "view": {"center": [-5.23186958, 50.30529603], "zoom": 20, "pitch": 56, "bearing": -25}
+  },
+  "model": {"file": "upper-engine-house.glb", "turn": 103}
+}

@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "towanroath",
+  "geometry": {"type": "Point", "coordinates": [-5.23310538, 50.30502054]},
+  "properties": {
+    "name": "Towanroath Shaft Engine House",
+    "osm": "w274838755;n7237341341",
+    "ele": 57.9,
+    "group": "Buildings",
+    "description": "The roofless stone engine house has three openings in the gable and a tall tapering chimney at one corner.",
+    "how": "The [first photograph](commons-160768076) and [another view](commons-13002574) show the form and materials. Wall thickness, opening sizes, brickwork and the top of the stack are estimates.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The outline was fitted to the mapped feature and the one-metre surface returns. Edges are approximate."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The principal height follows the surface survey. Smaller details and any missing upper courses are estimates."
+      },
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Wall thickness, opening sizes, brickwork and the top of the stack are estimates."},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-160768076", "commons-13002574", "commons-160767776", "commons-62440090"],
+    "view": {"center": [-5.23310538, 50.30502054], "zoom": 20, "pitch": 56, "bearing": -25}
+  },
+  "model": {"file": "towanroath.glb", "turn": -5}
+}

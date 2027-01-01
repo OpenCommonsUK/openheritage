@@ -4,5 +4,6 @@
   "origin": [170000, 50100],
   "extent": [169600, 49700, 170400, 50500],
   "core": [169800, 49900, 170200, 50300],
-  "laser": {"survey": 2022}
+  "laser": {"survey": 2022},
+  "guide": ["towanroath", "upper-engine-house"]
 }
