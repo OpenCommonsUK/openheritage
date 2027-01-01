@@ -1,0 +1,57 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "inside-the-hall",
+      "geometry": {"type": "Point", "coordinates": [-2.71692, 51.81229]},
+      "properties": {
+        "name": "Inside the hall",
+        "group": "Buildings",
+        "start_date": "1270~",
+        "description": "Grass grows where the floor of the hall was. Courts were held here until 1724, long after the rest of the castle had been pulled down. The low line of stones on the north side is the foot of a wall, and the doorway beside it leads into the Great Tower.",
+        "how": "The ground, which is about a metre and a half lower than the car park, comes from the laser survey. The walls are part of the castle.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+          "start_date": {"basis": "recorded", "sources": ["cadw-list"]},
+          "description": {"basis": "recorded", "sources": ["cadw-list"]}
+        },
+        "photos": ["commons-71553257", "commons-192429950", "commons-71553365"],
+        "label_height": 1,
+        "view": {"center": [-2.71694, 51.81232], "zoom": 20.2, "pitch": 55, "bearing": -40}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "parade-ground",
+      "geometry": {"type": "Point", "coordinates": [-2.71654975, 51.8124521]},
+      "properties": {
+        "name": "Parade ground",
+        "group": "Buildings",
+        "osm": "w172357260",
+        "description": "The open space between the ruins and Great Castle House is the regiment's parade ground, and a car park. The regiment's war memorial, a Celtic cross of about 1920, stands on its south side. The cross isn't drawn here.",
+        "how": "The ground comes from the laser survey, and its edges from OpenStreetMap. Cars, military vehicles and tubs of flowers are left out, because they move. The war memorial isn't drawn, because we found no open photograph of it.",
+        "evidence": {"position": {"basis": "measured", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["cadw-list"]}},
+        "photos": ["commons-166340715", "commons-123966542"],
+        "label_height": 2,
+        "view": {"center": [-2.71654975, 51.8124521], "zoom": 18.7, "pitch": 60, "bearing": -60}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "memorial-garden",
+      "geometry": {"type": "Point", "coordinates": [-2.71683442, 51.81210869]},
+      "properties": {
+        "name": "Memorial garden",
+        "group": "Gardens",
+        "description": "A small round garden beside the ruins, with tall grasses and lavender in rings round a gravel path, and a plain standing stone in the middle.",
+        "how": "Laid out from the laser survey, which shows the rings of beds and paths. The hedges, the posts and the stone are drawn from [a photograph](commons-158036576).",
+        "evidence": {"position": {"basis": "measured", "sources": ["welsh-lidar"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "photos": ["commons-158036576", "commons-156139626"],
+        "label_height": 2,
+        "view": {"center": [-2.71683442, 51.81210869], "zoom": 20, "pitch": 50, "bearing": -30}
+      }
+    }
+  ]
+}
