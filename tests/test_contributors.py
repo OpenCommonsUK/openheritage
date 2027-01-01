@@ -176,6 +176,14 @@ def test_the_total_for_somebodys_earlier_changes_is_used_in_place_of_what_they_s
     assert code["changes_with_models"] == 3
 
 
+def test_an_agent_with_several_names_is_one_and_a_vague_name_is_none(merge):
+    merge("maker", body=built("Agent: Codex"))
+    merge("maker", body=built("Agent: OpenAI Codex"))
+    merge("other", body=built("Agent: AI-assisted"))
+    listed()
+    assert json.loads(c.contributors()[0])["agents"] == [{"agent": "Codex", "people": 1, "changes": 2}]
+
+
 def test_it_is_not_worked_out_from_part_of_the_history(monkeypatch):
     monkeypatch.setattr(c.history, "_git", lambda *words: "true")
     with pytest.raises(Problem, match="unshallow"):
