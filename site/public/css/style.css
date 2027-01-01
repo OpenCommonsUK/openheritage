@@ -704,7 +704,10 @@ dd {
   padding: 0;
   list-style: none;
 }
-/* The panel of the map of every place. */
+/* The panel of the map of every place. It has no link back above its heading, so the heading needs more room. */
+#every .about {
+  padding-top: 18px;
+}
 #every .search {
   display: flex;
   gap: 6px;
@@ -1423,6 +1426,10 @@ dd {
   #filters {
     padding: 4px 18px 0;
     row-gap: 0;
+  }
+  /* The handle is above it here. */
+  #every .about {
+    padding-top: 4px;
   }
   #every .search {
     margin-top: 8px;
