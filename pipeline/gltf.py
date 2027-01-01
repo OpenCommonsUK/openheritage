@@ -192,7 +192,11 @@ def kind_of(picture):
 
 
 def write_glb(path, scene, names, extras=None, notice=""):
-    """Write the named features of a scene. `extras` maps a name to facts stored on its node."""
+    """Write the named features of a scene. `extras` maps a name to facts stored on its node.
+
+    The zero point of a clock's hand is the middle of its dial, so that it can be turned.
+    """
+    hands = {clock[hand]: (hand, clock) for clock in scene.mesh.clocks for hand in ("hour", "minute")}
     points, uvs, materials, _ = scene.mesh.arrays()
     curves = scene.mesh.normals
     binary, views, accessors, meshes, nodes = bytearray(), [], [], [], []
@@ -218,6 +222,11 @@ def write_glb(path, scene, names, extras=None, notice=""):
         corners = points[mine]
         flat = corners.reshape(-1, 3)
         middle = np.r_[(flat[:, :2].min(0) + flat[:, :2].max(0)) / 2, flat[:, 2].min()].round(2)
+        about = extras.get(name) if extras else None
+        if name in hands:
+            hand, clock = hands[name]
+            middle, (east, north) = np.array(clock["at"]).round(2), clock["three"]
+            about = {"clock": {"hand": hand, "shows": clock["shows"], "axis": [north, 0, east]}}  # out of the dial
         primitives = []
         for material in np.unique(materials[mine]):
             same = materials[mine] == material
@@ -237,7 +246,7 @@ def write_glb(path, scene, names, extras=None, notice=""):
             primitives.append({"attributes": attributes, "material": int(material)})
         meshes.append({"name": name, "primitives": primitives})
         node = {"name": name, "mesh": len(meshes) - 1, "translation": [middle[0], middle[2], -middle[1]]}
-        nodes.append({**node, "extras": extras[name]} if extras and name in extras else node)
+        nodes.append({**node, "extras": about} if about else node)
 
     looks, wrapped = [scene.place.library.materials[name] for name in scene.materials], {}
     drawn = np.concatenate([found for name in names for found in triangles[name]] or [np.array([], int)])

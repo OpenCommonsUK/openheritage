@@ -14,6 +14,7 @@ MATERIALS = [
   ["basalt-blocks", [0.248, 0.248, 0.248]],
   ["basalt-rubble", [0.41, 0.381, 0.349]],
   ["black-boards", [0.156, 0.152, 0.147]],
+  ["black-clock-dial", [0.937, 0.925, 0.886]],
   ["black-clock-face", [0.937, 0.925, 0.886]],
   ["black-iron", [0.137, 0.149, 0.153]],
   ["blackened-stone", [0.424, 0.392, 0.332]],
@@ -52,6 +53,7 @@ MATERIALS = [
   ["clay-tile", [0.609, 0.351, 0.242]],
   ["climbing-leaves", [0.408, 0.533, 0.219]],
   ["clipped-top", [0.449, 0.506, 0.283]],
+  ["clock-dial", [0.928, 0.912, 0.866]],
   ["clock-face", [0.928, 0.912, 0.866]],
   ["cobbles", [0.522, 0.49, 0.424]],
   ["concrete", [0.7, 0.684, 0.645]],
@@ -246,3 +248,4 @@ MATERIALS = [
 ];
 PARTS = [];  // the build lists the building's parts here, and in DRAW those it wants
 DRAW = [];
+HANDS = "";  // the build says here which hands of clocks it wants
