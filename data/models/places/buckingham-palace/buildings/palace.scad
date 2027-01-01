@@ -43,13 +43,15 @@ module shaft(x,y,z,h,r,m) translate([x,y,z]) {
 module balcony(w,out) {
   block(edge,0,-out,ledge-0.52,w,out+0.2,0.55);
   block(edge,0,-out,ledge+0.87,w,0.32,0.18);
-  for (i=[0:floor(w/0.55)]) block(white,-w/2+0.12+i*(w-0.24)/floor(w/0.55),-out,ledge,0.22,0.25,0.95);
+  block("balustrade",0,-out,ledge,w,0.21,0.95);
   for(s=[-1,1]) block(white,s*(w/2-0.15),-out,ledge,0.3,out+0.1,1);
 }
 
 module gateway(w) {
   material(edge) slab(0.12,0.37) arch("round",w+1.1,6.65);
   material("black-iron") slab(0.1,0.41) arch("round",w,6.1);
+  for(i=[-5:5]) block("iron",i*w/12,-0.49,0.1,0.075,0.09,5.86-w/2+sqrt(w*w/4-pow(i*w/12,2)));
+  for(z=[1,3.8]) block("gold-paint",0,-0.51,z,w,0.08,0.1);
   block(edge,0,-0.56,6,0.72,0.3,0.9);
 }
 
@@ -83,6 +85,7 @@ module east(w,n,project,centre=false) {
   } else {
     for(i=[1:6]) translate([(i-3.5)*bay,0,ledge]) pilaster(0.85,13.45,"plain",white,0.32);
     balcony(w,0.76);
+    block(white,0,0,22,w,0.42,1.08);
     block(edge,0,-0.1,24.1,w,0.38,0.22);
     block("balustrade",0,-0.07,22.95,w,0.28,1.19);
   }
@@ -148,7 +151,13 @@ for(s=[-1,1]) {
 translate([0,-34.5,0]) rotate([0,0,180]) {
   range_windows(15,4.9,22);
   block(white,0,-2.5,-1,18.6,2.65,23.1);
-  translate([0,-2.5,0]) gateway(4.8);
+  translate([0,-2.5,0]) {
+    gateway(4.8);
+    for(x=[-5,0,5]) {
+      sash(x,8.2,2,4.2);
+      sash(x,15,2,3);
+    }
+  }
   for(x=[-7.5:5:7.5]) shaft(x,-3.6,7,14,0.68,white);
   block(white,0,-4.7,20.8,18,3,1.5);
   translate([0,-4.7,22.3]) pediment(18,3,white);
@@ -165,6 +174,13 @@ for(s=[-1,1]) {
     sash(0,8,2,4.2,buff);
     sash(0,15,2,2.6,buff);
     block(buff,0,-1.4,19.7,7.3,1.6,0.69);
+  }
+}
+translate([0,26,0]) {
+  for(x=[-4,0,4]) {
+    block("black-iron",x,-0.1,0,2.4,0.15,5.3);
+    sash(x,7,2.1,4.4,buff);
+    sash(x,14,2.1,3.3,buff);
   }
 }
 for(x=[-7.4,-5.7,5.7,7.4]) {

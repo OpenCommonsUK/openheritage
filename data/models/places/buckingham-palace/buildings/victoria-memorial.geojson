@@ -27,7 +27,7 @@
     "photos": ["commons-6488843"],
     "view": {"center": [-0.14058954, 51.50184773], "zoom": 19.2, "bearing": -110, "pitch": 65},
     "description": "A gilded winged figure crowns the Victoria Memorial at the head of the Mall, facing the palace forecourt.",
-    "group": "Monuments"
+    "group": "Buildings"
   },
   "model": {"file": "victoria-memorial.scad", "turn": 125}
 }
