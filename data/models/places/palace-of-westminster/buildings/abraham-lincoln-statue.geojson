@@ -23,7 +23,7 @@
       "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
       "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "group": "Statues in Parliament Square",
+    "group": "Buildings",
     "description": "Lincoln has just stood up from his chair to speak. This is a copy of a statue by Augustus Saint-Gaudens in Chicago, and it has stood here since 1920.",
     "photos": ["commons-203152781", "commons-61766372", "commons-52871815", "commons-24772980", "commons-193475578", "commons-131533223"],
     "view": {"center": [-0.12772752, 51.50052576], "zoom": 20.1, "pitch": 72, "bearing": 268},

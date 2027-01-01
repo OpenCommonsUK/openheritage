@@ -23,7 +23,7 @@
       "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
       "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "group": "Statues in Parliament Square",
+    "group": "Buildings",
     "description": "The 14th Earl of Derby was prime minister three times. Matthew Noble shows him in the robes of a university chancellor. Bronze pictures of his life go round the plinth. It was unveiled in 1874.",
     "photos": ["commons-160703284", "commons-79179763", "commons-127917916"],
     "view": {"center": [-0.12730916, 51.50078437], "zoom": 20.1, "pitch": 72, "bearing": 290},

@@ -23,7 +23,7 @@
       "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
       "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "group": "Statues in Parliament Square",
+    "group": "Buildings",
     "description": "Sir Robert Peel founded the Metropolitan Police in 1829, and police officers were called bobbies after him. This statue from the 1870s is by Matthew Noble.",
     "photos": ["commons-137321903", "commons-73214045", "commons-137949065"],
     "view": {"center": [-0.12729882, 51.50049194], "zoom": 20.1, "pitch": 72, "bearing": 270},

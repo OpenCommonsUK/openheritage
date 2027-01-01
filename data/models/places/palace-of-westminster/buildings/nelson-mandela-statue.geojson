@@ -23,7 +23,7 @@
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "group": "Statues in Parliament Square",
+    "group": "Buildings",
     "description": "Nelson Mandela holds out both arms as if he is speaking to the crowd. He came to the unveiling himself, in 2007. Ian Walters made the statue.",
     "photos": ["commons-101307963", "commons-140426308", "commons-109082688", "commons-107248067", "commons-122772856", "commons-48356892"],
     "view": {"center": [-0.12725217, 51.50041746], "zoom": 20.1, "pitch": 72, "bearing": 280}

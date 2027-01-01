@@ -23,7 +23,7 @@
       "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
       "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "group": "Statues in Parliament Square",
+    "group": "Buildings",
     "description": "George Canning was prime minister for only 119 days in 1827, before he died. Richard Westmacott dressed him like a Roman. The statue was put up in 1832 and moved here in 1867.",
     "photos": ["commons-193475609", "commons-159709137", "commons-180072162", "commons-14041736"],
     "view": {"center": [-0.127729, 51.50099926], "zoom": 20.1, "pitch": 72, "bearing": 290},

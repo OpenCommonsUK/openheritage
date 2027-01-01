@@ -23,7 +23,7 @@
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "group": "Statues in Parliament Square",
+    "group": "Buildings",
     "description": "The prime minister of the First World War throws out an arm as if in the middle of a speech. Glynn Williams made the statue, unveiled in 2007. The plinth is slate from Penrhyn in his home county, Caernarfonshire.",
     "photos": ["commons-192947363", "commons-42197047", "commons-160703270"],
     "view": {"center": [-0.1266633, 51.500846], "zoom": 20.1, "pitch": 72, "bearing": 348}

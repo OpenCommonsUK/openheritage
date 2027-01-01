@@ -23,7 +23,7 @@
       "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
       "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "group": "Statues in Parliament Square",
+    "group": "Buildings",
     "description": "Jacob Epstein made this striding figure of the South African prime minister and field marshal. It was unveiled in 1956, on a plinth of South African granite.",
     "photos": ["commons-38052347", "commons-180072136"],
     "view": {"center": [-0.12689337, 51.50085732], "zoom": 20.1, "pitch": 72, "bearing": 356},

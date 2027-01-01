@@ -23,7 +23,7 @@
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "group": "Statues in Parliament Square",
+    "group": "Buildings",
     "description": "Gandhi stands in a shawl with his hands together, lower and nearer to passers-by than the politicians. Philip Jackson made the statue, which was unveiled in 2015.",
     "photos": ["commons-41392752", "commons-101307958", "commons-160701770", "commons-52348673", "commons-141135778"],
     "view": {"center": [-0.12730394, 51.50056037], "zoom": 20.1, "pitch": 72, "bearing": 270}

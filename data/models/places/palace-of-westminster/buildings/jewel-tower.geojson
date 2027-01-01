@@ -29,7 +29,7 @@
       "commons-175205377",
       "commons-94632853"
     ],
-    "view": {"center": [-0.126409, 51.49845796], "zoom": 19.1, "pitch": 60, "bearing": 295},
+    "view": {"center": [-0.126409, 51.49845796], "zoom": 19.55, "pitch": 58, "bearing": 295},
     "listing": ["NHLE 1225529", "NHLE 1003580", "NHLE 1266310"]
   },
   "model": {"file": "jewel-tower.scad", "turn": -8.08}
