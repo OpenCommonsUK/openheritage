@@ -262,6 +262,7 @@ async function makeMap() {
   map.keyboard.enable();
   map.getCanvas().setAttribute('aria-label', 'Map. Arrow keys move, plus and minus zoom, Shift with arrow keys turns and tilts.');
   window.addEventListener('resize', () => {
+    map.resize(); // it would only see the new size later, and until then it has the camera somewhere else, perhaps under the ground
     fit();
     looking.again();
     far();
@@ -358,7 +359,7 @@ async function bring(slug) {
   far();
   $('load').hidden = true;
   ready();
-  window.heritage = { map, W, S, go, open, stand, view, D };
+  window.heritage = { map, W, S, go, open, stand: (v) => looking.raised(stand(v)), view, D };
   loadPlaces().catch((e) => console.log(e)); // the others, for when somebody looks further out
   if (S.all) return; // and it is there if somebody comes back to it
   if (S.past) {
@@ -644,7 +645,11 @@ function sheet() {
 function fit() {
   document.documentElement.style.setProperty('--sheet', $('panel').offsetHeight + 'px');
   if (standing && map?.isMoving()) return; // it is on its way there, and this would stop it
-  if (standing && W && !own) return void map.jumpTo(camera(standing.view), { going: true }); // or a taller window would be further back
+  if (standing && W && !own) {
+    const to = camera(standing.view); // or a taller window would be further back
+    looking.release({ pitch: to.pitch, jumps: true });
+    return void map.jumpTo(to, { going: true });
+  }
   map?.setPadding(pad());
 }
 function far() {
@@ -662,9 +667,10 @@ let opening = null, // the view of what the address says, if that isn't the whol
 let standing = null, // the viewpoint that the camera was sent to, for as long as that is open
   framed = false, // whether metres on the ground can be worked out for this place yet,
   measured = false; // and how high it is
-// The camera of a viewpoint: on the spot, turned to what it is for. The others are as they come. The map can't look up, or quite level,
-// so it looks at the ground a few metres ahead, and what is far away is in the top half of the picture.
-function stand({ from, to, height = 1.6, ...v }) {
+// The camera of a viewpoint: on the spot, turned to what it is for. The others are as they come. It looks at the ground, and what is
+// far away is in the top half of the picture, unless the viewpoint says how high above the ground to look. Then that is in the middle,
+// and the camera may look up to it. The rest is then as look-up.js has it: where the camera would be if it looked as low as STEEPEST.
+function stand({ from, to, height = 1.6, to_height: above, ...v }) {
   if (!from) return v;
   if (!framed) return { center: from, zoom: 19, pitch: 60, bearing: 0, back: 0 }; // there is no map to show it on yet
   const [a, b] = [from, to].map((at) => lngLatToFlat(...at)),
@@ -673,7 +679,8 @@ function stand({ from, to, height = 1.6, ...v }) {
     turn = Math.atan2(...ahead),
     high = (at) => (measured ? elevFlat(...at) : 0),
     eye = [...a, high(a) + height],
-    down = Math.max(Math.atan2(eye[2] - high(b), far), LEVEL),
+    wanted = Math.atan2(eye[2] - high(b) - (above ?? 0), far),
+    down = Math.max(wanted, LEVEL),
     way = [Math.sin(turn) * Math.cos(down), Math.cos(turn) * Math.cos(down), -Math.sin(down)],
     hit = measured && groundHit({ o: eye, d: way }, 20000, -Infinity),
     t = hit ? hit.t : height / Math.sin(down), // as if it were flat, until the heights are there
@@ -681,7 +688,7 @@ function stand({ from, to, height = 1.6, ...v }) {
   return {
     center,
     zoom: Math.log2(screens() / (512 * F.scale * t)),
-    pitch: 90 - (down * 180) / Math.PI,
+    pitch: 90 - ((above == null ? down : wanted) * 180) / Math.PI,
     bearing: (turn * 180) / Math.PI,
     back: 0,
   };
@@ -698,9 +705,10 @@ function go(v, ms = 3200) {
   if (arriving && touched) return; // it stays where they put it
   const why = v.own ? { own: true } : { going: true },
     jumps = still.matches || arriving,
-    up = !jumps && v.pitch > STEEPEST,
-    to = camera(up ? { ...v, pitch: STEEPEST } : v);
-  const high = looking.release({ pitch: to.pitch, then: up && v.pitch, jumps, data: why });
+    view = stand(v),
+    up = !jumps && view.pitch > STEEPEST,
+    to = camera(up ? { ...view, pitch: STEEPEST } : view);
+  const high = looking.release({ pitch: to.pitch, then: up && view.pitch, to: to.center, jumps, data: why });
   if (jumps) map.jumpTo(to, why);
   else {
     const low = map.getCenterElevation();

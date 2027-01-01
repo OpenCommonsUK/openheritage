@@ -84,7 +84,7 @@
           "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
           "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
         },
-        "view": {"from": [-2.71692, 51.81205], "to": [-2.71705, 51.8124]}
+        "view": {"from": [-2.71692, 51.81205], "to": [-2.71705, 51.8124], "to_height": 2}
       }
     }
   ]

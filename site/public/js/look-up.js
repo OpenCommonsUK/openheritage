@@ -82,6 +82,7 @@ export function lookUp(map, { metres, zoomAt, ready, built, still }) {
     map.setCenterClampedToGround(true);
     map.setMaxPitch(STEEPEST);
   }
+  const near = (a, b) => Math.abs(a.lng - b[0]) < 1e-6 && Math.abs(a.lat - b[1]) < 1e-6;
   const set = (to, data) => map.jumpTo(to, data),
     nudge = (pitch, bearing, data) => turn(map.getPitch() + pitch, map.getBearing() + bearing, data);
 
@@ -250,13 +251,14 @@ export function lookUp(map, { metres, zoomAt, ready, built, still }) {
   };
   map.on('moveend', () => {
     if (!flying || up || map.isMoving()) return;
-    const { then, data } = flying;
+    const { then, data, to } = flying;
     flying = null;
     if (map.getPitch() > STEEPEST + 0.01) return begin(eyeHere(), metres(map.getZoom()));
     if (!map.getCenterClampedToGround() && can()) set(lowered(eyeHere(), map.getBearing(), map.getPitch()), data); // somebody can have stopped it in the air
     settle();
-    // It looks up once it is there, unless somebody stopped it on the way
-    if (then && map.getPitch() > STEEPEST - 0.1) glideTo(then, map.getBearing(), 700, data);
+    // It looks up once it is there, unless somebody stopped it on the way. Where the ground is close under it, the map has raised it
+    // and it looks lower than it was told to, so that the middle of the view is what says it is there
+    if (then && near(map.getCenter(), to)) glideTo(then, map.getBearing(), 700, data);
   });
 
   return {
@@ -270,14 +272,14 @@ export function lookUp(map, { metres, zoomAt, ready, built, still }) {
     },
     // Before the map goes somewhere by itself. It `jumps` to a view that looks up, or flies to where that is and `then` looks up.
     // Says whether it comes from the air.
-    release({ pitch = 0, then = 0, jumps = false, data = null } = {}) {
+    release({ pitch = 0, then = 0, to = null, jumps = false, data = null } = {}) {
       hush();
       flying = null;
       const was = !!up;
       if (!was && pitch <= STEEPEST && !then) return false;
       if (was) end();
       else if (pitch > STEEPEST) map.setMaxPitch(HIGHEST);
-      flying = { then, data, jumps };
+      flying = { then, to, data, jumps };
       if (jumps) map.setCenterClampedToGround(pitch <= STEEPEST);
       return was;
     },
