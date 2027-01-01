@@ -126,6 +126,8 @@ Whoever makes a place, maintainers too, opens one issue for it with [the form](.
 
 `python3 -m pipeline making` prints what it would do and changes nothing.
 
+When a place is on the map, what is left to put right goes in one issue called "Kinwarton Dovecote: what still looks wrong". Give it the labels [`improve model`](../../../issues?q=is%3Aopen+label%3A%22improve+model%22), `model` and `good first issue` by hand. `model` is also on the places that are still being made, so `improve model` is what tells the two apart. A fault in code or materials that every place shares gets an issue of its own, with `shared code` instead of `improve model` and `good first issue`.
+
 ## Undo a change
 
 Revert the pull request. The place is made again as it was before, and sent. Files that are no longer made stay where they are until somebody deletes them.
