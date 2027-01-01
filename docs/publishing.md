@@ -164,6 +164,7 @@ We keep a copy of the Environment Agency's laser surveys, cut out around each pl
 
 - **How much is taken** comes from a place's official boundary, its outline on OpenStreetMap and the area of its model. If none of those is known, it goes by its tags. Half as much again as the place is across is kept around it, but at least 250 metres and at most 1 km.
 - **If some places fail**, the rest are still sent, and the workflow says which to run again.
+- **A few of the Agency's files are empty or damaged**, and the log names them. An older flight stands in for the points if there is one. If not, the place has fewer points or none.
 - **The map isn't made from it.** `landscape` downloads the Agency's whole squares, as before.
 
 ## The site
