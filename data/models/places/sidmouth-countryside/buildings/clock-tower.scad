@@ -64,11 +64,10 @@ material("iron") {
   translate([4.5, 1.05, TURRET[2] + 0.3]) turned([[0.24, 0], [0.16, 0.2], [0.1, 0.42]], 12);
   translate([4.5, TURRET[1].y + 0.02, 9.95]) rotate([-90, 0, 0]) cylinder(r = 0.62, h = 0.06, $fn = 20);
 }
-material("cream-paint") translate([4.5, TURRET[1].y + 0.07, 9.95]) {   // gilt numerals and hands on a black dial
+material("cream-paint") translate([4.5, TURRET[1].y + 0.07, 9.95]) {   // gilt numerals on a black dial
   for (k = [0 : 11]) rotate([0, k * 30, 0]) box([-0.035, 0, 0.4], [0.035, 0.03, 0.54]);
-  rotate([0, 85, 0]) box([-0.03, 0, -0.05], [0.03, 0.03, 0.42]);
-  rotate([0, 200, 0]) box([-0.035, 0, -0.05], [0.035, 0.03, 0.3]);
 }
+translate([4.5, TURRET[1].y + 0.07, 9.95]) rotate(180) clock_hands() { material("cream-paint") clock_hand(0.3, 0.07, 0.05, out = 0.035); material("cream-paint") clock_hand(0.42, 0.06, 0.05, out = 0.06); }
 material("white-paint") for (side = [-1, 1])   // the little hood over it
   translate([4.5, TURRET[1].y, 10.75]) rotate([0, side * 27, 0]) box([min(0, side * 0.85), 0, -0.04], [max(0, side * 0.85), 0.3, 0.04]);
 

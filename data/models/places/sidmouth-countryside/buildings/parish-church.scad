@@ -151,7 +151,8 @@ part("tower") {
     translate([along, 0, 0]) buttress(0.9, [[0.75, BELFRY], [0.35, 18.2]], base = -1.5);
   stand(faces[1][0], faces[1][1]) translate([4.1, 0, 13.1]) {
     material("iron") rotate([90, 0, 0]) cylinder(r = 0.95, h = 0.1, $fn = 24);
-    material("clock-face") translate([0, -0.1, 0]) rotate([90, 0, 0]) cylinder(r = 0.85, h = 0.05, $fn = 24);
+    material("cream-paint") for (h = [0 : 30 : 330]) translate([0, -0.1, 0]) slab(0.02, 0.02) rotate(h) translate([-0.04, 0.55]) square([0.08, 0.24]);
+    clock_hands() { material("cream-paint") clock_hand(0.42, 0.07, out = 0.125); material("cream-paint") clock_hand(0.74, 0.05, 0.12, out = 0.15); }
   }
   material("white-paint") translate([(a.x + b.x) / 2, (a.y + b.y) / 2, TOWER[2]]) cylinder(r = 0.05, h = 6.5, $fn = 6);
 }
