@@ -253,6 +253,7 @@ async function makeMap() {
     ready: () => measured && !S.all && !S.walking,
     built: () => W?.built,
     still: () => still.matches,
+    room: () => !!standing?.view.inside && (W?.built.roomBox() ?? true),
   });
   // Before anything is drawn, or the map would jump aside for the panel later. A new map takes no padding itself.
   map.jumpTo(camera(D ? opening || linked(D.view) : linked({ ...country(map, pad), back: 0 })));
@@ -359,7 +360,7 @@ async function bring(slug) {
   far();
   $('load').hidden = true;
   ready();
-  window.heritage = { map, W, S, go, open, stand: (v) => looking.raised(stand(v)), view, D };
+  window.heritage = { map, W, S, go, open, stand: (v) => looking.raised(stand(v)), room: (v) => showInside(roomOf(v)), view, D };
   loadPlaces().catch((e) => console.log(e)); // the others, for when somebody looks further out
   if (S.all) return; // and it is there if somebody comes back to it
   if (S.past) {
@@ -763,7 +764,7 @@ function keepView() {
 function outside({ center, zoom, pitch, bearing, elevation: loaded }) {
   const known = lands(),
     { elevation = loaded } = known;
-  if (!W || zoom < 15 || looking.keeps()) return known;
+  if (!W || zoom < 15 || looking.keeps() || standing?.view.inside) return known;
   const [tilt, turn] = [pitch, bearing].map((a) => (a * Math.PI) / 180),
     back = [-Math.sin(turn) * Math.sin(tilt), -Math.cos(turn) * Math.sin(tilt), Math.cos(tilt)], // from the ground to it
     away = screens() / (512 * 2 ** zoom * F.scale),
@@ -1634,6 +1635,7 @@ function open(q, move = true, replace = false) {
       S.pastHere = true;
     }
     mark(null);
+    showInside(roomOf(p.view));
     if (move && isViewpoint(p)) {
       standing = p;
       S.early ||= !measured; // it goes there again once it is known how high that is
@@ -2107,6 +2109,8 @@ function insideButton(p) {
     },
   });
 }
+// The room that a viewpoint is in, if it is in one
+const roomOf = (v) => (v?.inside && D.guide.find((x) => x.id === v.inside)?.inside) || null;
 function showInside(id) {
   if (!W || (S.inside ?? null) === id) return;
   S.inside = id;

@@ -1,7 +1,8 @@
 // Looking up. MapLibre turns the camera round a spot on the ground, and so it can't look level or higher: the camera would be under
 // the ground. From STEEPEST on it stays where it is instead and only its head turns, as somebody does who stands in front of
 // a tower. The middle of the view is then a point in the air, and the map's own gestures, which all need ground there, are
-// off until it looks down again.
+// off until it looks down again. In a room it is the same whichever way the camera looks, or the first turn would swing it out
+// through a wall.
 import { lngLatToFlat, flatToLngLat } from './frame.js';
 import { elevFlat } from './terrain.js';
 import { groundHit } from './scene.js';
@@ -10,6 +11,7 @@ export const STEEPEST = 84, // degrees. 0 looks straight down and 90 level
   HIGHEST = 165; // nearly straight up. At 180 left and right would mean nothing
 const LOW = 1.2, // metres above the ground that the camera stays at least
   WALL = 3, // and from a wall
+  ASIDE = 0.6, // and from what is in a room
   NEAR = 10, // metres to the middle of the view that it stays at least, which is also how much a turn of the wheel moves it
   OUT = 15; // the zoom where it stops, because buildings are too small to look up at
 const clamp = (n, least, most) => Math.min(most, Math.max(least, n)),
@@ -25,7 +27,8 @@ const along = (o, d, t) => o.map((v, k) => v + d[k] * t);
 
 // `metres` is how far the camera is from the middle of the view at a zoom, and `zoomAt` the other way round. `ready` is whether the
 // heights of the ground are known, `built` the buildings, if they are there, and `still` whether nothing should glide.
-export function lookUp(map, { metres, zoomAt, ready, built, still }) {
+// `room` is the box round the room that the camera is in, if it is in one, or true until the room is there.
+export function lookUp(map, { metres, zoomAt, ready, built, still, room }) {
   let up = null, // while it looks up: where the eye is, and how far from there the middle of the view is
     flying = null, // while the map goes somewhere by itself, from or to a view that looks up
     easing = 0;
@@ -63,19 +66,21 @@ export function lookUp(map, { metres, zoomAt, ready, built, still }) {
   // Turns the camera: its head when it looks up, and round the middle of the view as the map does otherwise
   function turn(pitch, bearing, data) {
     pitch = clamp(pitch, 0, HIGHEST);
-    if (pitch > STEEPEST && (up || can())) {
+    if ((pitch > STEEPEST || (up && room())) && (up || can())) {
       if (!up) {
         set({ pitch: STEEPEST, bearing }, data);
         begin(eyeHere(), metres(map.getZoom()));
       }
       return set(from(up.eye, pitch, bearing, up.away), data);
     }
-    if (up) {
-      set(lowered(up.eye, bearing), data);
-      end();
-      settle();
-    }
+    if (up) drop(bearing, data);
     set({ pitch: Math.min(pitch, STEEPEST), bearing }, data);
+  }
+  // Looks down, and is the map's again
+  function drop(bearing, data) {
+    set(lowered(up.eye, bearing), data);
+    end();
+    settle();
   }
   // The middle of the view stays on the ground from now on, as the map does by itself
   function settle() {
@@ -92,8 +97,11 @@ export function lookUp(map, { metres, zoomAt, ready, built, still }) {
       far = Math.hypot(...way);
     if (far > 1e-3) {
       const d = way.map((v) => v / far),
-        wall = built()?.pick(up.eye, d, far + WALL);
-      if (wall) eye = along(up.eye, d, Math.max(0, wall.t - WALL));
+        least = room() ? ASIDE : WALL,
+        wall = built()?.pick(up.eye, d, far + least);
+      if (wall) eye = along(up.eye, d, Math.max(0, wall.t - least));
+      const walls = room();
+      if (walls?.length) eye = eye.map((v, k) => (k < 2 ? clamp(v, walls[k] + 0.3, walls[k + 3] - 0.3) : v));
     }
     up.eye = [eye[0], eye[1], Math.max(eye[2], elevFlat(eye[0], eye[1]) + LOW)];
     if (zoomAt(up.away) < OUT) return turn(STEEPEST, map.getBearing(), data);
@@ -101,6 +109,7 @@ export function lookUp(map, { metres, zoomAt, ready, built, still }) {
   }
   // As much as so many steps of zoom would. Further out each step is longer
   function forward(steps, data) {
+    if (room()) return move(along(up.eye, lookWay(90, map.getBearing()), steps), data); // a pace, along the floor
     const now = Math.max(NEAR, up.away / 2 ** steps),
       by = steps > 0 ? up.away * (1 - 2 ** -steps) : up.away - now;
     up.away = now;
@@ -214,7 +223,7 @@ export function lookUp(map, { metres, zoomAt, ready, built, still }) {
         glide(300, (k) => {
           if (!up) return;
           const b = rad(map.getBearing()),
-            far = (up.away * k) / 4;
+            far = ((room() ? 2 : up.away) * k) / 4;
           move(
             [up.eye[0] + (Math.sin(b) * y + Math.cos(b) * x) * far, up.eye[1] + (Math.cos(b) * y - Math.sin(b) * x) * far, up.eye[2]],
             data,
@@ -256,6 +265,7 @@ export function lookUp(map, { metres, zoomAt, ready, built, still }) {
     if (map.getPitch() > STEEPEST + 0.01) return begin(eyeHere(), metres(map.getZoom()));
     if (!map.getCenterClampedToGround() && can()) set(lowered(eyeHere(), map.getBearing(), map.getPitch()), data); // somebody can have stopped it in the air
     settle();
+    if (room() && can() && (!to || near(map.getCenter(), to))) return begin(eyeHere(), metres(map.getZoom()));
     // It looks up once it is there, unless somebody stopped it on the way. Where the ground is close under it, the map has raised it
     // and it looks lower than it was told to, so that the middle of the view is what says it is there
     if (then && near(map.getCenter(), to)) glideTo(then, map.getBearing(), 700, data);
@@ -276,7 +286,7 @@ export function lookUp(map, { metres, zoomAt, ready, built, still }) {
       hush();
       flying = null;
       const was = !!up;
-      if (!was && pitch <= STEEPEST && !then) return false;
+      if (!was && pitch <= STEEPEST && !then && !room()) return false;
       if (was) end();
       else if (pitch > STEEPEST) map.setMaxPitch(HIGHEST);
       flying = { then, to, data, jumps };
@@ -284,12 +294,12 @@ export function lookUp(map, { metres, zoomAt, ready, built, still }) {
       return was;
     },
     // Looks down far enough for the rest of the map to work
-    down: () => up && turn(STEEPEST, map.getBearing()),
+    down: () => up && drop(map.getBearing()),
     // After the window has changed size
     again: () => up && set(from(up.eye, map.getPitch(), map.getBearing(), up.away)),
     // An address says where the camera is with a spot on the ground. For one that looks up, that is the spot that it would look at if
     // it looked as low as STEEPEST, which needs nothing more in the address.
-    said: () => (up ? { ...lowered(up.eye, map.getBearing()), pitch: map.getPitch() } : null),
+    said: () => (up ? { ...lowered(up.eye, map.getBearing(), Math.min(map.getPitch(), STEEPEST)), pitch: map.getPitch() } : null),
     raised(view) {
       if (!(view.pitch > STEEPEST)) return view;
       const { center, zoom, pitch, bearing, ...rest } = view;
