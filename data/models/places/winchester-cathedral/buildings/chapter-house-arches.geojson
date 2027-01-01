@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "chapter-house-arches",
+  "geometry": {"type": "Point", "coordinates": [-1.31352516, 51.06032761]},
+  "properties": {
+    "name": "Arches of the chapter house",
+    "group": "Buildings",
+    "historic": "ruins",
+    "ele": 35.0,
+    "description": "Five round arches on fat Norman columns are what is left of the way from the cloister into the chapter house. The middle arch is wider and higher than the others. The monks' meeting room behind them was pulled down in 1570, and there is grass in its place.",
+    "how": "The line of the wall, its length and the height of its tiles are from the laser survey of 2021, and so is the low wall on the south side of the grass. The arches, columns and door are scaled from that height in photographs from [the south-west](commons-137767005), [the nave](commons-137767087) and [across the lawn](commons-137767062), and the carving from [a closer one](commons-137767050).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The tiles and the walls are measured. The columns and the arches are scaled from photographs"
+      },
+      "details": {
+        "basis": "guess",
+        "note": "The side towards the grass, which is drawn like the other. The traces of blocked arches in the plain wall are left out",
+        "sources": ["wikimedia-commons"]
+      },
+      "description": {"basis": "recorded", "sources": ["victoria-county-history", "bells-cathedrals"]}
+    },
+    "photos": ["commons-137767005", "commons-137767050", "commons-137767087", "commons-137767062"],
+    "view": {"center": [-1.31354, 51.06031], "zoom": 20, "pitch": 70, "bearing": 118}
+  },
+  "model": {"file": "chapter-house-arches.scad", "turn": -17.25}
+}

@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "churchyard-tombs",
+  "geometry": {"type": "Point", "coordinates": [-1.31311486, 51.06069797]},
+  "properties": {
+    "name": "Churchyard tombs",
+    "ele": 36.0,
+    "how": "The tombs to the east are placed from [a photograph taken by drone](commons-174974415), fitted to the few that the laser survey found, so each can be a metre or two out. Those to the north are where the laser points show something low and solid in the grass.",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+      "outline": {"basis": "guess", "note": "The size of each tomb"},
+      "heights": {"basis": "guess", "note": "The low slabs to the east. Those to the north are from the laser survey"},
+      "details": {"basis": "guess", "note": "The shape of each tomb, and there are more in the churchyard than are drawn"}
+    },
+    "photos": ["commons-174974415", "commons-14464804"]
+  },
+  "model": {"file": "churchyard-tombs.scad", "turn": -17.25}
+}
