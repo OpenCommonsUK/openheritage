@@ -34,22 +34,51 @@ module sash(x,z,w,h,m=edge,hood=false) translate([x,0,z]) {
     polygon([[-w/2-0.32,0],[w/2+0.32,0],[0,0.63]]);
 }
 
+// The bases have two torus mouldings. A bell, corner scrolls and a
+// square abacus give the silhouette of the capitals in Commons 33269382.
 module shaft(x,y,z,h,r,m) translate([x,y,z]) {
-  block(m,0,-1.35*r,0,2.7*r,2.7*r,0.45);
-  material(m) translate([0,0,0.38]) cylinder(h=h-0.8,r1=r,r2=r*0.85,$fn=8);
-  material(m) translate([0,0,h-0.95]) cylinder(h=0.68,r1=r*0.83,r2=r*1.28,$fn=8);
+  rich = r>=0.58;
+  block(m,0,-1.35*r,0,2.7*r,2.7*r,0.33);
+  material(m) turned([[1.25*r,0.3],[1.25*r,0.47],[1.03*r,0.54],
+      [1.1*r,0.63],[r,0.7],[r*0.85,h-1.18],[r*0.99,h-1.12],
+      [r*0.95,h-1.04],[r*1.28,h-0.37],[r*1.33,h-0.28]],rich?16:10);
+  if(rich) for(k=[-1,1]) {
+    material(edge) translate([k*r,-r,h-0.52]) rotate([90,0,0]) cylinder(r=0.19,h=0.16,$fn=8);
+    for(i=[0:1]) translate([k*(0.2+i*0.38),-r*0.92,h-1.07])
+      rotate([0,k*(9+i*13),0]) material("carved-stone") slab(0.25,0.1)
+        polygon([[-0.06,0],[-0.15,0.41],[0,0.68],[0.15,0.41],[0.06,0]]);
+  }
   block(m,0,-1.34*r,h-0.32,2.68*r,2.68*r,0.32);
 }
 
+// A vase on a short neck between a continuous foot and coping.
+module spindle() material("ashlar")
+  turned([[0.112,0],[0.075,0.13],[0.128,0.26],[0.057,0.55],[0.105,0.71]],6);
+
 module balcony(w,out) {
   block(edge,0,-out,ledge-0.52,w,out+0.2,0.55);
-  block(edge,0,-out,ledge+0.87,w,0.32,0.18);
-  count = floor(w/0.76);
-  for(i=[1:count-1]) block("ashlar",-w/2+i*w/count,-out,ledge,0.215,0.21,0.95);
+  block(white,0,-out-0.09,ledge-0.17,w+0.12,out+0.22,0.17);
+  block(edge,0,-out,ledge+0.87,w,0.34,0.18);
+  count = floor(w/(out>1?0.48:0.65));
+  for(i=[1:count-1]) let(x=-w/2+i*w/count) {
+    if(i%7==0) block(white,x,-out,ledge,0.36,0.35,0.94);
+    else if(out>1) translate([x,-out+0.17,ledge+0.17]) spindle();
+    else block("ashlar",x,-out,ledge,0.2,0.21,0.95);
+  }
+  if(out>1) block(edge,0,-out,ledge,w,0.34,0.18);
   for(s=[-1,1]) block(white,s*(w/2-0.15),-out,ledge,0.3,out+0.1,1);
 }
 
+// Radial joints around the carriage arches. The ground-storey masonry
+// is rusticated, in contrast to the smooth pilasters of the upper floors.
+module arch_stones(w) {
+  for(i=[-7:7]) translate([0,0,6.1-w/2]) rotate([0,12*i,0])
+    translate([0,0,w/2]) material(white) slab(0.08,0.47)
+      polygon([[-w*0.049,0],[w*0.049,0],[w*0.049+0.05,0.5],[-w*0.049-0.05,0.5]]);
+}
+
 module gateway(w) {
+  arch_stones(w);
   material(edge) slab(0.12,0.37) arch("round",w+1.1,6.65);
   material("black-iron") slab(0.1,0.41) arch("round",w,6.1);
   for(i=[-5:5]) block("iron",i*w/12,-0.49,0.1,0.075,0.081,5.86-w/2+sqrt(w*w/4-pow(i*w/12,2)));
@@ -78,6 +107,15 @@ module east(w,n,project,centre=false) {
     }
     sash(x,7.95,1.95,3.98,edge,!project);
     sash(x,14.4,1.85,3.05);
+    for(z=[7.95,14.4]) {
+      block(white,x,-0.36,z-0.18,2.48,0.42,0.19);
+      for(k=[-1,1]) block(edge,x+k*1.06,-0.23,z,0.16,0.24,z<10?4.1:3.18);
+    }
+    for(k=[-1,1]) block("carved-stone",x+k*0.99,-0.43,11.67,0.21,0.45,0.46);
+    if (!project) {
+      block(edge,x,-0.25,18.55,3.05,0.3,0.24);
+      for(k=[-1,1]) block("carved-stone",x+k*1.06,-0.29,18.77,0.39,0.33,1.45);
+    }
     block("sash-window",x,-0.08,19.1,1.55,0.15,0.95);
   }
   if(centre) {
@@ -100,6 +138,16 @@ module east(w,n,project,centre=false) {
     for(i=[-floor(w/1.48):floor(w/1.48)]) block(white,i*0.72,-2.24,21.92,0.25,0.3,0.3);
     if(!centre) translate([0,-2,22.62]) material("carved-stone") slab(0.13,0.22)
       polygon([[-4.8,0],[4.8,0],[0,2.24]]);
+    // Central cartouche, scrolls and reclining forms are low-relief approximations.
+    translate([0,-2.16,22.76]) scale([w/18.6,1,1]) {
+      material(white) slab(0.19,0.24) polygon([[-0.85,1.57],[0.85,1.57],[0.68,0.46],[0,0],[ -0.68,0.46]]);
+      for(k=[-1,1]) scale([k,1,1]) {
+        material(edge) slab(0.13,0.19) polygon([[0.6,0.15],[1.55,1.38],[2.12,1.21],[3.1,0.58],[5.3,0.19],[4.8,0.04],[2.33,0.25]]);
+        material(white) translate([1.62,-0.14,1.51]) sphere(r=0.24,$fn=8);
+        for(i=[0:4]) translate([2.31+i*0.57,-0.17,0.09]) rotate([0,28,0])
+          block(white,0,-0.065,0,0.2,0.18,0.8-0.12*i);
+      }
+    }
     translate([0,-2,22.5]) pediment(w,3.28,white);
     balcony(w,centre?3:2);
   } else {
@@ -961,6 +1009,22 @@ for(line=[return_line,south_line],i=[1:len(line)-1]) let(a=line[i-1],b=line[i],v
 }
 for(line=[return_line,south_line],i=[1,5,6,7]) translate([line[i][0],line[i][1],0]) side_pier();
 
+// Crown, shield, crossed palm branches and pierced iron bands.
+// Commons 27394922. Heraldic figures are represented by their outlines.
+module gate_badge() {
+  gold="gold-leaf";
+  material(gold) slab(0.19,0.05) polygon([[-0.48,0.52],[0.48,0.52],[0.41,-0.14],[0.25,-0.43],[0,-0.6],[-0.25,-0.43],[-0.41,-0.14]]);
+  material("green-bronze") slab(0.09,0.08) polygon([[-0.4,0.45],[0.4,0.45],[0.34,-0.14],[0.2,-0.37],[0,-0.49],[-0.2,-0.37],[-0.34,-0.14]]);
+  block(gold,0,-0.11,-0.48,0.065,0.05,0.94);
+  block(gold,0,-0.11,-0.02,0.74,0.05,0.068);
+  material(gold) slab(0.12,0.09) polygon([[-0.29,0.57],[-0.42,0.93],[-0.16,0.77],[0,1.12],[0.16,0.77],[0.42,0.93],[0.29,0.57]]);
+  for(k=[-1,1]) scale([k,1,1]) {
+    material("green-bronze") slab(0.19,0.01) polygon([[0.42,0.26],[0.67,0.64],[0.87,0.65],[1,0.26],[0.74,-0.35],[0.52,-0.52],[0.69,0.02]]);
+    for(i=[0:7]) rotate([0,-9*i,0]) translate([0,0,-1.23]) rotate([0,34,0])
+      material(gold) slab(0.15,0.035) polygon([[0,0],[0.095,0.27],[0,0.57],[-0.065,0.25]]);
+  }
+}
+
 // Forecourt frontage along OSM way 153405712. The gilding, finials
 // and upright spacing are simplified from Commons 39416501 and 27394922.
 translate([0,-88.6,0]) {
@@ -975,12 +1039,23 @@ translate([0,-88.6,0]) {
     for(x=[4.25,44,48.5,72]) translate([s*x,0,0]) {
       block(white,0,-0.61,-1.25,1.25,1.22,5.25);
       for(z=[0,3.8]) block(edge,0,-0.79,z,1.58,1.58,0.34);
+      block(edge,0,-0.68,3.23,1.38,1.36,0.17);
+      material("carved-stone") translate([0,-0.58,2.61]) rotate([90,0,0]) cylinder(r=0.35,h=0.18,$fn=12);
       if(x!=72) translate([0,0,4.1]) lantern();
       else material("black-iron") translate([0,0,4.14]) cylinder(r1=0.46,r2=0.24,h=0.76,$fn=8);
       if(x==72) material("gold-leaf") translate([0,0,4.89]) sphere(r=0.19,$fn=6);
     }
   }
   for(x=[-46.25,0,46.25]) let(w=x==0?7.4:3.4) {
+    if(x==0) {
+      for(k=[-1,1]) translate([k*1.84,-0.33,2.07]) gate_badge();
+      for(i=[-10:10]) translate([i*0.335,-0.17,3.44]) rotate([90,0,0])
+        material("black-iron") linear_extrude(0.1) difference() {
+          circle(r=0.175,$fn=10);
+          circle(r=0.117,$fn=10);
+        }
+      block("black-iron",0,-0.26,3.58,w,0.13,0.1);
+    }
     for(i=[-8:8]) block("black-iron",x+i*w/16,-0.06,-0.43,0.1,0.12,4.9-abs(i)*0.11);
     for(z=[-0.1,0.4,3.2]) block("black-iron",x,-0.21,z,w+0.12,0.14,0.15);
     for(s=[-1,1]) translate([x,0,4.32]) rotate([0,s*atan(1.7/w),0])
