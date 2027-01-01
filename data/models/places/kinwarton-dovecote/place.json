@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [410600, 258500],
+  "extent": [410480, 258320, 410720, 258560],
+  "core": [410480, 258320, 410720, 258560],
+  "sentinel": {
+    "spring": "S2C_30UWC_20260525_0_L2A",
+    "summer": "S2B_30UWC_20260709_0_L2A",
+    "autumn": "S2A_30UWC_20251101_1_L2A",
+    "winter": "S2A_30UWC_20250103_0_L2A"
+  },
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "roof_tiles"},
+  "view": {"center": [-1.84641323, 52.22428051], "zoom": 17.9, "bearing": -12, "pitch": 51},
+  "laser": {"survey": 2022, "flights": [2020]},
+  "guide": ["dovecote"]
+}
