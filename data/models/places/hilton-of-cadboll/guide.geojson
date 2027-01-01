@@ -15,6 +15,23 @@
         "photos": ["commons-139114047", "commons-144565074"],
         "view": {"center": [-3.8958, 57.7675], "zoom": 17.6, "pitch": 70, "bearing": -10}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "the-stone-by-the-chapel",
+      "geometry": {"type": "Point", "coordinates": [-3.8966, 57.76685]},
+      "properties": {
+        "name": "The stone by the chapel",
+        "group": "Viewpoints",
+        "photos": ["commons-144565052", "commons-144565074"],
+        "description": "This is a modern copy of a Pictish stone, carved by Barry Grove and set up where the old one stood. The real one is in the National Museum in Edinburgh.",
+        "how": "The spot is close to where [the carved side](commons-144565052) and [the stone by the chapel](commons-144565074) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.8966, 57.76685], "to": [-3.8963, 57.76701]}
+      }
     }
   ]
 }

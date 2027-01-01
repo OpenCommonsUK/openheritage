@@ -13,7 +13,7 @@
     "autumn": "S2C_30VVK_20261018_0_L2A",
     "winter": "S2A_30VVK_20250119_0_L2A"
   },
-  "guide": ["stone", "chapel", "cairns", "old-sea-cliff"],
+  "guide": ["stone", "chapel", "cairns", "old-sea-cliff", "the-stone-by-the-chapel"],
   "planting": [
     {"at": [[-3.897336, 57.767046], [-3.897491, 57.767124]], "plant": "hawthorn", "every": true},
     {
