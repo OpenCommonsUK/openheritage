@@ -225,6 +225,8 @@ For a place that is on the map already. It takes the ground, trees and photograp
    - under the picture, who took the photograph, its licence and a link to where it came from, which are all in `photos.csv`
 
    Ask the person to drop the picture into the issue in a web browser, because `gh` can't send one. Not every fault needs a picture. Choose the ones that are hard to put into words.
+
+   Each place has one issue for all its faults, called "Kinwarton Dovecote: what still looks wrong", with a box to tick for each. Add to it if it is there. A new one gets the labels `improve model`, `model` and `good first issue`. Only maintainers can add labels, so if you can't, leave them off and we will do it.
 3. **Take the pictures from before**, while nothing is changed:
 
    ```sh
