@@ -11,8 +11,11 @@
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
-      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "The kind of stone, and how high the parapet is. The lighthouse, the lamps and the wooden extension aren't drawn"}
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "Drawn up to 0.5 m higher than measured"},
+      "details": {
+        "basis": "guess",
+        "note": "The kind of stone, and how high the parapet is. The deck is drawn up to 0.5 m higher than the survey has it, to keep the ground under it"
+      }
     },
     "wikidata": "Q26545457"
   },
