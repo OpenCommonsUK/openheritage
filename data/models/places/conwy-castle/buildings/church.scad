@@ -59,9 +59,8 @@ module tower() {
       material("sky-blue-paint") slab(0.01, 0.13) circle(r = 0.88, $fn = 28);
       material("gold-paint") slab(0.01, 0.16) {
         for (a = [0 : 30 : 330]) rotate(a) translate([0, 0.72]) square([0.07, 0.17], center = true);
-        rotate(-60) translate([-0.04, -0.1]) square([0.08, 0.6]);
-        translate([-0.03, -0.1]) square([0.06, 0.8]);
       }
+      clock_hands() { material("gold-paint") clock_hand(0.5, 0.08, out = 0.165); material("gold-paint") clock_hand(0.7, out = 0.19); }
     }
   material("lead") box([-18.4, -5.3, 32.1], [-11, 3.9, 32.25]);
 }
