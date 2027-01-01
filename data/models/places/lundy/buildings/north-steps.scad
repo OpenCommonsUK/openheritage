@@ -26,14 +26,14 @@ stairs([0.0, 0.0,0],-39.159,1.950,
   [-0.0, 0.1, 0.11, 0.48, 1.08, 1.55, 2.04, 2.57, 3.1, 3.7, 4.62, 5.19, 5.78, 6.56, 7.57, 9.02, 9.67, 10.17, 11.23, 12.45, 14.24, 15.56, 17.48, 19.0, 20.58, 22.02, 23.34]);
 
 // At 44 to 49 m from the bend the 2024 flight sees granite about
-// 2.5 m above the treads to the right on the descent (commons-128795411).
+// 3 m above the treads to the right on the descent (commons-128795411).
 // Heights are relative to the bend. The breaks between rocks are estimates.
 rotate(-39.159) {
-  material("lichened-stone") hull() {
+  material("bare-rock") hull() {
     for (r = [[44.45,1.96,21.37],[45.38,2.02,22.68],[46.72,2.12,23.69],[48.21,2.37,24.32]])
       translate([r[0],r[1],r[2]-3.7]) rough_stone([1.86,2.52,3.7],floor(10*r[0]),taper = 0.12,slope = -0.25,sunk = 1.7);
   }
-  material("lichened-stone") {
+  material("bare-rock") {
     translate([43.12,2.41,15.9]) rough_stone([2.54,2.85,3.27],46,taper = 0.29,slope = -0.9);
     translate([47.36,3.82,17.85]) rough_stone([3.02,3.49,4.93],87,taper = 0.14,slope = -0.35);
   }
