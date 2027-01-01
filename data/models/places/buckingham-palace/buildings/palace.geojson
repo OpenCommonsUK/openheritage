@@ -1,0 +1,43 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "palace",
+  "geometry": {"type": "Point", "coordinates": [-0.14237734, 51.5011123]},
+  "properties": {
+    "name": "Buckingham Palace",
+    "osm": "r5208404",
+    "listing": ["NHLE 1239087"],
+    "wikidata": "Q42182",
+    "building": "palace",
+    "ele": 6.25,
+    "how": "The outline follows [OpenStreetMap](openstreetmap) and the roofs follow the [laser survey](environment-agency-lidar). The [forecourt railings](commons-39416501) follow the line mapped on OpenStreetMap. The [east front](commons-47978759) and [corner view](commons-33269382) show the columns and balconies. The [garden front](commons-113624932) shows the bow and the two conservatories. The [listed building entry](https://historicengland.org.uk/listing/the-list/list-entry/1239087) gives the arrangement of the windows.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Roof ridges and parapets are simplified. The heights of individual windows and mouldings are estimates from photographs."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "historic-england-list"],
+        "note": "The spacing of the columns, depth of the balcony and colours are approximate. Courtyard elevations and the southern ranges are simplified. The forecourt gates and railings are simplified. Sculptures, most chimneys and the Victoria Memorial are omitted."
+      }
+    },
+    "group": "Buildings",
+    "description": "Three pediments mark the front facing the Victoria Memorial. The central one shelters the balcony. On the garden side, a curved bay projects between two long rows of windows. Public visits are limited to selected dates and rooms.",
+    "view": {"center": [-0.14198, 51.5013], "zoom": 18, "pitch": 68, "bearing": -121},
+    "photos": [
+      "commons-47978759",
+      "commons-33269382",
+      "commons-6488843",
+      "commons-138046228",
+      "commons-113624932",
+      "commons-199085452",
+      "commons-108348602",
+      "commons-39416501"
+    ]
+  },
+  "model": {"file": "palace.scad", "turn": 125}
+}

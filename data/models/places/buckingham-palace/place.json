@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [529100, 179600],
+  "extent": [528800, 179300, 529400, 179900],
+  "core": [528900, 179400, 529300, 179800],
+  "sentinel": {
+    "spring": "S2C_30UXC_20260525_0_L2A",
+    "summer": "S2B_30UXC_20260729_0_L2A",
+    "autumn": "S2C_30UXC_20251024_0_L2A",
+    "winter": "S2A_30UXC_20251225_0_L2A"
+  },
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "view": {"center": [-0.14237734, 51.5011123], "zoom": 16.75, "pitch": 55, "bearing": -112},
+  "laser": {"survey": 2022, "fine": 2012, "flights": [2020, 2018]},
+  "guide": ["palace"]
+}
