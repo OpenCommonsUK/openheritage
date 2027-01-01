@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "quadriga",
+  "geometry": {"type": "Point", "coordinates": [-0.1508012, 51.50254244]},
+  "properties": {
+    "name": "Peace Descending on the Quadriga of War",
+    "group": "Buildings",
+    "historic": "memorial",
+    "artwork_type": "sculpture",
+    "artist_name": "Adrian Jones",
+    "start_date": "1912",
+    "ele": 34.05,
+    "description": "The bronze on top of the arch, by Adrian Jones. Four horses rear up, pulling a chariot of war driven by a boy. Peace, a huge winged woman, has just come down on the chariot behind him with a wreath of laurel in her hand, and he doesn't seem to have noticed. It was put up in January 1912.",
+    "how": "Modelled by a program, as smooth rounded forms, from photographs of [the front](commons-55560229), [the south side](commons-99754263), [the north-west](commons-28620630) and [the back](commons-51038734). Its size comes from the stone plinth under it, whose width and height the laser survey measured.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "It stands on the plinth, which was measured"},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+      "heights": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "About 9.7 m to the tips of the wings, give or take half a metre. The survey's points missed the wings"
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "english-heritage-description"],
+        "note": "The pose of each figure is from photographs. Faces, harness, the folds of cloth and the heap of arms behind the chariot are simpler than the real ones, and whatever is hidden between the horses is a guess"
+      },
+      "start_date": {"basis": "recorded", "sources": ["english-heritage-history"]},
+      "artist_name": {"basis": "recorded", "sources": ["english-heritage-description"]},
+      "description": {"basis": "recorded", "sources": ["english-heritage-description", "english-heritage-history"]}
+    },
+    "photos": ["commons-55560229", "commons-99754263", "commons-28620630", "commons-51038734", "commons-50168112", "commons-157271203"],
+    "view": {"center": [-0.15018, 51.50275], "zoom": 19.3, "pitch": 64, "bearing": 62}
+  },
+  "model": {"file": "quadriga.glb", "turn": -2.5}
+}

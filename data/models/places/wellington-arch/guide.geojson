@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "arch-forecourt",
+      "geometry": {"type": "Point", "coordinates": [-0.15115, 51.50255]},
+      "properties": {
+        "name": "Hyde Park Corner",
+        "group": "Landscape",
+        "description": "The green island in the middle of the roundabout, where the arch has stood since the 1880s. Memorials stand all round it: the Duke of Wellington on his horse, looking towards his old home at Apsley House, and the Royal Artillery's great stone gun. Across the road is the screen that Decimus Burton designed to go with the arch.",
+        "how": "The ground, the trees and the low walls are made from the laser survey, and the paths and lawns from OpenStreetMap. The tarmac round the arch is drawn by hand from [photographs](commons-123701441). The Australian, New Zealand and Machine Gun Corps memorials aren't drawn yet, or are only rough.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["english-heritage-history", "wikipedia"]}
+        },
+        "photos": ["commons-123701441", "commons-138048139"],
+        "view": {"center": [-0.1511, 51.5026], "zoom": 18, "pitch": 62, "bearing": 60}
+      }
+    }
+  ]
+}
