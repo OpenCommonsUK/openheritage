@@ -422,7 +422,7 @@ A place needs only its `place.json` for this. **Ours come first.** openheritage.
 - **Look at every one.** The choice is made from titles and from where the camera stood, and both can be wrong. Take out what doesn't show the place, and it won't be chosen again.
 - **Run it again whenever you like.** What is in `photos.csv` stays, and it only fills the gaps. You can add a photograph by hand too.
 - **A few places have hardly any.** It says so and gives what there is. Draw only what they show, call the rest a guess, and ask the person you work for if they can take some.
-- **A few places have a video from a drone**, which shows roofs and sides that no photograph does. `photos` prints the addresses of 24 stills from it. Download those and draw from them, but leave them out of `photos.csv`.
+- **Some places have videos**, many of them from a drone, which shows roofs and sides that no photograph does. `photos` prints the addresses of 24 stills from each. Download those and draw from them, but leave them out of `photos.csv`.
 - **For drawing a building**, you need its sides more than its best view. If one is missing, look for it on Wikimedia Commons and add that photograph by hand.
 
 ## Change something shared

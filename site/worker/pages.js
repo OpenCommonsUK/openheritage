@@ -620,7 +620,7 @@ const films = ({ id, videos }, files) =>
   videos
     .map((v) => {
       const at = (kind) => files + videoOf(id, `${v.id}.${kind}`);
-      return `<figure class="video">
+      return `<figure class="video${v.height > v.width ? ' tall' : ''}">
   <video controls muted playsinline preload="none" poster="${at('webp')}" width="${v.width}" height="${v.height}" aria-label="${escaped(v.title)}">
     <source src="${at('webm')}" type="video/webm" />
     <a href="${at('webm')}">${escaped(v.title)}</a>
