@@ -9,28 +9,28 @@
     "ele": 111.24,
     "group": "Buildings",
     "description": "A tall granite cross stands on a stepped plinth near the cliff edge.",
-    "how": "The [first photograph](commons-106333573) and [another view](commons-13722360) show the form and materials. The cross height and arm span use the scale of the nearby walker. The base and orientation are estimates.",
+    "how": "The [first photograph](commons-106333573) and [another view](commons-13722360) show the form and materials. The cross is estimated at 7.6 m from the nearby walker. Arm span, taper, base and bearing are estimates. The laser picks up the base but misses the head.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The cross height and arm span use the scale of the nearby walker. The base and orientation are estimates."
+        "note": "The cross is estimated at 7.6 m from the nearby walker. Arm span, taper, base and bearing are estimates. The laser picks up the base but misses the head."
       },
       "heights": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The cross height and arm span use the scale of the nearby walker. The base and orientation are estimates."
+        "note": "The cross is estimated at 7.6 m from the nearby walker. Arm span, taper, base and bearing are estimates. The laser picks up the base but misses the head."
       },
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The cross height and arm span use the scale of the nearby walker. The base and orientation are estimates."
+        "note": "The cross is estimated at 7.6 m from the nearby walker. Arm span, taper, base and bearing are estimates. The laser picks up the base but misses the head."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "photos": ["commons-106333573", "commons-13722360"],
-    "view": {"center": [-4.80315883, 50.21993423], "zoom": 20, "pitch": 56, "bearing": -25}
+    "view": {"center": [-4.80315883, 50.21993423], "zoom": 20.9, "pitch": 73, "bearing": -132}
   },
   "model": {"file": "dodman-cross.glb", "turn": 132}
 }

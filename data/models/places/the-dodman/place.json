@@ -5,5 +5,14 @@
   "extent": [199200, 38400, 201000, 40200],
   "core": [199700, 38900, 200500, 39700],
   "laser": {"survey": 2022},
-  "guide": ["dodman-cross"]
+  "sea": -2.5,
+  "guide": ["dodman-cross"],
+  "sentinel": {
+    "spring": "S2B_30UUA_20260526_0_L2A",
+    "summer": "S2C_30UUA_20260710_0_L2A",
+    "autumn": "S2A_30UUA_20261017_0_L2A",
+    "winter": "S2A_30UUA_20240119_0_L2A"
+  },
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"}
 }
