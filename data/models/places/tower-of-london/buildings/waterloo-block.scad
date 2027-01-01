@@ -106,7 +106,7 @@ translate([0.2, FRONT, 0]) {
   }
   material("weathered-lead") { box([-0.95, -2.45, 14.7], [0.95, -0.55, 16.7]); box([-1.08, -2.58, 16.65], [1.08, -0.42, 16.85]); }
   material("black-iron") for (x = [-0.4, 0.36], y = [-1.9, -1.1]) { box([x, y, 16.8], [x + 0.05, y + 0.05, 18]); box([-0.4, y, 17.95], [0.41, y + 0.05, 18]); }
-  for (q = [[0, -2.45, 0], [-0.95, -1.5, -90], [0.95, -1.5, 90]]) face(q[0], q[1], 15.7, q[2]) scale([0.88, 1, 0.88]) { material("black-iron") slab(0.02, 0.04) circle(r = 0.92, $fn = 24); material("gilding") slab(0.02, 0.07) circle(r = 0.8, $fn = 24); material("black-iron") slab(0.02, 0.1) { translate([-0.03, 0]) square([0.06, 0.6]); rotate(-60) translate([-0.03, 0]) square([0.06, 0.42]); } }
+  for (q = [[0, -2.45, 0], [-0.95, -1.5, -90], [0.95, -1.5, 90]]) face(q[0], q[1], 15.7, q[2]) scale([0.88, 1, 0.88]) { material("black-iron") slab(0.02, 0.04) circle(r = 0.92, $fn = 24); material("gilding") slab(0.02, 0.07) circle(r = 0.8, $fn = 24); clock_hands() { material("black-iron") clock_hand(0.42, 0.06, 0.05, out = 0.08); material("black-iron") clock_hand(0.6, 0.06, 0.05, out = 0.105); } }
 }
 material("lead") box([-1.4, -9, 13], [2.2, 10, 16.7]);
 
