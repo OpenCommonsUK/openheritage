@@ -30,7 +30,7 @@ SENDS = """<style>
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   while (!window.heritage) await wait(200);
   await wait(1500); // for it to go to the thing in the address
-  const { map, stand } = window.heritage;
+  const { map, stand, room } = window.heritage;
   // What is laid over the ground, and the other places. The public site can still be one that hasn't got them all
   const laid = ['sel-fill', 'sel-line', 'towns', 'dots', 'kinds', 'near-kinds', 'names', 'modelled', 'modelled-names', 'pictures'];
   for (const { id, source } of map.getStyle().layers)
@@ -45,6 +45,7 @@ SENDS = """<style>
   const still = { padding: { left: 0, top: 0, right: 0, bottom: 0 } };
   const usual = map.getVerticalFieldOfView();
   for (const [i, shot] of SHOTS.entries()) {
+    room?.(shot.view); // the public site can still be one that has no viewpoints in rooms
     if (shot.view) {
       map.setCenterClampedToGround(true); // an eye before this one may have changed both
       map.setVerticalFieldOfView(usual);

@@ -704,7 +704,10 @@ dd {
   padding: 0;
   list-style: none;
 }
-/* The panel of the map of every place. */
+/* The panel of the map of every place. It has no link back above its heading, so the heading needs more room. */
+#every .about {
+  padding-top: 18px;
+}
 #every .search {
   display: flex;
   gap: 6px;
@@ -1082,6 +1085,18 @@ dd {
   align-items: center;
   gap: 5px;
 }
+/* Another place, which this goes to */
+.lab.near,
+.lab.near:hover {
+  color: #fff;
+  text-decoration: none;
+}
+.lab.near:hover {
+  text-decoration: underline;
+}
+.lab.near::before {
+  content: '→ ';
+}
 .lab .rays svg {
   width: 18px;
   filter: drop-shadow(0 0 2px #000);
@@ -1115,6 +1130,9 @@ dd {
     0 0 3px #fff,
     0 0 6px #fff,
     0 0 6px #fff;
+}
+.snowy .lab.near {
+  color: #17212b;
 }
 .snowy .lab::after {
   background: #17212b;
@@ -1423,6 +1441,10 @@ dd {
   #filters {
     padding: 4px 18px 0;
     row-gap: 0;
+  }
+  /* The handle is above it here. */
+  #every .about {
+    padding-top: 4px;
   }
   #every .search {
     margin-top: 8px;
