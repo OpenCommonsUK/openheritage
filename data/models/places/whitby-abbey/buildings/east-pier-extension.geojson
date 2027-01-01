@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "east-pier-extension",
-  "geometry": {"type": "Point", "coordinates": [-0.61086481, 54.49149115]},
+  "geometry": {"type": "Point", "coordinates": [-0.61172081, 54.49356814]},
   "properties": {
     "name": "East Pier extension",
     "osm": "w162295173",

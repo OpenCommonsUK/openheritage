@@ -1,5 +1,5 @@
 // The outer part of the West Pier, which was added early in the 20th century: a timber deck on posts, standing on a concrete wall.
-// Lengths are in metres. x is east and y is north, from E 489900, N 511570 on the national grid, as for the West Pier, and z is height
+// Lengths are in metres. x is east and y is north, from E 489915, N 511800 on the national grid, and z is height
 // above the sea. The line, the widths and the heights are from the laser survey of 2020. The rest is from photographs. The posts stand upright.
 
 use <openheritage-1.scad>
@@ -14,10 +14,10 @@ GAP = 2.6;           // from one pair of posts to the next, a guess
 SPLAY = 0;        // how far the foot of each post leans outwards
 
 // Along the middle, going out to sea: [x, y, half the width of the concrete, half the width of the deck].
-LINE = [[15.0, 151.5, 1.6, 2.6], [14.7, 161.6, 3.1, 2.9], [13.9, 171.0, 3.2, 2.7], [12.2, 182.8, 3.1, 2.65], [10.4, 197.8, 3, 2.5], [8.9, 212.9, 3, 2.5], [8.7, 228.0, 3, 2.6], [9.3, 243.1, 3, 2.6], [10.0, 255.1, 3, 2.6], [11.1, 267.2, 3, 2.6], [13.1, 279.2, 3, 2.6], [14.7, 289.2, 3.3, 2.7], [16.5, 297.2, 4.3, 3], [18.6, 305.2, 4.4, 3.1], [19.0, 306.8, 3.9, 3.1]];
+LINE = [[0.0, -78.5, 1.6, 2.6], [-0.3, -68.4, 3.1, 2.9], [-1.1, -59.0, 3.2, 2.7], [-2.8, -47.2, 3.1, 2.65], [-4.6, -32.2, 3, 2.5], [-6.1, -17.1, 3, 2.5], [-6.3, -2.0, 3, 2.6], [-5.7, 13.1, 3, 2.6], [-5.0, 25.1, 3, 2.6], [-3.9, 37.2, 3, 2.6], [-1.9, 49.2, 3, 2.6], [-0.3, 59.2, 3.3, 2.7], [1.5, 67.2, 4.3, 3], [3.6, 75.2, 4.4, 3.1], [4.0, 76.8, 3.9, 3.1]];
 START = 10.1;         // how far along the deck begins
-BEACON = [18.2, 303.2];
-BRIDGE = [[19.4, 162.7], [26.4, 157.8]];
+BEACON = [3.2, 73.2];
+BRIDGE = [[4.4, -67.3], [11.4, -72.2]];
 
 function flat(p) = [p[0], p[1]];
 function way(i) = let (a = LINE[max(0, i - 1)], b = LINE[min(len(LINE) - 1, i + 1)], d = flat(b) - flat(a)) d / norm(d);

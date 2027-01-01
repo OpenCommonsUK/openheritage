@@ -1,5 +1,5 @@
 // The outer part of the East Pier, which was added early in the 20th century: a timber deck on posts, standing on a concrete wall.
-// Lengths are in metres. x is east and y is north, from E 490080, N 511570 on the national grid, as for the East Pier, and z is height
+// Lengths are in metres. x is east and y is north, from E 490020, N 511800 on the national grid, and z is height
 // above the sea. The line, the widths and the heights are from the laser survey of 2020. The rest is from photographs. The posts lean together in pairs.
 
 use <openheritage-1.scad>
@@ -14,10 +14,10 @@ GAP = 2.6;           // from one pair of posts to the next, a guess
 SPLAY = 0.75;        // how far the foot of each post leans outwards
 
 // Along the middle, going out to sea: [x, y, half the width of the concrete, half the width of the deck].
-LINE = [[-37.1, 153.5, 2.9, 2], [-39.1, 168.1, 3.2, 2], [-43.0, 183.1, 3.1, 2], [-48.8, 200.9, 2.9, 1.95], [-53.5, 213.2, 3, 2], [-58.9, 225.6, 2.9, 1.95], [-64.9, 238.0, 2.9, 2], [-71.3, 249.9, 3, 1.95], [-78.5, 261.6, 3, 1.95], [-86.5, 273.7, 3, 2.1], [-93.8, 283.5, 3.6, 2.1], [-99.1, 291.3, 4.4, 2.1], [-100.2, 293.0, 3.7, 2.1]];
+LINE = [[22.9, -76.5, 2.9, 2], [20.9, -61.9, 3.2, 2], [17.0, -46.9, 3.1, 2], [11.2, -29.1, 2.9, 1.95], [6.5, -16.8, 3, 2], [1.1, -4.4, 2.9, 1.95], [-4.9, 8.0, 2.9, 2], [-11.3, 19.9, 3, 1.95], [-18.5, 31.6, 3, 1.95], [-26.5, 43.7, 3, 2.1], [-33.8, 53.5, 3.6, 2.1], [-39.1, 61.3, 4.4, 2.1], [-40.2, 63.0, 3.7, 2.1]];
 START = 0.6;         // how far along the deck begins
-BEACON = [-99.1, 291.1];
-BRIDGE = [[-63.4, 155.1], [-39.4, 159.8]];
+BEACON = [-39.1, 61.1];
+BRIDGE = [[-3.4, -74.9], [20.6, -70.2]];
 
 function flat(p) = [p[0], p[1]];
 function way(i) = let (a = LINE[max(0, i - 1)], b = LINE[min(len(LINE) - 1, i + 1)], d = flat(b) - flat(a)) d / norm(d);
