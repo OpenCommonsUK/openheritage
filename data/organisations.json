@@ -1316,11 +1316,35 @@
       "website": "https://sandringhamestate.co.uk/"
     },
     {
+      "id": "scottish-courts-and-tribunals-service",
+      "name": "Scottish Courts and Tribunals Service",
+      "type": "public-body",
+      "description": "The public body that runs Scotland's courts and tribunals, and looks after their buildings.",
+      "website": "https://www.scotcourts.gov.uk/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q7437682"}]
+    },
+    {
+      "id": "scottish-parliament",
+      "name": "Scottish Parliament",
+      "type": "public-body",
+      "description": "Scotland's elected parliament, which makes laws on matters such as health, schools and justice. It first met in 1999.",
+      "website": "https://www.parliament.scot/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q206171"}]
+    },
+    {
       "id": "scottish-storytelling-centre",
       "name": "Scottish Storytelling Centre",
       "type": "church",
       "description": "Venue for live storytelling on Edinburgh's Royal Mile, opened in 2006. The Church of Scotland owns it, and it includes John Knox House.",
       "website": "https://www.scottishstorytellingcentre.com/"
+    },
+    {
+      "id": "senedd-cymru",
+      "name": "Senedd Cymru",
+      "type": "public-body",
+      "description": "The Welsh Parliament, which is elected to make laws for Wales and hold the Welsh Government to account.",
+      "website": "https://senedd.wales/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q493517"}]
     },
     {
       "id": "shah-jahan-mosque",
@@ -1422,12 +1446,28 @@
       "website": "https://www.staffordbc.gov.uk/"
     },
     {
+      "id": "states-assembly",
+      "name": "States Assembly",
+      "type": "public-body",
+      "description": "The elected parliament of Jersey.",
+      "website": "https://www.statesassembly.je/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q946944"}]
+    },
+    {
       "id": "states-of-alderney",
       "name": "States of Alderney",
       "type": "government",
       "description": "The parliament and government of Alderney.",
       "website": "https://alderney.gov.gg/",
       "identifiers": [{"scheme": "wikidata", "id": "Q7604031"}]
+    },
+    {
+      "id": "states-of-guernsey",
+      "name": "States of Guernsey",
+      "type": "government",
+      "description": "The parliament and government of Guernsey.",
+      "website": "https://www.gov.gg/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q1368324"}]
     },
     {
       "id": "stirling-council",
@@ -1596,6 +1636,14 @@
       "type": "public-body",
       "description": "Lighthouse authority for England, Wales, the Channel Islands and Gibraltar, and a charity for seafarers. It received its royal charter in 1514.",
       "website": "https://www.trinityhouse.co.uk/"
+    },
+    {
+      "id": "tynwald",
+      "name": "Tynwald",
+      "type": "public-body",
+      "description": "The parliament of the Isle of Man, made up of the House of Keys and the Legislative Council.",
+      "website": "https://tynwald.org.im/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q827704"}]
     },
     {
       "id": "uk-parliament",
