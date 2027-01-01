@@ -9,6 +9,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from pipeline import __main__ as command_line
 from pipeline import changed
 from pipeline import publish as p
 from pipeline.shapes import Problem
@@ -41,8 +42,9 @@ class Pretend:
         return (json.loads(self.files[name]), str(hash(self.files[name]))) if name in self.files else (None, None)
 
     def write(self, name, body, cache, tag=None):
-        now = self.read(name)[1]
-        assert tag is None or (now is None if tag == p.NEW else tag == now), "somebody else changed it"
+        if tag is not None:  # the others aren't all JSON
+            now = self.read(name)[1]
+            assert now is None if tag == p.NEW else tag == now, "somebody else changed it"
         self.files[name] = body
         self.order.append(name)
 
@@ -281,6 +283,27 @@ def test_models_that_something_newer_has_overtaken_are_not_sent(bucket, monkeypa
     monkeypatch.setattr(p, "overtaken", lambda slug: slug == "a-place")
     assert p.publish(bucket, PLACES)["a-place"] is None
     assert p.waiting(bucket)["models"] == ["a-place"]
+
+
+def test_the_last_job_sends_only_what_is_late_and_then_the_lists(bucket, monkeypatch):
+    everything(bucket)
+    monkeypatch.setattr(p, "Bucket", lambda: bucket)
+    monkeypatch.setattr(command_line, "places", lambda: PLACES)
+    for slug in PLACES:
+        bucket.now[slug, "model"] = "two"
+    bucket.order.clear()
+    monkeypatch.setattr("sys.argv", ["pipeline", "publish", "a-place", "--late"])
+    assert not command_line.main()
+    assert p.waiting(bucket)["models"] == ["b-place"] and bucket.order[-1] in LISTS
+    bucket.order.clear()
+    assert not command_line.main()
+    assert not [name for name in bucket.order if name.startswith("place/")] and "places.geojson" in bucket.order
+
+    bucket.make("b-place", *SLOW)
+    bucket.order.clear()
+    monkeypatch.setattr("sys.argv", ["pipeline", "publish", "b-place", "--landscape", "--part"])
+    assert not command_line.main()
+    assert p.waiting(bucket)["models"] == [] and not set(LISTS) & set(bucket.order)
 
 
 def test_what_was_merged_since_overtakes_only_the_places_it_changed(tmp_path, monkeypatch):
