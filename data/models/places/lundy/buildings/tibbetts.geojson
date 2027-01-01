@@ -24,7 +24,7 @@
       },
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "view": {"basis": "guess", "note": "The position of the photographer for commons-21921027 is estimated from the visible walls."}
+      "view": {"basis": "guess", "note": "Camera positions for commons-21921027 are estimated from the visible walls and ground."}
     },
     "ele": 135.86,
     "view": {"center": [-4.66554987, 51.18542248], "zoom": 18.9, "pitch": 67, "bearing": -32}

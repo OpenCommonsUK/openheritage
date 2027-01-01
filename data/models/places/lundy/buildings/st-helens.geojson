@@ -26,7 +26,7 @@
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
       "architect": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "view": {"basis": "guess", "note": "The position of the photographer for commons-168824752 is estimated from the visible walls."}
+      "view": {"basis": "guess", "note": "Camera positions for commons-171255196 and commons-168824752 are estimated from the visible walls and ground."}
     },
     "ele": 114,
     "view": {"center": [-4.66469802, 51.16441182], "zoom": 18, "pitch": 61, "bearing": -146}

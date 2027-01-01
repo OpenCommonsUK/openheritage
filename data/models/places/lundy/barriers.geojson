@@ -17,7 +17,7 @@
         "barrier": "wall",
         "height": 0.63,
         "ele": [45.49, 45.46, 45.56, 45.58, 45.56, 45.62, 46.48, 47.01, 47.73, 48.4, 48.58, 48.6],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -33,7 +33,7 @@
         "height": 1.4,
         "ele": [44.36, 44.65, 45.29, 45.28],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -49,7 +49,7 @@
         "height": 1.4,
         "ele": [46.34, 45.8, 45.63, 45.49],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -67,7 +67,7 @@
         "barrier": "wall",
         "height": 1.31,
         "ele": [48.74, 48.81, 48.54, 48.27, 47.75, 47.1, 47.02, 47.75, 48.2],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -91,7 +91,7 @@
           139.86
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -110,7 +110,7 @@
         "height": 1.4,
         "ele": [142.72, 142.65, 142.36, 142.59, 143.09, 143.35, 143.41],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -123,7 +123,7 @@
           [-4.67191379, 51.1666802]
         ]
       },
-      "properties": {"osm": "w179990101", "barrier": "wall", "height": 0.64, "ele": [139.99, 139.67, 139.33, 139.01, 138.7], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w179990101", "barrier": "wall", "height": 0.64, "ele": [139.99, 139.67, 139.33, 139.01, 138.7], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -150,7 +150,7 @@
           139.13, 139.65
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -174,7 +174,7 @@
           134.06, 134.82
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -194,7 +194,7 @@
         "height": 1.4,
         "ele": [97.68, 97.3, 97.28, 97.75, 97.65, 96.92, 96.16, 95.83, 96.03, 95.11, 94.53, 94.06],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -212,7 +212,7 @@
         "barrier": "wall",
         "height": 0.7,
         "ele": [95.32, 95.48, 95.82, 96.06, 96.4, 96.74, 97.16],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -231,7 +231,7 @@
         "height": 1.4,
         "ele": [44.67, 45.84, 46.06, 45.95, 44.28, 43.57, 43.69],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -250,7 +250,7 @@
         "height": 1.4,
         "ele": [58.02, 57.96, 57.72, 57.44, 57.43, 57.69, 57.74, 57.78],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -270,7 +270,7 @@
         "height": 1.4,
         "ele": [46.27, 47.82, 49.26, 49.0, 48.63, 48.56, 49.34, 50.12, 51.1, 51.69],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -291,7 +291,7 @@
         "height": 1.4,
         "ele": [46.23, 46.18, 46.02, 45.49, 42.98, 41.82, 41.37, 41.57, 40.03, 38.21, 39.26, 38.93, 40.53, 43.88, 45.48],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -324,7 +324,7 @@
           61.59, 61.0, 60.24, 59.35, 58.38, 57.69, 56.94, 56.11, 55.57, 55.14, 54.97, 54.83, 54.29, 53.55, 52.74, 51.47
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -343,32 +343,24 @@
         "barrier": "wall",
         "height": 0.7,
         "ele": [135.42, 134.99, 134.57, 133.93, 133.71, 133.25, 132.86, 132.39, 131.73, 132.21],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6714771, 51.1670931], [-4.67149385, 51.16719245], [-4.6715106, 51.1672918]]},
-      "properties": {
-        "osm": "w185626897",
-        "barrier": "wall",
-        "height": 1.4,
-        "ele": [139.42, 139.56],
-        "source:height": "assumed",
-        "material": "granite",
-        "width": 0.4
-      }
+      "properties": {"osm": "w185626897", "barrier": "wall", "height": 1.4, "ele": [139.42, 139.56], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6715393, 51.1674866], [-4.6715158, 51.1673221]]},
-      "properties": {"osm": "w185626898", "barrier": "wall", "height": 1.4, "ele": [140.02], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w185626898", "barrier": "wall", "height": 1.4, "ele": [140.02], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6564571, 51.1618765], [-4.6563135, 51.1618517], [-4.65616989, 51.1618269], [-4.6556953, 51.1617452]]},
-      "properties": {"osm": "w185626899", "barrier": "wall", "height": 0.76, "ele": [46.85, 46.83, 46.2], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w185626899", "barrier": "wall", "height": 0.76, "ele": [46.85, 46.83, 46.2], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -386,14 +378,14 @@
         "height": 1.4,
         "ele": [128.61, 129.01, 129.33, 129.54, 129.93, 130.28, 130.67, 131.05, 131.66, 132.33],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.67156239, 51.1672889], [-4.6718995, 51.1672768], [-4.6719603, 51.1672747]]},
-      "properties": {"osm": "w185626906", "barrier": "wall", "height": 1.32, "ele": [139.98, 140.2], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w185626906", "barrier": "wall", "height": 1.32, "ele": [139.98, 140.2], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -410,7 +402,7 @@
         "height": 1.4,
         "ele": [128.03, 127.91, 127.84, 128.01, 128.46, 128.71],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -429,7 +421,7 @@
         "height": 1.4,
         "ele": [47.22, 46.65, 46.22, 46.28, 46.47],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -448,7 +440,7 @@
         "height": 1.4,
         "ele": [123.36, 123.62, 123.76, 123.48, 123.31],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -475,7 +467,7 @@
           120.64, 120.02, 119.5, 119.13, 118.46, 117.9, 117.3, 116.7, 116.19, 115.64, 115.32, 114.87, 114.55, 114.32, 114.25
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -488,29 +480,29 @@
         "height": 1.4,
         "ele": [140.06, 139.93, 139.97],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6666158, 51.1697939], [-4.66665834, 51.1697918], [-4.66670089, 51.1697897]]},
-      "properties": {"osm": "w185626923", "barrier": "wall", "height": 0.7, "ele": [131.6, 131.78], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w185626923", "barrier": "wall", "height": 0.7, "ele": [131.6, 131.78], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6683052, 51.1730599], [-4.6684332, 51.1730852]]},
-      "properties": {"osm": "w224834031", "barrier": "wall", "height": 1.4, "ele": [133.14], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w224834031", "barrier": "wall", "height": 1.4, "ele": [133.14], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6682722, 51.1731295], [-4.6683891, 51.1731555]]},
-      "properties": {"osm": "w224834032", "barrier": "wall", "height": 1.4, "ele": [133.06], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w224834032", "barrier": "wall", "height": 1.4, "ele": [133.06], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.66921449, 51.1675908], [-4.6692227, 51.1676116]]},
-      "properties": {"osm": "w224834033", "barrier": "wall", "height": 1.4, "ele": [138.36], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w224834033", "barrier": "wall", "height": 1.4, "ele": [138.36], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -528,7 +520,7 @@
         "barrier": "wall",
         "height": 1.05,
         "ele": [68.27, 67.49, 66.61, 65.68, 64.81, 64.0, 63.04, 62.14, 61.97, 62.63, 63.28, 64.0, 64.69, 65.31, 65.97, 66.88, 68.07, 69.21, 70.28],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -547,7 +539,7 @@
         "height": 1.4,
         "ele": [133.01, 132.87, 132.87, 132.86, 132.84],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -565,7 +557,7 @@
         "barrier": "wall",
         "height": 1.07,
         "ele": [76.99, 75.79, 74.19, 73.32, 73.75, 74.99, 76.21, 77.55, 77.97],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -589,7 +581,7 @@
           121.52
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -608,14 +600,14 @@
         "height": 1.4,
         "ele": [114.2, 113.1, 110.96, 110.29, 109.91, 109.89],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6641649, 51.1630323], [-4.6641518, 51.1630148]]},
-      "properties": {"osm": "w232315502", "barrier": "wall", "height": 0.62, "ele": [110.37], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w232315502", "barrier": "wall", "height": 0.62, "ele": [110.37], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -637,7 +629,7 @@
           103.89, 103.89
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -647,7 +639,7 @@
         "type": "LineString",
         "coordinates": [[-4.66712309, 51.1660721], [-4.66711086, 51.1660432], [-4.66709863, 51.1660143], [-4.6670864, 51.1659854]]
       },
-      "properties": {"osm": "w232316324", "barrier": "wall", "height": 1.01, "ele": [128.03, 127.74, 127.37], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w232316324", "barrier": "wall", "height": 1.01, "ele": [128.03, 127.74, 127.37], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -664,7 +656,7 @@
         "barrier": "wall",
         "height": 0.9,
         "ele": [105.37, 106.25, 106.19, 105.67, 105.19, 104.68, 104.2, 103.9, 103.48, 103.16, 103.66, 103.55, 103.63, 103.7],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -685,14 +677,14 @@
         "height": 1.4,
         "ele": [132.1, 131.64, 131.31, 131.03, 130.69, 130.17, 129.63, 129.22, 128.94, 128.69, 128.3, 127.52, 126.95, 126.42, 125.7, 124.85],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6673309, 51.1711977], [-4.6674183, 51.1711896]]},
-      "properties": {"osm": "w233483842", "barrier": "wall", "height": 1.4, "ele": [134.84], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w233483842", "barrier": "wall", "height": 1.4, "ele": [134.84], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -719,7 +711,7 @@
           121.92
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -747,7 +739,7 @@
           86.07, 85.45, 84.73, 84.08, 83.27, 82.66, 82.08, 81.28, 80.58, 79.74, 79.0, 78.24, 77.75, 77.12, 76.75, 76.21, 75.6, 74.92, 73.77
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -767,19 +759,19 @@
         "height": 1.4,
         "ele": [103.72, 103.28, 102.73, 102.41, 102.17, 101.78, 101.45, 101.06, 100.72, 100.35],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.66009529, 51.162779], [-4.6600577, 51.16277085], [-4.6600201, 51.1627627]]},
-      "properties": {"osm": "w233485547", "barrier": "wall", "height": 1.4, "ele": [96.82, 96.47], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w233485547", "barrier": "wall", "height": 1.4, "ele": [96.82, 96.47], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.65997711, 51.1627553], [-4.659919, 51.1627439]]},
-      "properties": {"osm": "w233485550", "barrier": "wall", "height": 1.4, "ele": [96.02], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w233485550", "barrier": "wall", "height": 1.4, "ele": [96.02], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -796,7 +788,7 @@
         "height": 1.4,
         "ele": [139.31, 139.39, 139.65, 138.92, 137.75, 136.75],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -815,7 +807,7 @@
         "height": 1.4,
         "ele": [134.53, 135.59, 136.13, 136.25, 136.05],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -836,14 +828,14 @@
         "height": 1.4,
         "ele": [135.67, 135.49, 135.27, 134.64, 133.71, 133.15, 132.67, 132.57, 132.41, 132.34, 131.52, 130.39, 129.7, 129.04, 128.85],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6678323, 51.1816635], [-4.6677188, 51.181677]]},
-      "properties": {"osm": "w233486981", "barrier": "wall", "height": 0.79, "ele": [123.58], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w233486981", "barrier": "wall", "height": 0.79, "ele": [123.58], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -860,7 +852,7 @@
         "height": 1.4,
         "ele": [100.57, 99.46, 99.43, 100.11, 99.99],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -885,7 +877,7 @@
           123.51, 123.68
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -903,34 +895,34 @@
         "barrier": "wall",
         "height": 0.92,
         "ele": [140.5, 140.83, 141.32, 141.74, 142.04, 142.56],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6728615, 51.1670859], [-4.6729292, 51.1673254], [-4.6729547, 51.167426]]},
-      "properties": {"osm": "w296291124", "barrier": "wall", "height": 0.61, "ele": [143.56, 143.12], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296291124", "barrier": "wall", "height": 0.61, "ele": [143.56, 143.12], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6730543, 51.1674284], [-4.6732436, 51.1674192], [-4.67350249, 51.1674134]]},
-      "properties": {"osm": "w296291131", "barrier": "wall", "height": 1.4, "ele": [142.75, 142.6], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296291131", "barrier": "wall", "height": 1.4, "ele": [142.75, 142.6], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6736167, 51.167357], [-4.6736105, 51.1673036]]},
-      "properties": {"osm": "w296295113", "barrier": "wall", "height": 1.4, "ele": [142.14], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296295113", "barrier": "wall", "height": 1.4, "ele": [142.14], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6719738, 51.16739], [-4.6719844, 51.1674677]]},
-      "properties": {"osm": "w296295115", "barrier": "wall", "height": 1.4, "ele": [140.32], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296295115", "barrier": "wall", "height": 1.4, "ele": [140.32], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6703941, 51.1675329], [-4.6705107, 51.1675253], [-4.6705198, 51.1675248], [-4.6709507, 51.1675094]]},
-      "properties": {"osm": "w296295116", "barrier": "wall", "height": 0.88, "ele": [140.04, 140.03, 140.0], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296295116", "barrier": "wall", "height": 0.88, "ele": [140.04, 140.03, 140.0], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -947,14 +939,14 @@
         "height": 1.4,
         "ele": [139.9, 140.07, 140.4, 140.76, 141.27, 141.94, 142.34, 142.8, 142.86],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.666701, 51.1650798], [-4.6667781, 51.1652399], [-4.6668523, 51.165357], [-4.6668297, 51.1653702]]},
-      "properties": {"osm": "w296300605", "barrier": "wall", "height": 0.81, "ele": [121.03, 121.07, 121.24], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296300605", "barrier": "wall", "height": 0.81, "ele": [121.03, 121.07, 121.24], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -971,7 +963,7 @@
         "height": 1.4,
         "ele": [125.82, 125.49, 124.96, 124.37, 123.93, 123.58, 123.22, 122.9],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -997,14 +989,14 @@
           129.63, 128.95, 128.56, 128.47, 128.2, 127.77, 127.12, 126.87, 126.56, 126.23
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6659155, 51.1654487], [-4.6659011, 51.1654507]]},
-      "properties": {"osm": "w296303523", "barrier": "wall", "height": 1.4, "ele": [117.03], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296303523", "barrier": "wall", "height": 1.4, "ele": [117.03], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -1012,17 +1004,17 @@
         "type": "LineString",
         "coordinates": [[-4.6692349, 51.1676421], [-4.66943139, 51.16812995], [-4.6696279, 51.1686178], [-4.6700034, 51.1695682]]
       },
-      "properties": {"osm": "w296309912", "barrier": "wall", "height": 0.73, "ele": [138.66, 138.25, 137.34], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296309912", "barrier": "wall", "height": 0.73, "ele": [138.66, 138.25, 137.34], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.666036, 51.1659095], [-4.6660734, 51.1659781], [-4.66611079, 51.1660467]]},
-      "properties": {"osm": "w296309913", "barrier": "wall", "height": 0.82, "ele": [122.88, 122.88], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296309913", "barrier": "wall", "height": 0.82, "ele": [122.88, 122.88], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6664452, 51.1677096], [-4.66643435, 51.1676237], [-4.6664235, 51.1675378]]},
-      "properties": {"osm": "w296309915", "barrier": "wall", "height": 0.65, "ele": [129.35, 129.08], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296309915", "barrier": "wall", "height": 0.65, "ele": [129.35, 129.08], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -1039,7 +1031,7 @@
         "barrier": "wall",
         "height": 0.88,
         "ele": [126.88, 126.44, 125.99, 125.5, 125.09, 124.53, 123.96, 123.4, 122.94, 122.57],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1057,7 +1049,7 @@
         "barrier": "wall",
         "height": 0.93,
         "ele": [129.39, 129.63, 130.05, 130.45, 130.82, 131.3],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1070,7 +1062,7 @@
         "height": 1.4,
         "ele": [129.67, 129.51, 129.16],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1080,7 +1072,7 @@
         "type": "LineString",
         "coordinates": [[-4.66650469, 51.1671393], [-4.66643935, 51.167142], [-4.66637401, 51.1671447], [-4.6663431, 51.1669126]]
       },
-      "properties": {"osm": "w296309921", "barrier": "wall", "height": 2.2, "ele": [128.33, 127.89, 127.68], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296309921", "barrier": "wall", "height": 2.2, "ele": [128.33, 127.89, 127.68], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -1097,7 +1089,7 @@
         "barrier": "wall",
         "height": 0.73,
         "ele": [119.04, 119.32, 119.89, 120.52, 120.94, 121.27, 121.58, 121.87, 122.19, 122.59],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1116,7 +1108,7 @@
         "barrier": "wall",
         "height": 0.88,
         "ele": [113.52, 114.46, 114.75, 115.16, 115.54, 115.79, 116.23, 116.39, 116.71, 117.0, 117.51, 118.13, 118.7],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1141,7 +1133,7 @@
           138.83, 138.93, 139.46
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1160,7 +1152,7 @@
         "height": 1.4,
         "ele": [122.8, 122.5, 122.27, 121.93, 121.36, 120.67, 120.23, 119.79],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1198,7 +1190,7 @@
           114.04, 114.1, 114.08, 114.08, 114.12
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1218,7 +1210,7 @@
         "height": 1.2,
         "ele": [5.3, 5.92, 5.82, 5.15, 4.92, 4.91, 4.44, 3.75, 3.03, 3.06, 4.02, 4.28],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1244,7 +1236,7 @@
           4.5
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1272,7 +1264,7 @@
           8.55, 9.54, 10.79, 11.53, 11.57, 10.21, 9.59, 8.73, 8.87, 10.52, 12.05, 13.53, 14.57, 15.8, 17.01
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1291,7 +1283,7 @@
         "height": 1.2,
         "ele": [5.58, 5.12, 4.71, 4.39, 3.91, 3.97, 5.11],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1311,7 +1303,7 @@
         "height": 1.2,
         "ele": [6.22, 6.65, 7.33, 7.56, 7.82, 7.24, 6.65, 6.4, 7.17, 8.65, 8.21, 6.57],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1331,34 +1323,34 @@
         "barrier": "wall",
         "height": 0.8,
         "ele": [93.54, 93.14, 92.7, 92.36, 91.85, 91.21, 90.48, 90.58, 91.25, 92.08, 92.95, 93.09, 93.73, 93.58, 93.34, 93.84, 94.12, 94.38],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6592524, 51.1627816], [-4.6593248, 51.1627868]]},
-      "properties": {"osm": "w296332052", "barrier": "wall", "height": 0.89, "ele": [94.11], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296332052", "barrier": "wall", "height": 0.89, "ele": [94.11], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6596445, 51.1629856], [-4.6595943, 51.1629808]]},
-      "properties": {"osm": "w296332053", "barrier": "wall", "height": 1.4, "ele": [98.91], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296332053", "barrier": "wall", "height": 1.4, "ele": [98.91], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.65924891, 51.1630634], [-4.6592244, 51.1630352]]},
-      "properties": {"osm": "w296332054", "barrier": "wall", "height": 1.01, "ele": [94.35], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296332054", "barrier": "wall", "height": 1.01, "ele": [94.35], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.65616989, 51.1618269], [-4.65615985, 51.16185095], [-4.6561498, 51.161875]]},
-      "properties": {"osm": "w296332055", "barrier": "wall", "height": 0.86, "ele": [46.69, 47.21], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296332055", "barrier": "wall", "height": 0.86, "ele": [46.69, 47.21], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.65931891, 51.1629621], [-4.6593306, 51.162923], [-4.6592942, 51.1629191]]},
-      "properties": {"osm": "w296332057", "barrier": "wall", "height": 1.4, "ele": [94.71, 94.72], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296332057", "barrier": "wall", "height": 1.4, "ele": [94.71, 94.72], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -1375,7 +1367,7 @@
         "height": 1.4,
         "ele": [106.62, 106.27, 105.98, 105.55, 105.23],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1391,7 +1383,7 @@
         "height": 1.4,
         "ele": [95.71, 95.19, 94.87],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1401,7 +1393,7 @@
         "type": "LineString",
         "coordinates": [[-4.6592655, 51.1630525], [-4.65927589, 51.1630683], [-4.65922619, 51.1630806], [-4.65920764, 51.1630552], [-4.6591891, 51.1630298]]
       },
-      "properties": {"osm": "w296332061", "barrier": "wall", "height": 1.16, "ele": [94.69, 94.12, 93.38, 93.86], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296332061", "barrier": "wall", "height": 1.16, "ele": [94.69, 94.12, 93.38, 93.86], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -1418,7 +1410,7 @@
         "height": 1.4,
         "ele": [94.42, 94.4, 94.96, 95.59, 95.99],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1437,7 +1429,7 @@
         "height": 1.4,
         "ele": [97.24, 97.0, 97.85, 97.92, 98.4, 98.68],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1456,7 +1448,7 @@
         "barrier": "wall",
         "height": 1.18,
         "ele": [92.26, 91.35, 90.78, 91.14, 91.61, 91.81, 91.73, 92.37, 93.2, 94.11, 94.95],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1475,7 +1467,7 @@
         "height": 1.4,
         "ele": [110.97, 111.32, 111.82, 112.02, 111.98],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1495,7 +1487,7 @@
         "barrier": "wall",
         "height": 1.13,
         "ele": [104.9, 104.6, 103.53, 103.74, 103.56, 103.16, 102.78, 102.43, 101.82, 101.55, 101.72, 101.65, 101.64, 101.55, 101.84, 101.75, 101.26, 100.86],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1523,19 +1515,19 @@
           70.11, 68.87, 67.52, 66.32, 64.92, 63.43, 61.82, 60.78, 60.1, 59.27, 57.53, 55.29, 53.82, 53.02, 52.12, 51.0
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.66347301, 51.1648163], [-4.6634527, 51.1648177]]},
-      "properties": {"osm": "w296338496", "barrier": "wall", "height": 1.4, "ele": [103.42], "source:height": "assumed", "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296338496", "barrier": "wall", "height": 1.4, "ele": [103.42], "source:height": "assumed", "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6634393, 51.1643882], [-4.6634495, 51.1643282], [-4.6634785, 51.1642052]]},
-      "properties": {"osm": "w296338499", "barrier": "wall", "height": 0.74, "ele": [104.56, 104.91], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w296338499", "barrier": "wall", "height": 0.74, "ele": [104.56, 104.91], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -1557,7 +1549,7 @@
           130.99, 130.62, 130.15, 129.63, 129.24, 128.76, 128.35, 127.83, 127.42, 127.06, 126.62, 126.19, 125.76, 125.38, 124.9, 124.38, 123.87,
           123.26, 122.48, 121.82
         ],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1600,7 +1592,7 @@
           59.06, 56.52
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1619,7 +1611,7 @@
         "height": 1.4,
         "ele": [143.26, 143.02, 142.41, 141.95, 141.52, 140.99],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1680,7 +1672,7 @@
           60.3, 59.11, 57.87, 56.81, 55.83, 55.07, 54.36, 53.36, 52.58, 51.74, 50.94, 50.05, 49.12, 48.05, 47.16, 46.32, 45.48, 42.8, 38.82, 35.14,
           31.38
         ],
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1730,7 +1722,7 @@
           64.15, 63.59, 63.06, 62.38, 61.8, 61.24, 60.63, 59.8, 59.07, 58.7
         ],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1775,19 +1767,19 @@
         "height": 1.4,
         "ele": [117.32, 117.19, 117.03, 116.78, 116.42, 116.03, 115.59, 115.14, 114.73, 114.33, 114.39, 114.69, 115.01, 115.4, 115.9, 116.37, 116.41, 116.9],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.66535521, 51.1650625], [-4.6653779, 51.1650953]]},
-      "properties": {"osm": "w532555668", "barrier": "wall", "height": 1.19, "ele": [112.87], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w532555668", "barrier": "wall", "height": 1.19, "ele": [112.87], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
       "geometry": {"type": "LineString", "coordinates": [[-4.6654461, 51.1652192], [-4.66541831, 51.1651607]]},
-      "properties": {"osm": "w532555669", "barrier": "wall", "height": 0.83, "ele": [112.97], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w532555669", "barrier": "wall", "height": 0.83, "ele": [112.97], "material": "stone", "width": 0.4}
     },
     {
       "type": "Feature",
@@ -1801,7 +1793,7 @@
         "height": 1.4,
         "ele": [111.68, 111.56, 111.15],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1820,7 +1812,7 @@
         "height": 1.4,
         "ele": [5.0, 5.31, 5.15, 4.29, 3.11],
         "source:height": "assumed",
-        "material": "granite",
+        "material": "stone",
         "width": 0.4
       }
     },
@@ -1833,7 +1825,7 @@
           [-4.6541385, 51.1626778]
         ]
       },
-      "properties": {"osm": "w966228054", "barrier": "wall", "height": 1.44, "ele": [1.63, 1.52, 1.9, 2.41, 3.2], "material": "granite", "width": 0.4}
+      "properties": {"osm": "w966228054", "barrier": "wall", "height": 1.44, "ele": [1.63, 1.52, 1.9, 2.41, 3.2], "material": "stone", "width": 0.4}
     }
   ]
 }

@@ -17,10 +17,10 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "Breaks in the masonry, doorway widths, remnants of internal walls and the jagged tops are approximate."
+        "note": "Breaks in the masonry, doorway widths, remnants of internal walls and the jagged tops are approximate. The fallen stones and the grassy floor are illustrative."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},
-      "view": {"basis": "guess", "note": "The viewpoint for commons-117846718 is estimated from the gable on the right and the length of the west wall."}
+      "view": {"basis": "guess", "note": "Camera positions for commons-117846688 and commons-117846718 are estimated from the visible walls and ground."}
     },
     "ele": 124.6,
     "view": {"center": [-4.66504647, 51.17332475], "zoom": 18.1, "pitch": 57, "bearing": 79}

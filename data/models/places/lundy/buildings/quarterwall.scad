@@ -3,19 +3,19 @@ use <openheritage-1.scad>
 // The outer walls run about 30 m along the slope. The laser survey
 // gives two parallel ranges with a cross wall and gaps in the west side.
 // Gable peaks and broken window heads are estimates from commons-117846718.
-ROCK = "granite-rubble";
+ROCK = "rubble";
 BASE = -2;
 module stretch(a,b,profile) material(ROCK) ruined_wall(a,b,0.62,profile,base = BASE) children();
 module gap(x,z = -0.21,w = 1.04) translate([x-w/2,z]) square([w,2.09-z]);
 stretch([-7.2,-14.4],[-7.2,14.7],[[0,1.4],[1,2.15],[2,2.31],[3.7,2.16],[4.1,1.68],[6,2.03],[7.2,2.37],
-  [9,2.32],[10,1.67],[10.7,1.25],[12.1,1.66],[12.47,2.06],[13.19,2.1],[13.32,-0.04],[15.25,-0.04],[15.31,2.14],[18,2.25],[20,1.45],[22,1.81],[24,2.1],[26.2,2.47],
+  [9,2.32],[10,1.67],[10.7,1.25],[12.1,1.66],[12.47,2.06],[12.61,2.33],[12.72,1.81],[13.07,1.8],[13.13,-0.45],[15.74,-0.45],[15.8,2.01],[16.05,2.52],[18,2.25],[20,1.45],[22,1.81],[24,2.1],[26.2,2.47],
   [27,2.21],[29.1,1.46]]) {
   for (x = [3.3,10.1,16.3,24.8]) gap(x,-0.45);
   for (x = [6.14,13.2,20.2,27]) gap(x,0.81,0.82);
 }
 stretch([6.9,-14.4],[6.9,14.7],[[0,1.65],[3,1.92],[5,1.66],[8,1.88],[9,1.05],[11,1.85],
  [14,1.87],[15,1.53],[17,1.84],[20,1.85],[23,1.56],[26,1.81],[29.1,1.72]]) {
-  for (x = [2.8,7,11,18.1,22.2,26.7]) gap(x,0.24,0.86);
+  for (x = [2.8,7,11.5,14.4,17.31,22.2,26.7]) gap(x,-0.14,1.1);
 }
 for (y = [-14.64,14.43]) {
   stretch([-7.7,y],[6.9,y],[[0,1.47],[1.47,2.11],[1.59,2.33],[2.45,2.38],[2.55,2.14],[3.22,2.11],[3.61,2.22],[4.04,2.18],[5.4,2.28],
@@ -28,3 +28,21 @@ stretch([-1.1,3.24],[-1.1,14.77],[[0,0.86],[1,2.38],[1.28,3.15],[1.72,3.27],[2.0
 stretch([-1.3,-14.54],[-1.3,-3.3],[[0,2.09],[1,1.56],[2,0.51],[4,0.33],[6,1.29],[7.8,1.72],[8.8,2.35],[10,2.5],[11.24,1.08]]);
 for (y = [-4.5,4.72]) stretch([-7.36,y],[6.33,y],[[0,1.72],[2,1.2],[3,0.56],[5,1.24],[7,2.28],
   [7.53,1.38],[9,0.81],[12,0.97],[13.69,1.63]]) gap(4);
+
+// In the open rooms the ground falls away towards the east. The grass and
+// broken stones follow the photographs. Individual fallen stones are estimates.
+function turf(x) = -0.014-0.038*x-0.009*max(0,x)*x;
+material("rough-turf") for (i = [-7:6]) hull() {
+  for (x = [i,i+1]) translate([x,0,turf(x)-0.57]) cube([0.035,28.8,1.16],center = true);
+}
+for (i = [0:87]) {
+  x = 6.34*sin(i*117+18);
+  y = 13.31*cos(i*71+62);
+  length = 0.41+0.21*cos(i*17);
+  material(i%3 == 1 ? "lichened-stone" : "pale-granite")
+    translate([x,y,turf(x)-0.035]) rotate(37*i) rough_stone([length,0.31+0.12*sin(16*i),0.22+0.14*cos(i*43)],i+719);
+}
+for (s = [-1,1], i = [0:53]) material(i%2 == 0 ? ROCK : "lichened-stone") {
+  y = i*0.51-13.62;
+  translate([s*6.62,y,turf(s*6.62)]) rough_stone([0.76,0.58,0.48+0.23*cos(121*i)],i+245);
+}

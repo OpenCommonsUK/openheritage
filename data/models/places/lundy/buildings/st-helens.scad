@@ -102,13 +102,13 @@ translate([-4.64,7.54,0]) {
     for (i = [0:4]) box([-1.57,3,-1.03],[1.57,3.6+i*0.31,0.55-0.17*i]);
     for (s = [-1,1]) translate([s*1.59,3.9,0.06]) rotate([-24,0,0]) cube([0.23,2,0.81],center = true);
   }
-  translate([3.62,-2.17,0]) tower([[-0.88,-0.88],[0.88,-0.88],[0.88,0.88],[-0.88,0.88]],-0.85,20.4,20.94,21.44,W,
+  translate([2.87,-2.96,0]) tower([[-0.88,-0.88],[0.88,-0.88],[0.88,0.88],[-0.88,0.88]],-0.85,20.52,21.16,21.92,W,
     thick = 0.24,merlon = 0.53,gap = 0.34,string = 18.93);
   material("white-paint") translate([1.9,-1.47,BELLS-0.1]) cylinder(h = 6.14,r = 0.047,$fn = 8);
 }
 
 // Dark stone cross set into the west gable above the rose.
-material("dark-stone") {
+material("blackened-stone") {
   box([-8.125,-0.116,8.68],[-7.92,0.116,10.96]);
   box([-8.125,-1.12,9.66],[-7.92,1.12,9.87]);
   box([-8.125,-2.04,8.64],[-7.92,2.04,8.81]);

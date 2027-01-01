@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "north-steps",
+  "geometry": {"type": "Point", "coordinates": [-4.6761146, 51.2008648]},
+  "properties": {
+    "name": "Steps to the North Light",
+    "osm": "w34167684",
+    "how": "The [steps and rail](commons-128795411) follow the [mapped path](openstreetmap). The [laser survey](environment-agency-lidar) gives the rise of the slope. The number and size of the treads are approximate.",
+    "photos": ["commons-128795411"],
+    "ele": 71.3,
+    "view": {"center": [-4.6761146, 51.2008648], "zoom": 17.4, "pitch": 59, "bearing": -37},
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The rail and steps follow the photograph. The exact path, side of the handrail, number and spacing of treads, landings and posts are estimates.",
+        "sources": ["wikimedia-commons"]
+      }
+    }
+  },
+  "model": {"file": "north-steps.scad", "turn": 0}
+}

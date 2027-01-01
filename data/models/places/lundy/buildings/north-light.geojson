@@ -24,10 +24,7 @@
       },
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "view": {
-        "basis": "guess",
-        "note": "The position on the steps in commons-128795411 is estimated. A spur of rock hides the station from the recorded position."
-      }
+      "view": {"basis": "guess", "note": "Camera positions for commons-128795411 are estimated from the visible walls and ground."}
     },
     "ele": 45.55,
     "view": {"center": [-4.67727322, 51.20171207], "zoom": 17.6, "pitch": 58, "bearing": 139}

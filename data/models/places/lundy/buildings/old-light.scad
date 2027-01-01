@@ -31,7 +31,7 @@ part("tower") {
   // The hood and sill of the high west opening stand out further than the string.
   material(STONE) {
     turned([[2.7,15.49], [2.87,15.61], [2.9,15.8], [2.64,15.88]],48);
-    rotate(146) translate([0,1.98,15.47]) cylinder(h = 0.32, r = 2.31, $fn = 32);
+    rotate(56) translate([0,2.19,15.43]) cylinder(h = 0.38, r = 2.38, $fn = 32);
     rotate(-124) translate([0,-2.8,13.73]) cube([2.32,0.37,0.18],center = true);
   }
   material("white-paint") turned([[2.22,22.8], [2.22,24.02], [2.28,24.05], [2.28,24.17]],24);
@@ -105,5 +105,16 @@ part("house") {
       translate([0,0,0.2]) opening("flat",1.46,2.12,fill = "door",sides = TRIM);
       for (x = [-1.16,1.16]) translate([x,0,1.04]) sash_window(0.49,1.15,panes = [2,2],sides = TRIM);
     }
+  }
+}
+
+// The gap between the two enclosing walls faces the south approach.
+part("house") translate([9.6,-24.4,0]) rotate(-31.8) {
+  material("granite-rubble") for (x = [0,2.48]) translate([x,0,0.45]) cube([0.45,0.57,2.57],center = true);
+  material("pale-granite") for (x = [0,2.48]) translate([x,0,1.76]) cube([0.53,0.64,0.13],center = true);
+  material("timber") {
+    for (z = [0.61,0.88,1.15,1.42]) box([0.14,-0.05,z],[2.32,0.05,z+0.08]);
+    for (x = [0.26,2.2]) box([x,-0.08,0.48],[x+0.09,0.08,1.52]);
+    translate([0.3,-0.05,0.63]) rotate([0,-24,0]) cube([2.13,0.08,0.095]);
   }
 }

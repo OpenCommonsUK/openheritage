@@ -21,11 +21,12 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The sizes and spacing of the small windows, ironwork and remains of the lower lantern are estimates."
+        "note": "The sizes and spacing of the small windows, ironwork and remains of the lower lantern are estimates. The width and bars of the timber gate are approximate. The gabled outbuilding at the north is separate from the tower in the survey."
       },
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "view": {"basis": "guess", "note": "Camera positions for commons-165699201 are estimated from the visible walls and ground."}
     },
     "ele": 143.05,
     "view": {"center": [-4.67331626, 51.16722132], "zoom": 17.8, "pitch": 62, "bearing": -12}

@@ -53,21 +53,21 @@ translate([0,0,GALLERY]) {
       for (j = [i,i+1]) rotate(a+s*11.25*j) translate([LANTERN,0,1.29+0.87*j]) sphere(r = 0.031,$fn = 5);
     rim(LANTERN+0.24,4.68,0.16,0.35);
   }
-  material(T) turned([[2.54,4.7],[2.54,4.97],[1.17,5.03],[1.17,6.66],[0.83,6.93],[0.31,7.01]],32);
+  material(T) turned([[2.54,4.7],[2.54,4.97],[1.31,5.03],[1.31,7.24],[1.42,7.33],[1.42,7.48],[0.38,7.56]],32);
   rail(2.13,4.94);
-  // Horns on frames at each side of the white ventilator.
-  material(T) for (side = [-1,1]) {
-    for (x = [-0.79,0.79]) translate([x,side*1.44,4.89]) cylinder(r = 0.063,h = 1.9,$fn = 8);
-    for (z = [5.38,5.99,6.6]) {
-      translate([0,side*1.43,z]) cube([1.83,0.12,0.11],center = true);
-      translate([-0.24,side*1.44,z]) rotate([0,90,0]) cylinder(r1 = 0.12,r2 = 0.29,h = 1.29,$fn = 16);
+  // The visible vertical bank of horns at one side of the white ventilator.
+  material(T) for (side = [1]) {
+    for (x = [-0.79,0.79]) translate([x,side*1.34,4.89]) cylinder(r = 0.076,h = 2.48,$fn = 8);
+    for (z = [5.52,6.28,7.04]) {
+      translate([0,side*1.34,z]) cube([1.83,0.12,0.11],center = true);
+      translate([-0.24,side*1.34,z]) rotate([0,90,0]) cylinder(r1 = 0.14,r2 = 0.34,h = 1.29,$fn = 16);
     }
   }
-  material("weathered-lead") for (side = [-1,1],z = [5.38,5.99,6.6])
-    translate([1.05,side*1.44,z]) rotate([0,90,0]) cylinder(r = 0.23,h = 0.017,$fn = 16);
+  material("white-render") for (side = [1],z = [5.52,6.28,7.04])
+    translate([1.05,side*1.34,z]) rotate([0,90,0]) cylinder(r = 0.23,h = 0.017,$fn = 16);
   material("gold-paint") {
-    translate([0,0,6.89]) cylinder(h = 0.94,r = 0.045,$fn = 8);
-    translate([0,0,7.7]) cube([1.3,0.08,0.14],center = true);
+    translate([0,0,7.48]) cylinder(h = 0.94,r = 0.045,$fn = 8);
+    translate([0,0,8.29]) cube([1.3,0.08,0.14],center = true);
   }
 }
 

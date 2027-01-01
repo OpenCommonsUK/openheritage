@@ -13,7 +13,7 @@
     "winter": "S2A_30UUB_20230124_0_L2A"
   },
   "view": {"center": [-4.6696, 51.1713], "zoom": 13.38, "pitch": 59, "bearing": -27},
-  "materials": {"stone": "granite-rubble", "walls": "granite", "roof": "slate"},
+  "materials": {"stone": "granite-rubble", "walls": "stone", "roof": "slate"},
   "sun": {"azimuth": 218, "altitude": 40},
   "guide": [
     "rat-island",
