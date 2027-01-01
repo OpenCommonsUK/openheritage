@@ -28,4 +28,11 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | War memorial | [war-memorial](buildings/war-memorial.geojson) | [n4395305105](https://www.openstreetmap.org/node/4395305105), Cadw 15271, [Q29493037](https://www.wikidata.org/wiki/Q29493037) |
 | Workmen's Hall | [workmens-hall](buildings/workmens-hall.geojson) | [w107325669](https://www.openstreetmap.org/way/107325669), Cadw 15277, [Q29493042](https://www.wikidata.org/wiki/Q29493042) |
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From the top of the Balance Tower (`from-the-balance-tower`)
+- The cast house and the furnaces (`the-cast-house-and-furnaces`)
+
 Another 939 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
