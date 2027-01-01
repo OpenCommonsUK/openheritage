@@ -384,11 +384,12 @@ def _gdal(*words):
 
 def pictures(folder, joined, places):
     """A picture of each place in the four seasons, from above, with the day that each was taken."""
-    (folder / "place").mkdir(exist_ok=True)
+    for slug in places:
+        (folder / "place" / slug).mkdir(parents=True, exist_ok=True)
     with rasterio.Env(**REMOTE), ThreadPoolExecutor(32) as pool:
         list(
             pool.map(
-                lambda each: _picture(folder / "place" / f"{each[0]}.jpg", joined, *each[1]["geometry"]["coordinates"]),
+                lambda each: _picture(folder / "place" / each[0] / "satellite.jpg", joined, *each[1]["geometry"]["coordinates"]),
                 places.items(),
             )
         )
@@ -436,6 +437,11 @@ def _picture(path, joined, longitude, latitude):
 # Sending
 
 
+def _address(name):
+    """Where a file goes on R2. A place's picture goes with the place's other files."""
+    return name.as_posix() if name.parts[0] == "place" else f"{FOLDER}/{name.as_posix()}"
+
+
 def send(folder):
     """Puts the files on R2, those that say what is there last."""
     from ..publish import BRIEFLY, HOUR, Bucket
@@ -444,7 +450,7 @@ def send(folder):
     paths = sorted((path for path in folder.rglob("*") if path.suffix != ".json"), key=str)
     paths = [path for path in paths if path.is_file()]
     with ThreadPoolExecutor(4) as pool:
-        list(pool.map(lambda path: bucket.write(f"{FOLDER}/{path.relative_to(folder)}", path.read_bytes(), HOUR), paths))
+        list(pool.map(lambda path: bucket.write(_address(path.relative_to(folder)), path.read_bytes(), HOUR), paths))
     for path in sorted(folder.glob("*.json")):
         bucket.write(f"{FOLDER}/{path.name}", path.read_bytes(), BRIEFLY)
     print(f"{len(paths)} files sent, {sum(path.stat().st_size for path in paths) / 1e9:.1f} GB")
