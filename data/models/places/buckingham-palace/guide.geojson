@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "from-the-victoria-memorial",
+      "geometry": {"type": "Point", "coordinates": [-0.14021445, 51.5024927]},
+      "properties": {
+        "name": "From the Victoria Memorial",
+        "group": "Viewpoints",
+        "photos": ["commons-6488843", "commons-7547268"],
+        "description": "The east front, with the balcony in the middle, faces down The Mall. Crowds gather here to watch the guard change.",
+        "how": "This is the spot where [the palace](commons-6488843) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.14021445, 51.5024927], "to": [-0.1421, 51.5012]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "across-the-flower-beds",
+      "geometry": {"type": "Point", "coordinates": [-0.139282, 51.501749]},
+      "properties": {
+        "name": "Across the flower beds",
+        "group": "Viewpoints",
+        "photos": ["commons-39416501", "commons-133227486"],
+        "description": "The gardens round the memorial are planted afresh through the year, with the palace behind them.",
+        "how": "This is the spot where [the palace and its gardens](commons-39416501) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.139282, 51.501749], "to": [-0.1421, 51.5011]}
+      }
+    }
+  ]
+}
