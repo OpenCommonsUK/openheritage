@@ -759,6 +759,8 @@ test('the map of every place has its menus filled in, and there is a small pictu
   assert.match(text, /data-place="a-place"/);
   const old = await ask('/place?nation=wales', listed);
   assert.deepEqual([old.status, old.headers.get('location')], [301, '/places?nation=wales&']);
+  const split = await ask('/tag/river-or-lake', listed);
+  assert.deepEqual([split.status, new URL(split.headers.get('location'), 'https://openheritage.uk').pathname], [301, '/tags']);
   const picture = await ask('/places.svg', listed);
   assert.equal(picture.headers.get('content-type'), 'image/svg+xml');
   const whole = await picture.text();
