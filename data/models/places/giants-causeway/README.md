@@ -29,4 +29,12 @@ These are in [guide.geojson](guide.geojson).
 - Portnaboe (`portnaboe`)
 - Aird Snout (`aird-snout`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- On the Grand Causeway (`on-the-grand-causeway`)
+- The Grand Causeway from above (`the-grand-causeway-from-above`)
+- Back from the Organ (`back-from-the-organ`)
+
 Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): Grand Causeway, Middle Causeway, Little Causeway, Giant's Gate, chimney-tops-red-band, port-reostan-red-band, organ-columns, cliffs, runkerry-cliffs, portnaboe-cliffs, eastern-headland, portnaboe-headland, eastern-cliffs.

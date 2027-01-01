@@ -160,7 +160,7 @@ We keep a copy of what the Sentinel-2 satellites saw of the whole United Kingdom
 
 ### Laser surveys
 
-We keep a copy of the Environment Agency's laser surveys, cut out around each place in England, in `place/<slug>/laser/` on files.openheritage.uk. It is for whoever draws a place, and [the guide](laser-surveys.md#take-ours-first) says what is in it. The [Laser surveys workflow](../../../actions/workflows/laser.yml) makes it with [pipeline/landscape/england.py](../pipeline/landscape/england.py). Run it with the names of new places after adding some, or with none for all of England, which takes several hours.
+We keep a copy of the Environment Agency's laser surveys, cut out around each place in England, in `place/<slug>/laser/` on files.openheritage.uk. It is for whoever draws a place, and [the guide](laser-surveys.md#take-ours-first) says what is in it. The [Laser surveys workflow](../../../actions/workflows/laser.yml) makes it with [pipeline/landscape/england.py](../pipeline/landscape/england.py). Run it with the names of new places after adding some, or with none for all of England, which takes several hours. The place's `.json` on the site has the addresses under `laser_survey` within an hour of their being sent, without publishing the place again.
 
 - **How much is taken** comes from a place's official boundary, its outline on OpenStreetMap and the area of its model. If none of those is known, it goes by its tags. Half as much again as the place is across is kept around it, but at least 250 metres and at most 1 km.
 - **If some places fail**, the rest are still sent, and the workflow says which to run again.

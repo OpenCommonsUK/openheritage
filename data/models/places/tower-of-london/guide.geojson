@@ -82,6 +82,36 @@
         },
         "view": {"center": [-0.07550894, 51.50592501], "zoom": 16.2, "pitch": 62, "bearing": -60}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "across-the-thames",
+      "geometry": {"type": "Point", "coordinates": [-0.0783, 51.5051]},
+      "properties": {
+        "name": "Across the Thames",
+        "group": "Viewpoints",
+        "description": "The White Tower stands above its rings of walls, as ships coming up the river have seen it for more than 900 years.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-0.0783, 51.5051], "to": [-0.076, 51.5081], "height": 3}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "over-the-moat",
+      "geometry": {"type": "Point", "coordinates": [-0.0788, 51.5083]},
+      "properties": {
+        "name": "Over the moat",
+        "group": "Viewpoints",
+        "photos": ["commons-197563065"],
+        "description": "The dry moat and the outer wall run along the west side. Water from the Thames filled the moat until the 1840s.",
+        "how": "We chose the spot on the map, to give a view like the one in the photograph of [the west wall and the moat](commons-197563065).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.0788, 51.5083], "to": [-0.0765, 51.508]}
+      }
     }
   ]
 }

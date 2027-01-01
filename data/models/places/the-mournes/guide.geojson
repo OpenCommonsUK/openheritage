@@ -249,6 +249,40 @@
         },
         "view": {"center": [-5.872904, 54.169926], "zoom": 15.8, "pitch": 64, "bearing": 250}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-top-of-slieve-donard",
+      "geometry": {"type": "Point", "coordinates": [-5.924903, 54.180763]},
+      "properties": {
+        "name": "From the top of Slieve Donard",
+        "group": "Viewpoints",
+        "photos": ["commons-128921827"],
+        "description": "Slieve Donard is the highest mountain in Northern Ireland, at 850 metres. Look across to Slieve Commedagh, with the Mourne Wall climbing over it.",
+        "how": "This is the spot where [Slieve Commedagh from the summit](commons-128921827) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-5.924903, 54.180763], "to": [-5.9366, 54.1853]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "slieve-donard-from-slieve-commedagh",
+      "geometry": {"type": "Point", "coordinates": [-5.936626, 54.185277]},
+      "properties": {
+        "name": "Slieve Donard from Slieve Commedagh",
+        "group": "Viewpoints",
+        "photos": ["commons-107664389"],
+        "description": "The Mourne Wall drops to the Saddle and climbs straight up the far side to the top of Slieve Donard.",
+        "how": "This is the spot where [the Saddle and Slieve Donard](commons-107664389) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-5.936626, 54.185277], "to": [-5.9209, 54.1802]}
+      }
     }
   ]
 }

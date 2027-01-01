@@ -28,7 +28,9 @@
     "donard-park",
     "brandy-pad",
     "bloody-bridge",
-    "coast-path"
+    "coast-path",
+    "from-the-top-of-slieve-donard",
+    "slieve-donard-from-slieve-commedagh"
   ],
   "walks": [
     {"id": "slieve-donard-trail", "name": "Slieve Donard Trail", "osm": "r19612766"},

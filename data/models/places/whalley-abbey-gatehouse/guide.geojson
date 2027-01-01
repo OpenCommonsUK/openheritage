@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "from-the-east",
+      "geometry": {"type": "Point", "coordinates": [-2.4122, 53.8209]},
+      "properties": {
+        "name": "From the east",
+        "group": "Viewpoints",
+        "photos": ["commons-185813899", "commons-122563482"],
+        "description": "The old lane runs through the abbey's gatehouse, and the arches of the railway viaduct rise behind it.",
+        "how": "The spot is close to where [the gatehouse and the railway arches](commons-185813899) and [the gatehouse](commons-122563482) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.4122, 53.8209], "to": [-2.41292, 53.82117]}
+      }
+    }
+  ]
+}

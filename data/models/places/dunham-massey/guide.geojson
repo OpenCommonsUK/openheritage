@@ -357,6 +357,36 @@
         "label_height": 12,
         "view": {"center": [-2.411093, 53.37871], "zoom": 16.6, "pitch": 62, "bearing": 60}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "the-hall-over-the-moat",
+      "geometry": {"type": "Point", "coordinates": [-2.401864, 53.383488]},
+      "properties": {
+        "name": "The hall over the moat",
+        "group": "Viewpoints",
+        "photos": ["commons-154770124"],
+        "description": "The hall stands behind a wide moat, which is older than the brick house you see today.",
+        "how": "This is the spot where [the hall over the water](commons-154770124) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.401864, 53.383488], "to": [-2.39989, 53.38286]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-south-front",
+      "geometry": {"type": "Point", "coordinates": [-2.3997, 53.38155]},
+      "properties": {
+        "name": "The south front",
+        "group": "Viewpoints",
+        "description": "The long brick front of the hall, with a carved stone middle, looks over the open lawn to the deer park.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-2.3997, 53.38155], "to": [-2.39989, 53.38286]}
+      }
     }
   ]
 }

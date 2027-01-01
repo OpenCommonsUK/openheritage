@@ -20,4 +20,10 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Waterloo Bridge | [waterloo-bridge](buildings/waterloo-bridge.geojson) | [w208169532](https://www.openstreetmap.org/way/208169532), [NHLE 1275000](https://historicengland.org.uk/listing/the-list/list-entry/1275000), [Q501003](https://www.wikidata.org/wiki/Q501003) |
 | West Wing | [west-wing](buildings/west-wing.geojson) |  |
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From Waterloo Bridge (`from-waterloo-bridge`)
+
 Another 73 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

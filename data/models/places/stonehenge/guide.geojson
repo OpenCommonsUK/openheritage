@@ -165,6 +165,40 @@
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
         "view": {"center": [-1.826538, 51.17900841], "zoom": 19.6, "pitch": 62, "bearing": 120}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-north-west",
+      "geometry": {"type": "Point", "coordinates": [-1.827012, 51.179216]},
+      "properties": {
+        "name": "From the north-west",
+        "group": "Viewpoints",
+        "photos": ["commons-173250747"],
+        "description": "The visitors' path swings wide here, and the whole circle stands on the skyline.",
+        "how": "This is the spot where [the stones from the north-west](commons-173250747) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-1.827012, 51.179216], "to": [-1.82617, 51.17885]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-west",
+      "geometry": {"type": "Point", "coordinates": [-1.8269817, 51.1789641]},
+      "properties": {
+        "name": "From the west",
+        "group": "Viewpoints",
+        "photos": ["commons-173250751"],
+        "description": "On this side many stones have fallen, so you can see in to the tallest ones at the middle of the circle.",
+        "how": "This is the spot where [the stones from the west](commons-173250751) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-1.8269817, 51.1789641], "to": [-1.82617, 51.17885]}
+      }
     }
   ]
 }
