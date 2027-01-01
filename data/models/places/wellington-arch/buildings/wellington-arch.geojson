@@ -31,7 +31,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons", "english-heritage-description"],
-        "note": "The fronts, the ends and the gates are from photographs. The exact places of the windows and doors inside the passage, the number of rows in the vault, and the railings on the east side where they turn out of sight are guesses. The badges and the carved panels are simpler than the real ones"
+        "note": "The fronts, the ends and the gates are from photographs. The exact places of the windows and doors inside the passage, the number of rows in the vault, and the railings on the east side where they turn out of sight are guesses. The badges, the capitals and the carved panels are simpler than the real ones, and the lions' heads along the cornice are left out"
       },
       "start_date": {"basis": "recorded", "sources": ["english-heritage-history"], "others": [{"value": "1826/1830", "sources": ["wikipedia"]}]},
       "architect": {"basis": "recorded", "sources": ["english-heritage-description", "wikipedia"]},

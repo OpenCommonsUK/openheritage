@@ -33,6 +33,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **A flat carved stone can be made from two photographs of each face.** At Aberlemno, photographs taken from different places were squared up to the stone's known size and laid over each other. Light and dark that both agree on is carving, and the rest is shadow. That was enough for knotwork, but the worn battle scene came out as noise until its figures were traced by hand.
 - **Give the raised parts of shallow carving a slightly lighter material than the rest.** Carving a few millimetres deep can't be seen on a side that is always in the shade.
 - **Fit several photographs together to place small things.** With the stone as the ruler, six photographs gave the camera positions, and from them each post of its railing and its distance from the church, to about half a metre. The laser survey had missed the stone, and OpenStreetMap had it 2 metres out.
+- **Find the height of a statue on a roof from several cameras, not from one side view.** At Wellington Arch, heights read from a photograph of the side made the winged figure a metre too low, because she stands further back than the edge she was measured against. `stood` gave four camera positions from the corners of the arch, and lines from them to her head and wings crossed at the right height.
 
 ## Ground, trees and water
 
@@ -87,6 +88,7 @@ Give a reader only pictures that were made after your last change. After about t
 
 - **Name the place when you run `build`.** Without one, it builds them all.
 - **Pictures of the map are slow.** `beside` and `screenshots` first build the place, then take 30 seconds to 2 minutes for each picture where there is no graphics card. Name the buildings that you changed, and run it in the background.
+- **If `country` runs out of memory, limit GDAL.** On a computer with 8 GB it was stopped at Wellington Arch until `GDAL_CACHEMAX=128` and `MALLOC_ARENA_MAX=2` were set and its squares were read two at a time instead of twelve. It is only made once.
 - **Run two or three of these at most at the same time.** Each opens a browser that can take 1 to 2 GB. If you stop one early, see whether its browser is still running, and stop that too, but never the person's own.
 - **`screenshots` takes only the direction from a building's `view`.** If a tree or a roof is in the way, turn the `view`.
 - **`compare` says little about paving and rock faces.** It sees the walls, trees and buildings that stand over them, so all three paved surfaces at Edinburgh Castle got a ✗. Compare the corners of the shape with the survey's ground instead: most were within 0.3 m of it.
