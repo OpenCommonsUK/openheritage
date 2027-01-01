@@ -203,6 +203,10 @@
       "pattern": "^#[0-9a-f]{6}$",
       "description": "The colour of the rivers and lakes where they don't reflect the sky, such as #42351f for a brown river. From photographs. If left out, they are a dark blue green."
     },
+    "infer_pavements": {
+      "type": "boolean",
+      "description": "Set to false where buildings stand beside rural roads without pavements. Pavements marked on OpenStreetMap are still drawn."
+    },
     "extend_ways": {
       "type": "array",
       "items": {"type": "string", "pattern": "^w[1-9][0-9]*$"},
