@@ -1,0 +1,49 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "court-house",
+  "geometry": {"type": "Point", "coordinates": [-2.39327633, 53.87038979]},
+  "properties": {
+    "name": "Court House and former Sound Archive",
+    "group": "Buildings",
+    "osm": "w1487394513",
+    "building": "yes",
+    "ele": 108.9,
+    "description": "The Court House has battlements, wide stone-barred windows and an upper floor carried out on stone brackets. A narrow corridor joins it to an older gabled building, which was probably the court house before it and later held the North West Sound Archive. The two were still separate in 1847.",
+    "how": "Drawn from the measured plans and elevations made [before the museum was enlarged](oxford-archaeology-2008), and moved as one piece to fit laser points of 2018. The drawings and the laser points agree about the heights. [A view from the keep](commons-131761950) shows the hipped roof, the tall chimney and the west gable. The museum's newer entrance building, which touches the south end, is drawn with the museum.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "oxford-archaeology-2008"]},
+      "outline": {"basis": "measured", "sources": ["oxford-archaeology-2008", "environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["oxford-archaeology-2008", "environment-agency-lidar"]},
+      "details": {
+        "basis": "measured",
+        "sources": ["oxford-archaeology-2008", "wikimedia-commons"],
+        "note": "The windows on the south, north and west and in the courtyard are measured. Those on the east are placed from the plans, and their heights are judged from photographs in the same report. The leaded windows are drawn without their iron bars and stained glass"
+      },
+      "description": {"basis": "recorded", "sources": ["oxford-archaeology-2008"]}
+    },
+    "photos": ["commons-131761950", "commons-7703886"],
+    "view": {"center": [-2.39331931, 53.87036295], "zoom": 20, "pitch": 66, "bearing": -112}
+  },
+  "model": {
+    "file": "court-house.scad",
+    "turn": -9.15,
+    "parts": [
+      {"id": "court-house", "name": "Court House"},
+      {"id": "corridor", "name": "Linking corridor"},
+      {"id": "sound-archive", "name": "Former North West Sound Archive"},
+      {"id": "porch", "name": "Porch and courtyard arch"},
+      {
+        "id": "courtyard-roof",
+        "name": "Courtyard roof",
+        "evidence": {
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "details": {
+            "basis": "guess",
+            "note": "Laser points of 2018 show a flat roof over the small courtyard, which was open in 2008. What it is made of is a guess"
+          }
+        }
+      }
+    ]
+  }
+}

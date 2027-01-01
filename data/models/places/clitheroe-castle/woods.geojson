@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "how": "The scrub on the side of the knoll towards the town is from photographs of [the wall from below](commons-108057759) and [from the street](commons-104635960). It is too low for the survey of tree heights. Where each bush stands is a guess.",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "heights": {"basis": "guess"},
+    "plants": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The kinds of bush are a guess"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "knoll-scrub",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.3928266, 53.8710147], [-2.3928863, 53.8710527], [-2.3929595, 53.8710819], [-2.3930424, 53.8711012], [-2.3931307, 53.8711093],
+            [-2.3932201, 53.8711059], [-2.3933058, 53.8710911], [-2.3933834, 53.8710658], [-2.3934491, 53.8710312], [-2.3934994, 53.8709891],
+            [-2.3935318, 53.8709417], [-2.3934184, 53.8709156], [-2.3933956, 53.8709414], [-2.3933601, 53.8709643], [-2.3933138, 53.8709832],
+            [-2.3932591, 53.870997], [-2.3931988, 53.871005], [-2.3931359, 53.8710069], [-2.3930737, 53.8710026], [-2.3930154, 53.8709922],
+            [-2.3929639, 53.8709762], [-2.392922, 53.8709557], [-2.3928266, 53.8710147]
+          ]
+        ]
+      },
+      "properties": {"plants": [{"plant": "hawthorn", "share": 2, "height": 2}, {"plant": "evergreen-shrub", "share": 1, "height": 1.7}], "spacing": 2.6}
+    }
+  ]
+}

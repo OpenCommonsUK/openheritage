@@ -1,0 +1,57 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "mound",
+      "geometry": {"type": "Point", "coordinates": [-2.39315827, 53.87102859]},
+      "properties": {
+        "name": "The Castle Knoll",
+        "group": "Landscape",
+        "label_height": 4,
+        "photos": ["commons-108057759", "commons-142320246", "commons-106437582"],
+        "description": "The castle stands on a knoll of hard limestone at the southern end of the old town. From the top you can see far over the valley of the Ribble, which is probably why it was chosen. Bare rock shows beside the steps from the yard up to the keep.",
+        "how": "The ground is from the [laser survey](environment-agency-lidar). The bare rock has [blocks and cracks added](commons-106437582) to look like the photographs.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {
+            "basis": "recorded",
+            "sources": ["oxford-archaeology-2008", "wikimedia-commons"],
+            "note": "Why the place was chosen is an inference from the view"
+          }
+        },
+        "view": {"center": [-2.39312524, 53.87075007], "zoom": 19, "pitch": 66, "bearing": -10}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "terraces",
+      "geometry": {"type": "Point", "coordinates": [-2.39272748, 53.87049971]},
+      "properties": {
+        "name": "Terraces and memorial garden",
+        "group": "Gardens",
+        "label_height": 4,
+        "photos": ["commons-199886331", "commons-43683004"],
+        "description": "Lawns on the east side of the castle, one below the other between old stone walls, with the war memorial in the middle. The terraces began as a garden in the 18th century. The grounds became a public park after the town bought them in 1920, in memory of those who died in the First World War.",
+        "how": "The ground is from the [laser survey](environment-agency-lidar), and the walls are from OpenStreetMap with their heights from the survey. The [paving round the memorial](commons-199886331) is from photographs. The flower beds and clipped bushes aren't drawn.",
+        "evidence": {"position": {"basis": "measured", "sources": ["environment-agency-lidar"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "view": {"center": [-2.39278865, 53.87053546], "zoom": 19, "pitch": 60, "bearing": -120}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pendle-view",
+      "geometry": {"type": "Point", "coordinates": [-2.39293806, 53.87089898]},
+      "properties": {
+        "name": "Pendle Hill from the castle wall",
+        "group": "Viewpoints",
+        "photos": ["commons-106571818", "commons-142321032"],
+        "description": "The path along the top of the wall round the keep looks over the roofs of the town to Pendle Hill, 6 km away.",
+        "how": "A viewpoint is marked here on [OpenStreetMap](openstreetmap). [Pendle Hill beyond the town](commons-106571818) was photographed from close by. The eyes are 1.7 m above the path, which is higher than the ground that the map counts from.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "view": {"from": [-2.39293806, 53.87089898], "to": [-2.2986, 53.8685], "height": 5.5}
+      }
+    }
+  ]
+}

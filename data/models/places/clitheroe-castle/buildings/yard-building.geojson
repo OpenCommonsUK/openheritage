@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "yard-building",
+  "geometry": {"type": "Point", "coordinates": [-2.39314055, 53.87039905]},
+  "properties": {
+    "name": "Small building in the yard",
+    "osm": "w1429029988",
+    "building": "yes",
+    "ele": 109.65,
+    "how": "The outline is on [the plan of 2008](oxford-archaeology-2008) and its height is in the laser survey. No photograph shows it, so its stone is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess"}
+    }
+  },
+  "model": {"file": "yard-building.scad", "turn": 84.29}
+}
