@@ -99,8 +99,8 @@ module clock(size) {
   material("slate") slab(0.05, 0.16) translate([0, size / 2]) circle(size * 0.42, $fn = 24);
   material("gold-paint") slab(0.05, 0.18) translate([0, size / 2]) {
     for (i = [0 : 11]) rotate(i * 30) translate([size * 0.3, -0.03]) square([size * 0.09, 0.06]);
-    for (h = [[40, 0.3], [-75, 0.2]]) rotate(h[0]) translate([-0.03, -0.03]) square([size * h[1], 0.06]);
   }
+  translate([0, 0, size / 2]) clock_hands() { material("gold-paint") clock_hand(size * 0.2, out = 0.19); material("gold-paint") clock_hand(size * 0.3, out = 0.215); }
   material("gold-paint") slab(0.05, 0.14) translate([0, size / 2]) circle(size * 0.46, $fn = 24);
 }
 
