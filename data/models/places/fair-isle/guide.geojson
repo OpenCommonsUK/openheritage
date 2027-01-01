@@ -103,6 +103,40 @@
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
         "view": {"center": [-1.64593, 59.53806], "zoom": 16.6, "pitch": 66, "bearing": 40}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "sheep-rock-from-vaasetter",
+      "geometry": {"type": "Point", "coordinates": [-1.616437, 59.526178]},
+      "properties": {
+        "name": "Sheep Rock from Vaasetter",
+        "group": "Viewpoints",
+        "photos": ["commons-158429522"],
+        "description": "Sheep Rock is a great wedge of grass and cliff joined to the island by a narrow neck. Keep back from the edge.",
+        "how": "This is the spot where [Sheep Rock](commons-158429522) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-1.616437, 59.526178], "to": [-1.611579, 59.524623]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "north-haven-and-buness",
+      "geometry": {"type": "Point", "coordinates": [-1.6085, 59.5378]},
+      "properties": {
+        "name": "North Haven and Bu Ness",
+        "group": "Viewpoints",
+        "photos": ["commons-161158004"],
+        "description": "The ferry comes in to North Haven, under the hill called Bu Ness. A low neck of sand and stones joins the two.",
+        "how": "We chose the spot on the map, on the slope above the harbour. [The harbour from the air](commons-161158004) shows the same things from higher up.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-1.6085, 59.5378], "to": [-1.603, 59.5377], "height": 3}
+      }
     }
   ]
 }

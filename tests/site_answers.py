@@ -12,6 +12,11 @@ HERE = "place/clumber-park"
 WALK = {"id": "r1", "full": "The run", "km": 2.9, "parts": [[0, 0, 100, 50, 100, 80]]}
 CHANGE = {"id": "pull-1", "kind": "change", "date": "2026-12-28", "title": "Add it", "url": "https://github.com/"}
 CHANGE["built_using"] = {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}
+# What pipeline/landscape/england.py writes beside a place's laser survey
+HEIGHTS = {"product": "lidar_composite_dtm", "year": 2022, "metres": 1, "empty": 0.0, "bytes": 1092292}
+POINTS = {"product": "national_lidar_programme_point_cloud", "year": 2020, "points": 1273668, "bytes": 4063396}
+LASER = {"made": "2027-01-01", "crs": "EPSG:27700", "box": [489830, 510720, 490800, 511680]}
+LASER |= {"files": {"ground.tif": HEIGHTS, "points-2020.laz": POINTS}, "license": "OGL-UK-3.0", "credit": "© Environment Agency"}
 
 
 def address(path):
@@ -36,6 +41,7 @@ def publish_into(folder, place):
     files["plants.json"] = json.loads(d.every_plant())
     files["photos.json"] = list_photos.listed()
     files["videos.json"] = list_videos.listed()
+    files |= {f"place/{slug}/laser/index.json": LASER | {"place": slug} for slug in ("clumber-park", "avebury")}
     there = {thing["url"].split(f"{HERE}/")[1] for thing in [*_about(files)["things"], *_about(files)["walks"]]}
     files["things.json"] = {"clumber-park": things.things(place, there)}
     files["contributors.json"] = json.loads(contributors.published([]))

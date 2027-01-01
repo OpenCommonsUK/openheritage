@@ -29,4 +29,11 @@ These are in [guide.geojson](guide.geojson).
 - Brandy Pad (`brandy-pad`)
 - Mourne Coast Path (`coast-path`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From the top of Slieve Donard (`from-the-top-of-slieve-donard`)
+- Slieve Donard from Slieve Commedagh (`slieve-donard-from-slieve-commedagh`)
+
 Another 1158 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

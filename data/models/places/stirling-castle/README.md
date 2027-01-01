@@ -58,6 +58,12 @@ These are in [guide.geojson](guide.geojson).
 - Ladies' Rock (`ladies-rock`)
 - Queen Anne Garden (`queen-anne-garden`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From the Ladies' Rock (`from-the-ladies-rock`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.

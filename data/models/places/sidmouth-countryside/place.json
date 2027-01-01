@@ -45,7 +45,11 @@
     "sidmouth-fiddler",
     "norman-lockyer-observatory",
     "parish-church",
-    "church"
+    "church",
+    "sidmouth-from-salcombe-hill",
+    "across-salcombe-mouth",
+    "towards-weston-mouth",
+    "sidmouth-from-peak-hill"
   ],
   "walks": [
     {"id": "south-west-coast-path-east", "name": "South West Coast Path, east of Sidmouth", "osm": "r2376336"},

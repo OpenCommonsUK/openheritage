@@ -88,6 +88,15 @@ These are in [guide.geojson](guide.geojson).
 - Knot Garden (`knot-garden`)
 - West approach (`west-approach`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The Privy Garden (`the-privy-garden`)
+- Across the round pond (`across-the-round-pond`)
+- The Pond Gardens (`the-pond-gardens`)
+- The Great Gatehouse (`the-great-gatehouse`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.

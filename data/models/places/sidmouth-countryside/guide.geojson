@@ -342,6 +342,70 @@
         },
         "view": {"center": [-3.20690627, 50.69543951], "zoom": 19.3, "pitch": 66, "bearing": 255}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "sidmouth-from-salcombe-hill",
+      "geometry": {"type": "Point", "coordinates": [-3.2254, 50.6811]},
+      "properties": {
+        "name": "Sidmouth from Salcombe Hill",
+        "group": "Viewpoints",
+        "photos": ["commons-136192310"],
+        "description": "The coast path comes over Salcombe Hill, and the town lies below between its two red cliffs.",
+        "how": "The spot is close to where [the esplanade from the hill](commons-136192310) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.2254, 50.6811], "to": [-3.2386, 50.6779], "height": 3}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "across-salcombe-mouth",
+      "geometry": {"type": "Point", "coordinates": [-3.208072, 50.683678]},
+      "properties": {
+        "name": "Across Salcombe Mouth",
+        "group": "Viewpoints",
+        "photos": ["commons-185614231"],
+        "description": "A small valley reaches the sea here between high red cliffs, with fields running right to the edge.",
+        "how": "This is the spot where [the coast path](commons-185614231) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.208072, 50.683678], "to": [-3.2235, 50.6807]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "towards-weston-mouth",
+      "geometry": {"type": "Point", "coordinates": [-3.1957, 50.68475]},
+      "properties": {
+        "name": "Towards Weston Mouth",
+        "group": "Viewpoints",
+        "photos": ["commons-185614248"],
+        "description": "The coast path runs along the top of red and white cliffs towards Weston Mouth, a pebble beach that can only be reached on foot.",
+        "how": "The spot is close to where [the path above Weston Mouth](commons-185614248) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.1957, 50.68475], "to": [-3.1847, 50.6844], "height": 3}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sidmouth-from-peak-hill",
+      "geometry": {"type": "Point", "coordinates": [-3.2525, 50.6752]},
+      "properties": {
+        "name": "Sidmouth from Peak Hill",
+        "group": "Viewpoints",
+        "description": "From the grass slopes west of the town you look over Sidmouth to the red cliff of Salcombe Hill, and along the coast beyond it.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-3.2525, 50.6752], "to": [-3.2386, 50.6779], "height": 3}
+      }
     }
   ]
 }
