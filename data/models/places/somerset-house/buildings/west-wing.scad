@@ -39,6 +39,8 @@ module at_middle() translate([MID_FACE, CENTRE, 0]) rotate(-90) children();  // 
 ENDS = spread(0.4, 16.2, 5);
 
 translate([-MIDDLE[0], -MIDDLE[1], 0]) {
+  // The hands of the clock aren't turned over, or they would go backwards
+  translate([-34.55, CENTRE, 32.6]) rotate(90) clock_hands() { material("black-iron") clock_hand(0.38, 0.06, out = 0.05); material("black-iron") clock_hand(0.56, 0.05, out = 0.075); }
   mirror([1, 0, 0]) {
     openings() {
       material(WALL) difference() {
@@ -104,8 +106,6 @@ translate([-MIDDLE[0], -MIDDLE[1], 0]) {
         material("white-paint") slab(0.02, 0.03) circle(0.74, $fn = 20);
         if (a == 270) material("black-iron") {
           for (h = [0 : 30 : 359]) slab(0.02, 0.045) rotate(h) translate([-0.03, 0.52]) square([0.06, 0.14]);
-          slab(0.02, 0.05) rotate(-60) translate([-0.03, 0]) square([0.06, 0.38]);
-          slab(0.02, 0.05) rotate(60) translate([-0.025, 0]) square([0.05, 0.56]);
         }
       }
       material("weathered-lead") turned([[1.72, 35.88], [1.6, 36.5], [1.25, 37.2], [0.7, 37.7], [0.2, 37.9], [0.1, 38.4], [0.02, 38.7]], 16);
