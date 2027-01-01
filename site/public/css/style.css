@@ -1085,6 +1085,18 @@ dd {
   align-items: center;
   gap: 5px;
 }
+/* Another place, which this goes to */
+.lab.near,
+.lab.near:hover {
+  color: #fff;
+  text-decoration: none;
+}
+.lab.near:hover {
+  text-decoration: underline;
+}
+.lab.near::before {
+  content: '→ ';
+}
 .lab .rays svg {
   width: 18px;
   filter: drop-shadow(0 0 2px #000);
@@ -1118,6 +1130,9 @@ dd {
     0 0 3px #fff,
     0 0 6px #fff,
     0 0 6px #fff;
+}
+.snowy .lab.near {
+  color: #17212b;
 }
 .snowy .lab::after {
   background: #17212b;

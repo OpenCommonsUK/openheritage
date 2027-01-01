@@ -1,6 +1,6 @@
 // The map's own tiles. tile-worker.js makes them, so that the page can carry on drawing in the meantime.
 import { F, file, toFlat } from './frame.js';
-import { setTerrain } from './terrain.js';
+import { addTerrain, setTerrain } from './terrain.js';
 
 const AT_ONCE = 2; // jobs each worker is given, so that it has one to do while the other's files arrive
 const PACKS = 12; // pictures of four tiles kept ready, shared out between the workers
@@ -70,19 +70,28 @@ export const nationTile = (z, x, y, season, signal) => nation.ask({ tile: [z, x,
 
 let painters = [],
   surveyor;
-export async function startTiles(extent, phone) {
+// `beside` is what is known already of the ground at places close by.
+export async function startTiles(extent, phone, beside = []) {
   const n = phone ? 2 : Math.min(3, Math.max(1, (navigator.hardwareConcurrency || 2) - 1)),
     setup = { frame: { ...F }, extent, folder: file('landscape/*') };
   for (const worker of [surveyor, ...painters]) worker?.quit(); // those of the place before
-  surveyor = hire('hills', setup);
+  surveyor = hire('hills', { ...setup, beside });
   painters = Array.from({ length: n }, () => hire('ground', { ...setup, packs: Math.ceil(PACKS / n) }));
   const [heights] = await Promise.all([surveyor, ...painters].map((w) => w.started));
   setTerrain(extent, heights);
+  addTerrain(beside);
 }
 // Four neighbouring tiles come from one picture, so the same worker makes them.
 const painter = (x, y) => painters[((x >> 1) + (y >> 1)) % painters.length];
 export const groundTile = (z, x, y, season, signal) => painter(x, y).ask({ tile: [z, x, y, season] }, signal);
 export const hillTile = (z, x, y, signal) => surveyor.ask({ tile: [z, x, y] }, signal);
+
+// Has the hills follow the ground of places close by, each an extent and the address of its heights. The map has to ask for them again.
+export async function joinTerrain(beside) {
+  const asked = surveyor,
+    places = await asked.ask({ beside });
+  if (asked === surveyor) addTerrain(places); // or another place has been chosen since
+}
 
 // Makes the hills of the whole place, and its ground at zoom `UNDER`, before the map asks for them. Without them the first
 // flight across the place leaves holes in the ground, and buildings, cliffs and stones are drawn over nothing.

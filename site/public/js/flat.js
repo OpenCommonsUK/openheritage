@@ -18,4 +18,10 @@ export function lngLatToFlat(lng, lat) {
     my = 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI);
   return [(mx - F.mx) / F.scale, -(my - F.my) / F.scale];
 }
+// Turns flat metres of another place, whose frame is `from`, into ours. They only differ in where they begin and by a hair in size.
+export function moved(from, to = F) {
+  const size = from.scale / to.scale,
+    [east, north] = [(from.mx - to.mx) / to.scale, (to.my - from.my) / to.scale];
+  return (u, v) => [u * size + east, v * size + north];
+}
 export const gridToLngLat = (x, y) => flatToLngLat(...toFlat(x, y));
