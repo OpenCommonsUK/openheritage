@@ -44,6 +44,13 @@ These are in [guide.geojson](guide.geojson).
 - Tarbert (`tarbert`)
 - Fort on Rubha nic Eamoin (`rubha-nic-eamoin-fort`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- Coroghon Mòr from the cliffs (`coroghon-mor-from-the-cliffs`)
+- Canna harbour from Sanday (`canna-harbour-from-sanday`)
+
 Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): dun-mor-columns-1, dun-beag-conglomerate-1, conglomerate-cliff-1, conglomerate-cliff-2, conglomerate-cliff-3, conglomerate-cliff-4, basalt-cliff-1, basalt-cliff-2, basalt-cliff-3, basalt-cliff-4, basalt-cliff-5, basalt-cliff-6, basalt-cliff-7, basalt-cliff-8, basalt-cliff-9, basalt-cliff-10, basalt-cliff-11, basalt-cliff-12, basalt-cliff-13, basalt-cliff-14, basalt-cliff-15, basalt-cliff-16, basalt-cliff-17, basalt-cliff-18, basalt-cliff-19, basalt-cliff-20, basalt-cliff-21, basalt-cliff-22, basalt-cliff-23, basalt-cliff-24, basalt-cliff-25, basalt-cliff-26, basalt-cliff-27, basalt-cliff-28, basalt-cliff-29, basalt-cliff-30, basalt-cliff-31, basalt-cliff-32, basalt-cliff-33, basalt-cliff-34, basalt-cliff-35, basalt-cliff-36, basalt-cliff-37, basalt-cliff-38, basalt-cliff-39, basalt-cliff-40, basalt-cliff-41, basalt-cliff-42, basalt-cliff-43, basalt-cliff-44, basalt-cliff-45, basalt-cliff-46, basalt-cliff-47, basalt-cliff-48, basalt-cliff-49, basalt-cliff-50, basalt-cliff-51, basalt-cliff-52, basalt-cliff-53, basalt-cliff-54, basalt-cliff-55, basalt-cliff-56, basalt-cliff-57, basalt-cliff-58, basalt-cliff-59, basalt-cliff-60, basalt-cliff-61, basalt-cliff-62, basalt-cliff-63, basalt-cliff-64, basalt-cliff-65, basalt-cliff-66, basalt-cliff-67, basalt-cliff-68, basalt-cliff-69, basalt-cliff-70, basalt-cliff-71, basalt-cliff-72, basalt-cliff-73, basalt-cliff-74, basalt-cliff-75, basalt-cliff-76, basalt-cliff-77, basalt-cliff-78, basalt-cliff-79, basalt-cliff-80, rocky-shore-1, rocky-shore-2, rocky-shore-3, rocky-shore-4, rocky-shore-5, rocky-shore-6, rocky-shore-7, rocky-shore-8, rocky-shore-9, rocky-shore-10, rocky-shore-11, rocky-shore-12, rocky-shore-13, rocky-shore-14, rocky-shore-15, rocky-shore-16, rocky-shore-17, rocky-shore-18, rocky-shore-19, rocky-shore-20, rocky-shore-21, rocky-shore-22, rocky-shore-23, rocky-shore-24, rocky-shore-25, rocky-shore-26, rocky-shore-27, rocky-shore-28, rocky-shore-29, rocky-shore-30, rocky-shore-31, rocky-shore-32, rocky-shore-33, coroghon-sand, sanday-sand.
 
 Woods that the survey of tree heights misses, in [woods.geojson](woods.geojson): 4.
