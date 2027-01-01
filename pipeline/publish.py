@@ -70,6 +70,7 @@ KINDS = {
     ".webm": "video/webm",
     ".pbf": "application/vnd.openstreetmap.data+protobuf",
     ".tif": "image/tiff",
+    ".laz": "application/octet-stream",
     ".vrt": "application/xml",
 }
 SQUEEZED = (".glb", ".bin", ".geojson")  # Cloudflare squeezes JSON as it goes out, but not models, and plants are 40 MB before

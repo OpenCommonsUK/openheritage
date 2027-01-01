@@ -16,6 +16,7 @@ Read [Work with the person who sent you](#work-with-the-person-who-sent-you) and
 | Carry on with work that was begun | Your notes in `build/notes.md`, `git status` and `git log`, then the part that you had reached |
 | Answer the comments on a pull request | [After you send it](#after-you-send-it) |
 | Find laser surveys, or see whether one covers a place | [docs/laser-surveys.md](docs/laser-surveys.md), for all of the UK, with licences and gaps |
+| Get the laser survey of a place in England | [docs/laser-surveys.md](docs/laser-surveys.md#take-ours-first), already cut out around each one |
 | See a place in England from straight above | [docs/aerial-photos.md](docs/aerial-photos.md), photographs that you may trace |
 | See the woods, fields and water round a place in each season | [docs/satellite.md](docs/satellite.md), satellite pictures of the whole country, with one ready for each place |
 | Find out why something looks wrong or takes so long | [docs/lessons.md](docs/lessons.md), what others learnt the hard way |
