@@ -8,7 +8,7 @@
   "materials": {"walls": "plaster", "roof": "slate"},
   "view": {"center": [-1.632, 59.529], "zoom": 13.7, "pitch": 58, "bearing": -12},
   "sentinel": {
-    "spring": "S2B_30VWM_20260429_0_L2A",
+    "spring": "S2C_30VWM_20250516_0_L2A",
     "summer": "S2C_30VWM_20260610_0_L2A",
     "autumn": "S2A_30VWM_20221029_0_L2A",
     "winter": "S2B_30VWM_20260116_0_L2A"

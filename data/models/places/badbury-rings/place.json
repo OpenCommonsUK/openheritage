@@ -7,7 +7,7 @@
   "laser": {"survey": 2022, "fine": 2010, "flights": [2018]},
   "sentinel": {
     "spring": "S2A_30UWB_20260527_0_L2A",
-    "summer": "S2C_30UWB_20260813_0_L2A",
+    "summer": "S2A_30UWB_20230613_0_L2A",
     "autumn": "S2A_30UWB_20251108_0_L2A",
     "winter": "S2C_30UWB_20260105_0_L2A"
   },
