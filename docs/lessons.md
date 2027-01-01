@@ -88,6 +88,8 @@ What went wrong, or took too long, while places were being made, and what to do 
 
 ## What people notice first
 
+**Check what stands between the camera and the building.** At Buckingham Palace the automatic model gave the Victoria Memorial windows and a pitched roof. The view along the Mall made the mistake clear, and drawing the pedestal and gilded figure in outline restored its silhouette.
+
 Fresh readers named these again and again, so look for them before you ask one:
 
 - a missing railing, sign, flight of steps or doorway
