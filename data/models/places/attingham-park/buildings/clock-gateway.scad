@@ -95,9 +95,8 @@ module gateway() {
     material("grey-paint") rotate([90, 0, 0]) cylinder(r = CLOCK[1], h = 0.09, $fn = 32);
     material("gold-leaf") {
       for (hour = [0 : 11]) rotate([0, 30 * hour, 0]) box([-0.05, -0.11, 0.62 * CLOCK[1]], [0.05, -0.08, 0.93 * CLOCK[1]]);
-      rotate([0, -10, 0]) box([-0.03, -0.13, -0.1], [0.03, -0.1, 0.42]);
-      rotate([0, 255, 0]) box([-0.025, -0.13, -0.18], [0.025, -0.1, 0.6]);
     }
+    clock_hands() { material("gold-leaf") clock_hand(0.42, 0.06, out = 0.12); material("gold-leaf") clock_hand(0.6, 0.05, 0.18, out = 0.145); }
   }
   translate([DOME[0], DOME[1], GATE_CORNICE]) dome_on_columns();
 }

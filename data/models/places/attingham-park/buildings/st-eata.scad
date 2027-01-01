@@ -99,10 +99,8 @@ module tower() {
         circle(r = 0.74, $fn = 32);
         circle(r = 0.7, $fn = 32);
       }
-      // The hands, as they are in the photograph
-      rotate(-105) translate([-0.03, -0.1, 0.1]) cube([0.06, 0.62, 0.04]);
-      rotate(-125) translate([-0.035, -0.08, 0.1]) cube([0.07, 0.42, 0.04]);
     }
+    rotate([-90, 0, 0]) clock_hands() { material("bright-gold-paint") clock_hand(0.34, 0.07, 0.08, out = 0.135); material("bright-gold-paint") clock_hand(0.52, 0.06, out = 0.16); }
   }
 }
 
