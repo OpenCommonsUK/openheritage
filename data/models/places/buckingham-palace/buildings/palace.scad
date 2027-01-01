@@ -39,9 +39,10 @@ module sash(x,z,w,h,m=edge,hood=false) translate([x,0,z]) {
 module shaft(x,y,z,h,r,m) translate([x,y,z]) {
   rich = r>=0.58;
   block(m,0,-1.35*r,0,2.7*r,2.7*r,0.33);
-  material(m) turned([[1.25*r,0.3],[1.25*r,0.47],[1.03*r,0.54],
+  if(rich) material(m) turned([[1.25*r,0.3],[1.25*r,0.47],[1.03*r,0.54],
       [1.1*r,0.63],[r,0.7],[r*0.85,h-1.18],[r*0.99,h-1.12],
-      [r*0.95,h-1.04],[r*1.28,h-0.37],[r*1.33,h-0.28]],rich?16:10);
+      [r*0.95,h-1.04],[r*1.28,h-0.37],[r*1.33,h-0.28]],14);
+  else material(m) turned([[r,0.31],[r*0.85,h-0.94],[r*1.28,h-0.29]],9);
   if(rich) for(k=[-1,1]) {
     material(edge) translate([k*r,-r,h-0.52]) rotate([90,0,0]) cylinder(r=0.19,h=0.16,$fn=8);
     for(i=[0:1]) translate([k*(0.2+i*0.38),-r*0.92,h-1.07])
@@ -140,7 +141,7 @@ module east(w,n,project,centre=false) {
       polygon([[-4.8,0],[4.8,0],[0,2.24]]);
     // Central cartouche, scrolls and reclining forms are low-relief approximations.
     translate([0,-2.16,22.76]) scale([w/18.6,1,1]) {
-      material(white) slab(0.19,0.24) polygon([[-0.85,1.57],[0.85,1.57],[0.68,0.46],[0,0],[ -0.68,0.46]]);
+      material(white) slab(0.19,0.24) polygon([[-0.85,1.57],[0.85,1.57],[0.68,0.46],[0,0],[-0.68,0.46]]);
       for(k=[-1,1]) scale([k,1,1]) {
         material(edge) slab(0.13,0.19) polygon([[0.6,0.15],[1.55,1.38],[2.12,1.21],[3.1,0.58],[5.3,0.19],[4.8,0.04],[2.33,0.25]]);
         material(white) translate([1.62,-0.14,1.51]) sphere(r=0.24,$fn=8);
@@ -187,6 +188,7 @@ module range_windows(n,pitch,h) {
     block(buff,x,-0.3,10.45,2.4,0.36,0.25);
   }
   for(z=[5.7,h-1]) block(buff,0,-0.36,z,n*pitch,0.46,0.35);
+  for(i=[0:n-1]) block(edge,(i-(n-1)/2)*pitch,-0.23,7.03,2,0.35,0.21);
 }
 for(s=[-1,1]) {
   h=17.4;
@@ -229,6 +231,13 @@ for(xy=[[42.5,-14],[47.5,-14],[44,8],[44,14]]) translate([xy[0],xy[1],0]) {
   block(edge,0,-0.76,20.54,2.8,1.52,0.24);
   for(i=[-1:1]) material("ashlar") translate([0.78*i,0,20.75]) cylinder(h=0.56,r=0.24,$fn=6);
 }
+// Taller groups immediately behind the north pavilion. The two
+// 26 m ridges at y = -26 appear in both surveys. Pots are indicative.
+for(x=[47,52.3]) {
+  block(white,x,-26.85,17,2.85,1.58,8.52);
+  block(edge,x,-26.99,25.32,3.15,1.86,0.35);
+  for(i=[-1:1]) material("ashlar") translate([x+i*0.81,-26.1,25.64]) cylinder(h=0.56,r=0.27,$fn=6);
+}
 // Facing the courtyard from the east and west.
 translate([0,-34.5,0]) rotate([0,0,180]) {
   range_windows(15,4.9,22);
@@ -261,6 +270,12 @@ for(s=[-1,1]) {
 translate([0,26,0]) {
   for(x=[-4,0,4]) {
     block("black-iron",x,-0.1,0,2.4,0.15,5.3);
+    for(k=[-1,1]) {
+      block(edge,x+k*1.29,-0.27,0,0.23,0.36,5.32);
+      block("bronze",x+k*0.55,-0.14,0.22,0.94,0.06,2.5);
+    }
+    block("sash-window",x,-0.15,3.8,2.14,0.09,1.22);
+    block(edge,x,-0.29,5.22,2.97,0.47,0.29);
     sash(x,7,2.1,4.4,buff);
     sash(x,14,2.1,3.3,buff);
   }
@@ -270,6 +285,12 @@ for(x=[-7.4,-5.7,5.7,7.4]) {
   shaft(x,23,6.6,13.4,0.64,buff);
 }
 for(z=[6,19.8]) block(buff,0,21.8,z,17.4,5,0.95);
+// A projecting lip and low stone rail across the court portico.
+block(edge,0,21.49,6.12,17.74,0.53,0.34);
+for(z=[6.89,7.77]) block(buff,0,21.91,z,16.9,0.33,0.18);
+for(i=[-15:15]) block(edge,0.54*i,21.95,7,0.16,0.22,0.81);
+for(s=[-1,1]) for(i=[2,3,4,7,8])
+  block(buff,s*i*4.35,38.52,10.64,2.52,0.65,0.19);
 translate([0,21.9,20.7]) pediment(17.4,3,buff);
 
 // Garden side. The two strips of lower roof behind it flank a narrow light well.
@@ -291,21 +312,49 @@ translate([0,70.2,0]) rotate([0,0,180]) {
     }
     for(x=[25,50.4]) translate([s*x,0,0]) {
       block(buff,0,-0.45,-1,7.2,8,19.5);
-      translate([0,-0.45,0]) sash(0,7,2.5,6,buff);
+      translate([0,-0.45,0]) {
+        sash(0,7,2.5,6,buff);
+        sash(0,1.58,1.8,3.15,buff);
+        for(k=[-1,1]) block(buff,k*1.72,-0.26,0,0.45,0.46,6.12);
+      }
       for(k=[-3,-1.9,1.9,3]) shaft(k,-1.35,6.4,10.3,0.46,buff);
       for(z=[6,16.6]) block(buff,0,-2.18,z,7.45,2.5,0.74);
     }
   }
+  // Garden attic, carved frieze and the pair of cornices. The proportions
+  // follow Commons 152362903, without the temporary event awning.
   for(z=[6,16.4,20.5]) block(buff,0,-0.56,z,44,0.64,0.53);
+  for(z=[5.62,16.02,20.16]) block(edge,0,-0.33,z,44.2,0.58,0.19);
+  for(s=[-1,1]) {
+    for(x=[10,14.4,18.8]) {
+      block(edge,s*x,-0.55,11.53,2.84,0.69,0.21);
+      for(k=[-1,1]) block(buff,s*x+k*1.16,-0.27,7.04,0.22,0.38,4.52);
+    }
+    for(i=[0:10]) translate([s*(8.92+i*1.11),-0.3,13.83]) rotate([0,45,0])
+      block("carved-stone",0,-0.12,-0.32,0.64,0.22,0.64);
+  }
+  block("carved-stone",0,-0.13,21.14,12.76,0.32,2.24);
+  for(z=[21.02,23.42,24.59]) block(edge,0,-0.36,z,14.54,0.55,0.27);
   block(buff,0,0,20,14,10,4.8);
-  material(buff) translate([0,0,-1]) cylinder(r=bow,h=18,$fn=20);
+  material(buff) translate([0,0,-1]) cylinder(r=bow,h=18,$fn=40);
   material("green-lead") translate([0,0,17]) scale([1,1,0.42]) sphere(r=bow,$fn=24);
-  for(z=[6,16.5]) material(buff) translate([0,0,z]) cylinder(r=bow+0.65,h=0.58,$fn=20);
+  for(z=[6,16.5]) material(buff) translate([0,0,z]) cylinder(r=bow+0.85,h=0.58,$fn=40);
+  for(z=[5.76,15.92,16.27,17.08]) material(edge) translate([0,0,z]) cylinder(r=bow+0.55,h=0.19,$fn=40);
+  for(z=[6.57,7.39]) material(buff) translate([0,0,z])
+    rotate_extrude(angle=180,start=180,$fn=48) translate([bow+0.46,0]) square([0.3,0.17]);
+  for(i=[-23:23]) rotate([0,0,3.75*i])
+    translate([0,-bow-0.6,6.71]) spindle();
   for(i=[-2:2]) rotate([0,0,36*i]) translate([0,-bow,0]) {
     sash(0,7.2,2.2,4.15,buff);
+    // Oval mouldings above the bowed windows.
+    translate([0,-0.09,13.99]) rotate([90,0,0]) scale([0.77,1,1]) {
+      material("carved-stone") translate([0,0,-0.22]) cylinder(h=0.29,r=0.91,$fn=18);
+      material(edge) rotate_extrude($fn=20) translate([0.85,0.09]) circle(r=0.11,$fn=6);
+    }
+    block(edge,0,-0.4,11.53,2.94,0.68,0.25);
     sash(0,1.8,1.5,2.8,buff);
   }
-  for(i=[-90:36:90]) rotate([0,0,i]) shaft(0,-bow-0.1,6.5,10.1,0.49,buff);
+  for(i=[-90:36:90]) rotate([0,0,i]) shaft(0,-bow-0.1,6.5,10.1,0.58,buff);
 }
 
 // Ballroom and lower ranges along Ambassadors' Court.
@@ -323,6 +372,11 @@ for(s=[-1,1]) translate([s*60.5,92,0]) rotate([0,0,180]) {
   for(k=[-4.64:2.32:4.64]) block("glass",k,-0.1,0.8,1.9,0.2,5.9);
   for(k=[1.6:3:29]) block("glass",s*6.6,k-1,0.8,0.25,2.45,5.9);
   block(buff,0,-1.4,6.9,13.4,2,0.92);
+  for(k=[1.6:3:29]) {
+    block(buff,s*6.68,k-1,3.4,0.31,2.55,0.14);
+    block(edge,s*6.68,k+1.54,0.38,0.56,0.38,6.62);
+  }
+  for(z=[0.42,6.78,7.84]) block(edge,s*6.58,-0.4,z,0.72,30.4,0.26);
   translate([0,-1.4,7.8]) pediment(13.2,1.8,buff);
 }
 // Roof sections sampled from the Environment Agency half-metre surface.
@@ -978,7 +1032,15 @@ for(s=[-1,1]) {
 }
 block("worn-flagstone",0,68,-1.4,108,24,1.65);
 for(s=[-1,1]) block("balustrade",s*30,91.6,0.2,47.9,0.4,1);
-for(i=[0:3]) block("worn-flagstone",0,91.8+i*0.4,-1.3,12,0.5,1.55-i*0.19);
+for(i=[0:6]) block("worn-flagstone",0,91.8+i*0.38,-1.45,12,0.5,1.7-i*0.16);
+for(s=[-1,1]) {
+  for(x=[6.38,14,22,30,38,46,53.42]) {
+    block(buff,s*x,91.46,0.16,0.79,0.76,1.24);
+    block(edge,s*x,91.32,1.37,0.96,1.02,0.19);
+  }
+  translate([s*6.38,91.84,1.55]) lantern();
+  for(z=[0.26,1.16]) block(edge,s*30,91.48,z,48,0.64,0.18);
+}
 // Long low front towards Ambassadors' Court.
 translate([-73,-15.5,0]) rotate([0,0,180]) {
   for(x=[-16:4:16]) sash(x,1.1,1.82,3.8,buff);
