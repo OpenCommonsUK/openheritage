@@ -19,6 +19,19 @@
         "photos": ["commons-175151464", "commons-146777322"],
         "view": {"center": [-0.16914, 51.55722], "zoom": 20.6, "pitch": 60, "bearing": 168}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "from-hampstead-heath",
+      "geometry": {"type": "Point", "coordinates": [-0.1689, 51.5575]},
+      "properties": {
+        "name": "From Hampstead Heath",
+        "group": "Viewpoints",
+        "description": "The architect Ernő Goldfinger built these three houses in 1939 and lived in the middle one. Its long window faces the heath.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-0.1689, 51.5575], "to": [-0.1692, 51.5571]}
+      }
     }
   ]
 }

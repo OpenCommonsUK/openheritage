@@ -14,6 +14,6 @@
     "autumn": "S2A_30UXC_20261031_0_L2A",
     "winter": "S2C_30UXC_20260105_1_L2A"
   },
-  "guide": ["terrace", "forecourt"],
+  "guide": ["terrace", "forecourt", "from-hampstead-heath"],
   "planting": [{"osm": ["w23279393"], "within": 600, "plant": "broadleaf", "taller_than": 4, "every": true}]
 }
