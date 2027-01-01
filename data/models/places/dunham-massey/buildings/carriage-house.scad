@@ -123,7 +123,10 @@ part("clock-turret") translate([TURRET[0], TURRET[1], 0]) {
     box([-1.65, -1.65, 11.2], [1.65, 1.65, 11.34]);
     box([-1.85, -1.85, 11.33], [1.85, 1.85, 11.55]);
   }
-  for (turn = [0 : 90 : 270]) rotate(turn) translate([0, -1.5, 10.35]) material("black-clock-face") slab(0.05, 0.05) circle(0.75, $fn = 40);
+  for (turn = [0 : 90 : 270]) rotate(turn) translate([0, -1.5, 10.35]) {
+    material("black-clock-dial") slab(0.05, 0.05) circle(0.75, $fn = 40);
+    clock_hands() { material("white-paint") clock_hand(0.36, 0.07, 0.08, out = 0.055); material("white-paint") clock_hand(0.66, 0.05, 0.08, out = 0.08); }
+  }
   // The open lantern: eight posts under a lead dome
   material("white-paint") {
     turned([[1.42, 11.5], [1.42, 11.75], [1.2, 11.76]], sides = 8);
