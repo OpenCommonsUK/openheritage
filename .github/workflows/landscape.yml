@@ -78,9 +78,6 @@ jobs:
     if: needs.make.outputs.landscapes != '[]' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    concurrency: # one job sends at a time, with those in models.yml
-      group: publish
-      queue: max
     environment: publish # holds the key to R2, and only lets main use it
     steps:
       - uses: actions/checkout@v7
@@ -111,4 +108,4 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }} # to read pull requests for the history of each place
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: python3 -m pipeline publish "$PLACE" --landscape
+        run: python3 -m pipeline publish "$PLACE" --landscape --part # the last job of publish.yml sends the lists

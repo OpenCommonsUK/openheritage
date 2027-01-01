@@ -6,7 +6,7 @@ Finished models are never kept in git. When a change is merged, [the Publish wor
 
 1. The workflow works out a fingerprint of everything that each place is made from. Those that the public map was made from are kept there, in each place's `latest.json`. Where the two are different, the place is out of date. `python3 -m pipeline waiting` shows the same list on any computer.
 2. A place whose **models or data files** are out of date is checked, built and sent, which takes a minute or two.
-3. A place whose **ground, trees or photographs** are out of date has those made first, which takes 5 to 15 minutes, or longer if it has many new photographs. Up to 15 places are made side by side. Its models wait, and everything goes at the same time, so that nobody sees a new garden on old grass.
+3. A place whose **ground, trees or photographs** are out of date has those made first, which takes 5 to 15 minutes, or longer if it has many new photographs. Up to 15 places are made side by side. Its models wait, and everything goes at the same time, so that nobody sees a new garden on old grass. Each place is sent as soon as its own are made, and the lists of places once, after the last.
 4. Only files that came out different are sent. Every file keeps one address, such as `https://files.openheritage.uk/place/clumber-park/photo/thumbs.json`. The [schemas](../schemas) are sent too, because every data file links to the one it follows.
 5. `place/clumber-park/latest.json` is written last, with a new version for each kind of file and what it was made from. The map reads it first, so visitors see the change within a minute or so.
 6. The workflow asks openheritage.uk for the place, as a visitor would, and fails if it doesn't get the new version.
@@ -41,7 +41,7 @@ Making every landscape again could take more than a day, once there are thousand
 
 The run is marked as failed, GitHub emails whoever merged the change, and the top of the run's page says which place it was and why. The other places are still sent. The place itself stays as it was, and stays out of date, so it is tried again by the next merge, by a run early every morning, or when somebody presses "Re-run failed jobs".
 
-Merges can come as close together as you like. Only one job sends at a time, and the others queue. Two runs never make the same place's landscape at once: the second waits, then looks whether there is anything left to do. If a place changes again while its landscape is being made, the older one isn't sent.
+Merges can come as close together as you like. Only one job at a time sends models without a landscape, or the lists, and the others queue. Places with a new landscape don't queue for that, because each is sent by itself. Two runs never make the same place's landscape at once: the second waits, then looks whether there is anything left to do. Models that changed while a landscape was being sent go at the end of the second run. If a place's files change again before its models are sent, those are left to the run for that change. If a place changes again while its landscape is being made, the older one isn't sent.
 
 If a run says that a place was sent but visitors don't get it, the files are on R2 and something between them and the visitor is wrong, so look at Cloudflare.
 

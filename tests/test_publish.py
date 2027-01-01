@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import subprocess
+import time
 import urllib.error
 from types import SimpleNamespace
 
@@ -78,6 +80,7 @@ def bucket(tmp_path, monkeypatch):
     monkeypatch.setattr(p, "places", lambda: PLACES)
     monkeypatch.setattr(p, "Place", lambda folder: None)
     monkeypatch.setattr(p, "served", lambda current: {})
+    monkeypatch.setattr(p, "overtaken", lambda slug: False)
     monkeypatch.setattr(p.history, "write", remember)
     monkeypatch.setattr(p.contributors, "contributors", lambda: (b"[]", {"contributor/a.webp": b"a face"}))
     monkeypatch.setattr(p, "write_plants", lambda folder, place: (folder / "plants.geojson").write_text("{}"))
@@ -269,6 +272,53 @@ def test_a_landscape_that_something_newer_has_overtaken_is_not_sent(bucket):
     sent = len(bucket.order)
     assert p.publish_slow(bucket, "a-place") is None
     assert len(bucket.order) == sent
+
+
+def test_models_that_something_newer_has_overtaken_are_not_sent(bucket, monkeypatch):
+    everything(bucket)
+    for slug in PLACES:
+        bucket.now[slug, "model"] = "two"
+    monkeypatch.setattr(p, "overtaken", lambda slug: slug == "a-place")
+    assert p.publish(bucket, PLACES)["a-place"] is None
+    assert p.waiting(bucket)["models"] == ["a-place"]
+
+
+def test_what_was_merged_since_overtakes_only_the_places_it_changed(tmp_path, monkeypatch):
+    def git(*words, where="ours"):
+        who = ["-c", "user.name=a", "-c", "user.email=a@b.c"]
+        subprocess.run(["git", *who, *words], cwd=tmp_path / where, check=True, capture_output=True)
+
+    def merge(slug, where="main"):
+        (tmp_path / where / "places" / slug).mkdir(parents=True, exist_ok=True)
+        (tmp_path / where / "places" / slug / "place.json").write_text(str(time.time_ns()))
+        git("add", ".", where=where)
+        git("commit", "-m", slug, where=where)
+
+    (tmp_path / "main").mkdir()
+    git("init", "-b", "main", where="main")
+    merge("a-place")
+    merge("b-place")
+    git("clone", "main", "ours", where=".")
+    monkeypatch.setattr(p, "ROOT", tmp_path / "ours")
+    monkeypatch.setattr(p, "PLACES", tmp_path / "ours/places")
+    merge("b-place", "ours")  # not merged yet, which isn't newer
+    assert not p.overtaken("a-place") and not p.overtaken("b-place")
+    merge("a-place")
+    assert p.overtaken("a-place") and not p.overtaken("b-place")
+    git("remote", "set-url", "origin", "nowhere")
+    assert not p.overtaken("a-place")
+
+
+def test_a_landscape_writes_over_no_schema(bucket):
+    everything(bucket)
+    first, second = SCHEMAS[:2]
+    bucket.files[first] = b'"newer"'
+    del bucket.files[second]
+    bucket.make("a-place", *SLOW)
+    p.publish_slow(bucket, "a-place")
+    assert bucket.files[first] == b'"newer"' and second in bucket.files
+    p.publish(bucket, ["a-place"])
+    assert bucket.files[first] != b'"newer"'
 
 
 def test_nothing_to_send_is_a_failure(bucket):
