@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "from-south-queensferry",
+      "geometry": {"type": "Point", "coordinates": [-3.380812, 55.990961]},
+      "properties": {
+        "name": "From South Queensferry",
+        "group": "Viewpoints",
+        "photos": ["commons-189355855"],
+        "description": "The three great steel diamonds of the bridge reach across the firth to Fife, 2.5 kilometres away.",
+        "how": "This is the spot where [the bridge at dusk](commons-189355855) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.380812, 55.990961], "to": [-3.3884, 56.0002]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "from-north-queensferry",
+      "geometry": {"type": "Point", "coordinates": [-3.3955, 56.0078]},
+      "properties": {
+        "name": "From North Queensferry",
+        "group": "Viewpoints",
+        "photos": ["commons-185380857"],
+        "description": "On the north side the bridge passes close to the houses, and its height is plain to see.",
+        "how": "The spot is close to where [the bridge from the north](commons-185380857) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.3955, 56.0078], "to": [-3.3884, 56.0002]}
+      }
+    }
+  ]
+}
