@@ -203,6 +203,13 @@
       "pattern": "^#[0-9a-f]{6}$",
       "description": "The colour of the rivers and lakes where they don't reflect the sky, such as #42351f for a brown river. From photographs. If left out, they are a dark blue green."
     },
+    "extend_ways": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^w[1-9][0-9]*$"},
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "OpenStreetMap roads and channels to follow into the satellite picture where they cross the edge of the place."
+    },
     "water_reach": {
       "description": "How many metres to carry the water on under its banks, where OpenStreetMap draws a river a little out of place. Ground that is higher than the water hides it.",
       "type": "number",

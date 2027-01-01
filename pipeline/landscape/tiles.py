@@ -17,7 +17,7 @@ from rasterio.transform import from_bounds, from_origin
 from rasterio.warp import Resampling, reproject
 from scipy import ndimage
 from shapely import transform
-from shapely.geometry import box as rectangle
+from shapely.geometry import LineString, box as rectangle
 from shapely.geometry import shape
 
 from ..geo import IRISH
@@ -25,9 +25,9 @@ from ..outline import outline
 from ..shapes import Problem
 from . import COUNTRY, cliffs, country, gardens, jumps, laser, roads, rocks
 from .grids import as_bytes, burn, colour, grown, sample, shape_of
-from .ground import natural_colour, town
-from .mercator import EDGE, TILE, from_mercator, tiles_over
-from .osm import Osm
+from .ground import SURFACES, natural_colour, town
+from .mercator import EDGE, TILE, from_mercator, tiles_over, to_mercator
+from .osm import Osm, _named
 from .satellite import AROUND, FAR, NEAR, SEASONS
 
 # How steeply the ground is taken to fall away under the sea, and the most it falls in metres. A shallower bed shows through
@@ -196,11 +196,60 @@ def likeness(wanted, picture, land):
     return (wanted[:, inland].mean(1) / picture[:, inland].mean(1)) ** 0.92
 
 
+RUNOUT = 300  # metres for a road or river to fade into the satellite picture beyond the detailed ground
+
+
+def _continuations(job, osm):
+    """Selected mapped lines in the surroundings. Paint onto the tiles, without moving the ground or the water."""
+    wanted = job.settings.get("extend_ways", [])
+    if not wanted:
+        return []
+    beyond = grown(job.extent, RUNOUT)
+    edge = rectangle(*job.extent).boundary
+    shapes = []
+    for name in wanted:
+        if name not in osm.ways:
+            raise Problem(f"extend_ways: {name} isn't in the downloaded map")
+        tags = osm.tags[name]
+        line = LineString(osm.line(name))
+        if not line.intersects(edge):
+            raise Problem(f"extend_ways: {name} doesn't meet the edge of the place")
+        if tags.get("highway") in roads.ROADS and not tags.get("tunnel"):
+            surface = roads._made_of(tags, "asphalt")
+            if surface not in roads.HARD:
+                raise Problem(f"extend_ways: {name} has no hard road surface")
+            shape = line.buffer(roads._width(tags) / 2).intersection(rectangle(*beyond))
+            tone = SURFACES[surface]
+        else:
+            water = [w for w in _named(job.settings) if w["osm"] == name and "width" in w]
+            if not water:
+                raise Problem(f"extend_ways: give {name} a width in water, or choose a surfaced road")
+            shape = line.buffer(water[0]["width"] / 2).intersection(rectangle(*beyond))
+            tone = LAKE
+        shapes.append((transform(shape, lambda xy: to_mercator(job.grid, xy)), 255 * colour(tone)))
+    return shapes
+
+
+def _continue(picture, shapes, west, north, span, x, y, extent, land):
+    """Blend each line into the background at tile resolution. The detailed ground covers it inside the place."""
+    tile = west, north - span, west + span, north
+    for shape, tone in shapes:
+        if not shape.intersects(rectangle(*tile)):
+            continue
+        # A narrow road can be less than a pixel across at this zoom.
+        size = picture.shape[-1]
+        mask = burn([shape], tile, span / (2 * size)).reshape(size, 2, size, 2).mean((1, 3), dtype="f4")
+        weight = mask * land * _fade(x, y, grown(extent, RUNOUT), RUNOUT)
+        picture = picture * (1 - weight) + tone * weight
+    return picture
+
+
 class Cutter:
     """Holds every picture that tiles are cut from. Each one fades into the coarser one around it."""
 
     def __init__(self, job, osm, painted, sea):
         self.grid, self.extent, self.core = job.grid, job.extent, job.core
+        self.continuations = _continuations(job, osm)
         self.around, self.painted = grown(job.extent, AROUND), painted
         self.ground, self.fine_ground = (np.load(job.work / f"{n}-ground.npy", mmap_mode="r") for n in ("whole", "core"))
         self.above, self.fine_above = (
@@ -256,6 +305,8 @@ class Cutter:
         metres = float(np.hypot(*(mesh[32, 33] - mesh[32, 32]))) * 64 / TILE  # to a pixel
         land = 1 - self.painted(east_of, north_of)
         picture = self._far(west, north, span, east_of, north_of, metres, land)
+        if zoom >= 11 and self.continuations:
+            picture = _continue(picture, self.continuations, west, north, span, east_of, north_of, self.extent, land)
         inside = _fade(east_of, north_of, self.extent, _edge(self.extent))
         for layer, box, size, fade in (
             (self.ground if under else self.above, self.extent, 1, 1),

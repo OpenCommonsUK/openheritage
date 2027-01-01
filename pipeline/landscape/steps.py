@@ -87,7 +87,7 @@ STEPS = {
     "tiles": Step(
         "cut the ground into tiles for the map",
         after=("fetch", "satellite", "country", "laser", "ground"),
-        settings=("water", "sea", "jumps", "ground_photo"),
+        settings=("water", "sea", "jumps", "ground_photo", "extend_ways"),
         files=("gardens/*", "rocks.geojson", "buildings/*"),
         code=("gardens", "ground", "rocks", "cliffs", "jumps", "roads", "../outline"),
     ),
