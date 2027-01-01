@@ -90,6 +90,7 @@ material(WALLS) porch_roof(0.1, 0.25, PORCH[0][1] - 0.1, PORCH[0][1] + 0.3);
 // The clock on the tower.
 translate([CENTRE[0], TOWER[0][1], 10.4]) {
   material("black-iron") slab(0.05, 0.06) circle(d = 1.6, $fn = 28);
-  material("clock-face") slab(0.05, 0.08) difference() { circle(d = 1.5, $fn = 28); circle(d = 1.05, $fn = 28); }
+  material("gold-paint") for (h = [0 : 30 : 330]) slab(0.05, 0.08) rotate(h) translate([-0.055, 0.4]) square([0.11, 0.3]);
+  clock_hands() { material("gold-paint") clock_hand(0.36, 0.08, out = 0.085); material("gold-paint") clock_hand(0.58, 0.06, out = 0.11); }
 }
 material("iron") bar([CENTRE[0], CENTRE[1], SPIRE[1] - 0.3], [CENTRE[0], CENTRE[1], SPIRE[1] + 1.2], 0.06);
