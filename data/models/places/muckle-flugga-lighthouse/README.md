@@ -14,3 +14,10 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Skerries west of Muckle Flugga | [western-skerries](buildings/western-skerries.geojson) |  |
 | Stacks beside Muckle Flugga | [inner-skerries](buildings/inner-skerries.geojson) |  |
 | Stacks off Hermaness | [hermaness-stacks](buildings/hermaness-stacks.geojson) |  |
+
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From the tip of Hermaness (`from-the-tip-of-hermaness`)
+- From Hermaness (`from-hermaness-hill`)
