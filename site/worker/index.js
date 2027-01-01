@@ -363,15 +363,19 @@ async function page(request, env, all, slug, latest, id, own) {
   }
   if (tags)
     answer.on('#tags', { element: (e) => void e.removeAttribute('hidden').setInnerContent(pages.tagLinks(tags), { html: true }) });
-  const here = own || (!thing && !id && all?.byId.get(slug)); // the places around it are only on a place's own page
+  const here = own || (!thing && !id && all?.byId.get(slug)); // its videos and the places around it are only on a place's own page
   if (here) {
     const around = pages.nearbyOnMap(all, here, await thumbnails(env, request.url, all, nearest(all, here)));
-    answer.on('#nearby', {
-      element: (e) => {
-        e.setAttribute('data-of', here.id);
-        if (around) e.removeAttribute('hidden').setInnerContent(around, { html: true });
-      },
-    });
+    for (const [box, says] of [
+      ['#videos', pages.videosOnMap(here, env.FILES)],
+      ['#nearby', around],
+    ])
+      answer.on(box, {
+        element: (e) => {
+          e.setAttribute('data-of', here.id);
+          if (says) e.removeAttribute('hidden').setInnerContent(says, { html: true });
+        },
+      });
   }
   if (thing) {
     const says = own ? itself(`/place/${slug}`, place.name, thing, pages.onMap(all, own)) : alone(`/place/${slug}`, place.name, thing);

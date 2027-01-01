@@ -436,6 +436,19 @@ test('a place with no model shows its videos, which load nothing but a picture u
   assert.doesNotMatch(await (await ask('/place/c-place', listed)).text(), /<video/);
 });
 
+test("a place on the map shows its videos in the panel, and so does one in another's model", async () => {
+  const video = { title: 'A mill', creator: 'Sam', license: 'CC-BY-4.0', url: 'https://p.example/', width: 1920, height: 1080, seconds: 65, stills: 2 };
+  const files = { ...structuredClone(listed), 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
+  files['videos.json'] = { 'a-place': [{ id: 'its-own', ...video }], 'c-place': [{ id: 'of-the-mill', ...video }] };
+  files['places.geojson'].features[2].properties.model_in = { place: 'a-place', name: 'Abbey', thing: 'the-barn' };
+  const shown = async (path) => (await (await ask(path, files)).text()).match(/(?<=\/video\/)[a-z-]+(?=\.webm" type)/g);
+  forget();
+  assert.deepEqual(await shown('/place/a-place'), ['its-own']);
+  assert.deepEqual(await shown('/place/c-place'), ['of-the-mill']);
+  assert.equal(await shown('/place/a-place/walk/the-lake'), null); // what is inside a place has none
+  forget();
+});
+
 test('each nation and organisation lists its places, and can be narrowed down by the other', async () => {
   const text = async (path) => (await ask(path, listed)).text();
   const wales = await text('/nation/wales');

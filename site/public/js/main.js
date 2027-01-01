@@ -490,22 +490,25 @@ async function dusk() {
     console.log(e); // it is only paler
   }
 }
-// The places around the one that is open, which are under everything else in its panel. The Worker puts them in the page of each place,
-// so for a place that was opened from another one's page they come from there. The page of a building or a photo has none.
+// The videos of the place that is open and the places around it, which are under everything else in its panel. The Worker puts them in the
+// page of each place, so for a place that was opened from another one's page they come from there. The page of a building or a photo has none.
+const PANELS = ['videos', 'nearby'].map($);
 let around = null; // the place whose they are to be
-async function nearby(id) {
-  const box = $('nearby');
+async function under(id) {
   around = id;
-  box.hidden = !id || box.dataset.of !== id || !box.children.length;
-  if (!id || box.dataset.of === id) return;
+  for (const box of PANELS) box.hidden = !id || box.dataset.of !== id || !box.children.length;
+  if (PANELS[0].hidden) for (const video of PANELS[0].querySelectorAll('video')) video.pause();
+  if (!id || PANELS.every((box) => box.dataset.of === id)) return;
   try {
     const answer = await fetch(homeOf(id));
     if (!answer.ok) throw new Error(`${id} ${answer.status}`);
     const page = new DOMParser().parseFromString(await answer.text(), 'text/html');
     if (around !== id) return; // another place has been opened since
-    box.replaceChildren(...[...page.getElementById('nearby').childNodes].map((n) => document.importNode(n, true)));
-    box.dataset.of = id;
-    box.hidden = !box.children.length;
+    for (const box of PANELS) {
+      box.replaceChildren(...[...page.getElementById(box.id).childNodes].map((n) => document.importNode(n, true)));
+      box.dataset.of = id;
+      box.hidden = !box.children.length;
+    }
   } catch (e) {
     console.log(e); // the rest of the panel is there without it
   }
@@ -561,7 +564,7 @@ function enter(id, address = true) {
   $('main-content').scrollTop = 0;
   for (const id of ['names', 'websites']) $(id).hidden = true;
   tagsOf(it);
-  nearby(id);
+  under(id);
   $('lists').replaceChildren();
   $('name').textContent = it?.name || '';
   $('lead').textContent = it?.description || '';
@@ -589,7 +592,7 @@ async function everywhere(address = true) {
     if (address) history.pushState(null, '', EVERY);
   }
   wanted = null;
-  nearby(null);
+  under(null);
   at = spot();
   shown = thing();
   $('home').hidden = $('detail').hidden = $('tools').hidden = $('hint').hidden = true;
@@ -1227,7 +1230,7 @@ function visit(q, title, replace = false, stays = replace) {
   shown = thing();
   freshen();
   const itself = slug && itselfAt(PLACE, slug);
-  nearby(itself || (q ? null : PLACE));
+  under(itself || (q ? null : PLACE));
   document.querySelector('link[type="application/json"]')?.setAttribute('href', `${hasData(slug) ? path : HOME}.json`);
   document.title = `${itself ? title : `${title ? title + ', ' : ''}${D.name}`} - OpenHeritage`;
 }
