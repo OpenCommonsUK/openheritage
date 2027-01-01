@@ -329,6 +329,7 @@ export async function loadBuilt(size) {
     const T = (e2[0] * Q[0] + e2[1] * Q[1] + e2[2] * Q[2]) / A;
     return T <= 0 ? Infinity : A < 0 ? -T : T;
   };
+  let shown = -1; // which of the features is the room that is open
   built = {
     group,
     ids: J.ids,
@@ -365,10 +366,13 @@ export async function loadBuilt(size) {
     // The rooms with this name, or none
     showInside(id) {
       const s = [];
+      shown = id ? J.ids.indexOf(id) : -1;
       if (id) for (let t = 0; t < n; t++) if (J.ids[of(t)] === id) s.push(...corners(t));
       rooms.geometry.setIndex(s);
       veil.visible = rooms.visible = s.length > 0;
     },
+    // The box round the room that is shown: west, south and bottom, then east, north and top
+    roomBox: () => (shown < 0 ? null : box[shown]),
     pick(o, d, max) {
       // nearest face along a ray
       let best = max,
