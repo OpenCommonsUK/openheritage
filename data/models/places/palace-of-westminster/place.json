@@ -2,8 +2,8 @@
   "format": 1,
   "crs": "EPSG:27700",
   "origin": [530300, 179500],
-  "extent": [530000, 179200, 530600, 179800],
-  "core": [530100, 179300, 530500, 179700],
+  "extent": [529800, 179200, 530600, 179800],
+  "core": [529900, 179300, 530500, 179800],
   "sentinel": {
     "spring": "S2C_30UXC_20260525_0_L2A",
     "summer": "S2B_30UXC_20260729_0_L2A",
@@ -32,5 +32,26 @@
       "commons-74488421"
     ]
   },
-  "guide": ["palace", "elizabeth-tower", "westminster-hall", "victoria-tower"]
+  "guide": [
+    "palace",
+    "elizabeth-tower",
+    "westminster-hall",
+    "victoria-tower",
+    "westminster-abbey",
+    "abbey-west-towers",
+    "abbey-transepts",
+    "lady-chapel",
+    "abbey-cloisters",
+    "chapter-house",
+    "st-margarets-church",
+    "weston-tower",
+    "jewel-tower",
+    "portcullis-house",
+    "viscount-palmerston-statue",
+    "earl-of-derby-statue",
+    "benjamin-disraeli-statue",
+    "robert-peel-statue",
+    "george-canning-statue",
+    "abraham-lincoln-statue"
+  ]
 }
