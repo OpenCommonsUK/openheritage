@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-wall",
+  "geometry": {"type": "Point", "coordinates": [-0.26816832, 51.41479419]},
+  "properties": {
+    "name": "Garden wall and fence",
+    "ele": 30.8,
+    "how": "The line, the bricks and the height of the fence round the corner are measured from the laser survey. The look of them follows [a photograph from the junction](commons-116071681) of 2013, and the sign [a photograph of 2020](commons-89446061).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar"],
+        "note": "The height of the fence along Coombe Lane West, where trees hide it from the survey. The rest is measured."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The gate isn't drawn, because no open photograph shows where it is."}
+    },
+    "photos": ["commons-116071681", "commons-89446061"],
+    "view": {"center": [-0.26819279, 51.41479366], "zoom": 20.6, "pitch": 74, "bearing": -42}
+  },
+  "model": {"file": "garden-wall.scad", "turn": 0}
+}

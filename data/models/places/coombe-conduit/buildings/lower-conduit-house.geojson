@@ -1,0 +1,62 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lower-conduit-house",
+  "geometry": {"type": "Point", "coordinates": [-0.26869335, 51.41479116]},
+  "properties": {
+    "name": "Lower conduit house",
+    "group": "Buildings",
+    "osm": "w875884108",
+    "listing": ["NHLE 1080099"],
+    "building": "yes",
+    "ele": 29.75,
+    "start_date": "1538/1540",
+    "description": "Spring water came down the passage to this small brick house, and stood in a tank in its floor so that the dirt could settle. Then it ran through more than three miles of lead pipe to Hampton Court Palace. The stone front has a low porch, and the gables go up in steps.",
+    "how": "The plan, the roof, the porch and the buttress are measured from the laser survey. It shows the house about half a metre east of its outline on OpenStreetMap, and wider. The front and the north side follow [a photograph of 2005](commons-98799482), measured from where its photographer stood. No open photograph shows the south side, the east end or the top of the gables.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The steps of the gables, the windows and the doorway are measured in the photograph, to about 10 cm. The top two steps are a guess, because the photograph cuts them off."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "historic-england-entry"],
+        "note": "The south window copies the north one, which fits what the official list says. The [photograph](commons-98799482) shows one side of the east gable, which is straight and not stepped, and the other side copies it. The inside is mostly a guess: the list gives the arched recesses, the oval tank and the four steps down, but not their sizes."
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-entry"], "others": [{"value": "1529~", "sources": ["english-heritage"]}]}
+    },
+    "photos": ["commons-98799482"],
+    "view": {"center": [-0.26869335, 51.41479116], "zoom": 21, "pitch": 70, "bearing": 105}
+  },
+  "model": {
+    "file": "lower-conduit-house.scad",
+    "turn": 22.5,
+    "parts": [
+      {"id": "house", "name": "House"},
+      {"id": "porch", "name": "Porch"},
+      {"id": "buttress", "name": "Buttress"},
+      {
+        "id": "chamber",
+        "name": "Lower chamber",
+        "where": "inside",
+        "evidence": {
+          "heights": {"basis": "guess"},
+          "details": {"basis": "guess", "note": "Recesses, tank and steps are named in the official list, without sizes."}
+        }
+      },
+      {
+        "id": "passage",
+        "name": "Underground passage",
+        "where": "underground",
+        "evidence": {
+          "outline": {"basis": "recorded", "sources": ["openstreetmap", "english-heritage"]},
+          "heights": {"basis": "guess"},
+          "details": {"basis": "guess"}
+        }
+      }
+    ]
+  }
+}

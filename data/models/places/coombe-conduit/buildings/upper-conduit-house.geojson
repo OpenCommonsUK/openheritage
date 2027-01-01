@@ -1,0 +1,44 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "upper-conduit-house",
+  "geometry": {"type": "Point", "coordinates": [-0.26836106, 51.41486943]},
+  "properties": {
+    "name": "Upper conduit house",
+    "group": "Buildings",
+    "osm": "w875884107",
+    "listing": ["NHLE 1080099"],
+    "building": "ruins",
+    "ele": 33,
+    "start_date": "1538/1540",
+    "events": [{"date": "1943", "what": "damaged", "sources": ["english-heritage"]}],
+    "description": "The spring ran into a tank here first. Two more tanks were added beside it later, on the north side in the 17th century and on the south in the 18th. In 1943 an elm weakened by bombs fell on the house and brought down its roof and gables. Only the lower parts of its walls still stand.",
+    "how": "The walls and their broken tops are drawn from the points of three laser surveys, flown between 2018 and 2023. There is no open photograph of this building, so the brickwork is what the official list says and its finish is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["historic-england-entry"],
+        "note": "The bricks' colour, and the modern cover with its window over the chamber. The survey gives the cover's height only. The depth of the rooms and the sizes of the recesses and the tank are guesses too."
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-entry"], "others": [{"value": "1529~", "sources": ["english-heritage"]}]}
+    },
+    "view": {"center": [-0.26836106, 51.41486943], "zoom": 21, "pitch": 60, "bearing": 60}
+  },
+  "model": {
+    "file": "upper-conduit-house.scad",
+    "turn": 22.5,
+    "parts": [
+      {"id": "walls", "name": "Walls"},
+      {"id": "cover", "name": "Modern cover", "evidence": {"details": {"basis": "guess"}}},
+      {
+        "id": "chamber",
+        "name": "Upper chamber",
+        "where": "underground",
+        "evidence": {"outline": {"basis": "guess"}, "heights": {"basis": "guess"}, "details": {"basis": "guess"}}
+      }
+    ]
+  }
+}
