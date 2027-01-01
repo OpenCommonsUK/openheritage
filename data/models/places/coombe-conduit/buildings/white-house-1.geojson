@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "white-house-1",
+  "geometry": {"type": "Point", "coordinates": [-0.26798777, 51.41518241]},
+  "properties": {
+    "name": "House in Lord Chancellor Walk",
+    "osm": "w1566625263",
+    "building": "detached",
+    "ele": 34.34,
+    "how": "The plan and the height are from the laser survey. The white upper floor over red brick, and the garage, follow [a photograph from the junction](commons-116071681).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Where the windows and doors are, and how high the brick goes. That the upper floor is white and the roof flat is from the photograph."
+      }
+    },
+    "photos": ["commons-116071681", "commons-121436255"]
+  },
+  "model": {"file": "white-house-1.scad", "turn": -140.75}
+}

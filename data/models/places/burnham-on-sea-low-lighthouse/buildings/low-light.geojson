@@ -1,0 +1,38 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "low-light",
+  "geometry": {"type": "Point", "coordinates": [-3.00585279, 51.24840028]},
+  "properties": {
+    "name": "Burnham-on-Sea Low Lighthouse",
+    "building": "yes",
+    "wikidata": "Q4999731",
+    "ele": 4.96,
+    "how": "The 2021 survey puts the roof cap at 17.28 m above sea level, about 12.3 m above the surveyed sand. The [seaward face](commons-9966404) shows a vertical stripe. The [landward view](commons-128768924) shows the dark lower boards and stairs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "ea-aerial"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Somerset Council gives 9 m for the lighthouse. The model uses the surveyed sand and roof levels, with the upper lamp about 9 m above the sand."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "historic-england-list"],
+        "note": "The [feet](commons-197266079) and [lamp](commons-165067847) show the fittings. Board widths, step count and the height of the landing are estimates. Sand levels change with the tide."
+      },
+      "start_date": {"basis": "recorded", "sources": ["somerset-council"]},
+      "description": {"basis": "recorded", "sources": ["somerset-council"]},
+      "man_made": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "start_date": "1832",
+    "listing": ["NHLE 1262771"],
+    "description": "Nine timber piles lift this wooden lighthouse above the beach. The upper lamp flashes white every seven seconds, while the lower window shows a directional light.",
+    "group": "Buildings",
+    "view": {"center": [-3.00571503, 51.24844583], "zoom": 19.85, "bearing": 63, "pitch": 60},
+    "photos": ["commons-9966404", "commons-128768924", "commons-197266079", "commons-165067840", "commons-165067847", "commons-9740387", "commons-185232146"],
+    "man_made": "lighthouse"
+  },
+  "model": {"file": "low-light.scad", "turn": 0}
+}

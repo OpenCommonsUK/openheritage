@@ -161,7 +161,15 @@ part("tower") {
   battlements(TOWER[0], TOWER[1], body, TOWER[2]);
   material("lead") box([TOWER[0].x + 0.3, TOWER[0].y + 0.3, body - 0.1], [TOWER[1].x - 0.3, TOWER[1].y - 0.3, body + 0.05]);
   course(0.6, 0.18); course(6.3); course(9.6); course(body - 0.1);
-  stand(west[0], west[1]) translate([2.6, -0.07, 8.35]) material("clock-face") box([-0.5, -0.06, 0], [0.5, 0.05, 1]);
+  stand(west[0], west[1]) translate([2.6, -0.07, 8.35]) {
+    // Blue, with eight sides, and gold figures and hands
+    translate([0, 0, 0.5]) {
+      material("white-paint") slab(0.05, 0.05) rotate(22.5) circle(r = 0.56, $fn = 8);
+      material("blue-paint") slab(0.05, 0.06) circle(r = 0.47, $fn = 24);
+      material("gold-paint") for (h = [0 : 30 : 330]) slab(0.05, 0.07) rotate(h) translate([-0.03, 0.31]) square([0.06, 0.13]);
+      clock_hands() { material("gold-paint") clock_hand(0.26, 0.06, 0.05, out = 0.075); material("gold-paint") clock_hand(0.42, 0.045, 0.06, out = 0.1); }
+    }
+  }
   // A stepped buttress at the west end of the north and south walls. The west wall has none
   material(TOWER_WALL) {
     stand(south[0], south[1]) translate([0.35, 0, 0]) buttress(0.7, [[0.55, 3.4], [0.42, 8.3], [0.25, 11.6]], base = -1.5);

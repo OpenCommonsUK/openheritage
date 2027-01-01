@@ -38,6 +38,13 @@ jobs:
         with:
           path: build/tools
           key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - uses: actions/cache/restore@v6 # shapes that were drawn in earlier runs, each kept by everything it was drawn from
+        with:
+          path: build/shapes
+          key: drawn-none # never saved, so it takes the newest that main has
+          restore-keys: drawn-
+      - name: See which shapes there are
+        run: mkdir -p build/shapes && ls build/shapes > build/shapes-before
       - run: pip install -r requirements-publish.txt
       - name: Build what is out of date and send it, or share it out
         id: send
@@ -46,6 +53,21 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: python3 -m pipeline publish --share "$GITHUB_OUTPUT"
+      - name: Find the shapes that were drawn now
+        id: drawn
+        if: always() # those of a place that failed are right too
+        run: |
+          mkdir -p build/new-shapes
+          ls build/shapes | comm -13 build/shapes-before - | xargs -I{} cp build/shapes/{} build/new-shapes/
+          echo "count=$(ls build/new-shapes | wc -l)" | tee -a "$GITHUB_OUTPUT"
+      - name: Leave out those from over a month ago, so that what nothing uses any more goes
+        if: always() && steps.drawn.outputs.count > 0
+        run: find build/shapes -type f -mtime +30 -delete
+      - uses: actions/cache/save@v6
+        if: always() && steps.drawn.outputs.count > 0
+        with:
+          path: build/shapes
+          key: drawn-${{ github.run_id }}-${{ github.run_attempt }}-send
 
   share:
     needs: send
@@ -75,6 +97,13 @@ jobs:
         with:
           path: build/tools
           key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - uses: actions/cache/restore@v6 # shapes that were drawn in earlier runs, each kept by everything it was drawn from
+        with:
+          path: build/shapes
+          key: drawn-none # never saved, so it takes the newest that main has
+          restore-keys: drawn-
+      - name: See which shapes there are
+        run: mkdir -p build/shapes && ls build/shapes > build/shapes-before
       - run: pip install -r requirements-publish.txt
       - name: Build these places and send them
         env:
@@ -83,6 +112,20 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: python3 -m pipeline publish $PLACES --part
+      - name: Find the shapes that were drawn now
+        id: drawn
+        if: always() # those of a place that failed are right too
+        run: |
+          mkdir -p build/new-shapes
+          ls build/shapes | comm -13 build/shapes-before - | xargs -I{} cp build/shapes/{} build/new-shapes/
+          echo "count=$(ls build/new-shapes | wc -l)" | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7 # the last job puts those of every computer together
+        if: always() && steps.drawn.outputs.count > 0
+        with:
+          name: shapes-${{ strategy.job-index }}
+          path: build/new-shapes
+          retention-days: 1
+          overwrite: true # when failed jobs are run again
 
   lists:
     needs: [send, share]
@@ -104,6 +147,11 @@ jobs:
       - uses: actions/setup-node@v7 # makes the small file of each place
         with:
           node-version: 24
+      - uses: actions/cache/restore@v6 # shapes that were drawn in earlier runs, each kept by everything it was drawn from
+        with:
+          path: build/shapes
+          key: drawn-none # never saved, so it takes the newest that main has
+          restore-keys: drawn-
       - run: pip install -r requirements-publish.txt
       - name: Send the lists of places and contributors
         env:
@@ -111,3 +159,25 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: python3 -m pipeline publish --lists
+      - uses: actions/download-artifact@v8
+        if: always()
+        with:
+          pattern: shapes-*
+          path: build/new-shapes
+          merge-multiple: true
+      - name: Put the shapes that were drawn now with the others
+        id: drawn
+        if: always()
+        run: |
+          count=$(find build/new-shapes -type f 2>/dev/null | wc -l)
+          echo "count=$count" | tee -a "$GITHUB_OUTPUT"
+          if [ "$count" -gt 0 ]; then
+            mkdir -p build/shapes
+            find build/shapes -type f -mtime +30 -delete # so that what nothing uses any more goes
+            cp -r build/new-shapes/. build/shapes/
+          fi
+      - uses: actions/cache/save@v6
+        if: always() && steps.drawn.outputs.count > 0
+        with:
+          path: build/shapes
+          key: drawn-${{ github.run_id }}-${{ github.run_attempt }}-lists

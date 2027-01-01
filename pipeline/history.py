@@ -38,6 +38,20 @@ TOOL = re.compile(r"[ \t]*(?:[-*][ \t]+)?(agent|model|version|tokens)[ \t]*:(.*)
 NAME_OF_TOOL = re.compile(r"\w[\w .+()'-]{0,59}")  # strangers write these, so nothing that could be an address or a tag
 BY_HAND = re.compile(r"by hand\b", re.IGNORECASE)
 MOST_MODELS = 5
+# What else people call an agent that we know, in small letters. Add one here when somebody writes another.
+SAME_AGENT = {
+    **dict.fromkeys(("openai codex", "codex cli", "openai codex cli", "chatgpt codex"), "Codex"),
+    **dict.fromkeys(("anthropic claude code", "claude code cli", "claude code on the web"), "Claude Code"),
+    **dict.fromkeys(("google gemini cli", "gemini-cli"), "Gemini CLI"),
+    **dict.fromkeys(("copilot", "copilot cli", "github copilot cli", "github copilot agent"), "GitHub Copilot"),
+    **dict.fromkeys(("cursor ai", "cursor agent", "cursor cli"), "Cursor"),
+}
+# A name made of nothing but these words, such as "An AI agent" or "AI-assisted", doesn't say which one it was.
+VAGUE = re.compile(
+    r"(?:\W*\b(?:an?|the|some|ai|llm|agents?|agentic|assistants?|assisted|tools?|models?|coding|language|large|generated|with|by|of|help|"
+    r"used|unknown|unnamed|undisclosed|anonymous|private|not|no|none|n|known|named|stated|said|disclosed|specified|given)\b)+\W*",
+    re.IGNORECASE,
+)
 NUMBER = re.compile(r"[1-9]\d{0,2}(?:,\d{3}){1,3}|[1-9]\d{0,11}")  # of tokens, such as 1,580,000
 # What a pull request says there when nobody could see a difference, such as "Nothing that a visitor can see is different."
 NOTHING = re.compile(r"Nothing(?:$|[.,:;]| (?:that )?(?:a )?visitors?\b)", re.IGNORECASE)
@@ -158,10 +172,23 @@ def built_using(text):
         elif plain and kind == "version" and models:
             models[-1].setdefault("version", value)
     models = [each for each in models if "model" in each][:MOST_MODELS]
-    if agent or models:
-        said = {"agent": agent, "models": models, "tokens": tokens}
-        return {key: value for key, value in said.items() if value}
+    if built := tidied({"agent": agent, "models": models, "tokens": tokens}):
+        return built
     return {"by_hand": True} if any(BY_HAND.match(line.strip()) for line in lines) else None
+
+
+def tidied(built):
+    """What something was built using, with one name for each agent and without names that don't say which it was.
+
+    Nothing is left if neither an agent nor a model is named, because tokens say nothing by themselves.
+    """
+    if "by_hand" in built:
+        return built
+    agent = built.get("agent") or ""
+    agent = None if VAGUE.fullmatch(agent) else SAME_AGENT.get(agent.casefold(), agent)
+    models = [each for each in built.get("models", []) if not VAGUE.fullmatch(each["model"])]
+    said = {"agent": agent, "models": models, "tokens": built.get("tokens")}
+    return {key: value for key, value in said.items() if value} if agent or models else None
 
 
 def _under(heading, text):
@@ -203,7 +230,11 @@ def _rebuilt(entries, place, own, since, remade):
 
 def _corrected(entry, corrections):
     said = corrections.get(entry["id"], {})
-    return None if said.get("hidden") else entry | said
+    if said.get("hidden"):
+        return None
+    entry = entry | said
+    built = tidied(entry.pop("built_using", {}))  # also of entries from before a name was known to be another's
+    return entry | ({"built_using": built} if built else {})
 
 
 # Pictures

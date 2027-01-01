@@ -159,7 +159,7 @@ face([6.85, 6.07], [4.99, 5.54], 0.97, 11.4) {
   material("lead") translate([0, -0.04, 0]) rotate([0, 45, 0]) cube([1.24, 0.14, 1.24], center = true);
   material("verdigris") translate([0, -0.09, 0]) rotate([0, 45, 0]) cube([1.14, 0.1, 1.14], center = true);
   material("ashlar") translate([0, -0.14, 0]) rotate([90, 0, 0]) difference() { cylinder(r = 0.46, h = 0.04, $fn = 24); translate([0, 0, -0.1]) cylinder(r = 0.37, h = 0.3, $fn = 24); }
-  material("ashlar") { translate([-0.03, -0.17, -0.03]) cube([0.06, 0.04, 0.38]); translate([-0.03, -0.165, -0.03]) cube([0.28, 0.04, 0.06]); }
+  clock_hands() { material("ashlar") clock_hand(0.25, 0.06, 0.03, out = 0.145); material("ashlar") clock_hand(0.35, 0.06, 0.03, out = 0.17); }
 }
 
 // rainwater pipe on the garden front

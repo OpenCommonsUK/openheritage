@@ -115,7 +115,11 @@ def test_a_pull_request_becomes_an_entry_with_its_sentence_and_pictures(repo):
     whole = repo.write()
     (entry,) = whole["entries"]
     assert (entry["id"], entry["title"], entry["by"]) == ("pull-7", "The chapel has its spire again.", "someone")
-    assert entry["built_using"] == {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 1_580_000}
+    assert entry["built_using"] == {
+        "agent": "Claude Code",
+        "models": [{"model": "Claude Opus", "version": "5.6"}],
+        "tokens": 1_580_000,
+    }
     assert [p["title"] for p in entry["pictures"]] == ["The whole of A Place", "St Mary's [west]"]
     assert [p["width"] for p in entry["pictures"]] == [1200, 800]
     assert sorted(path.name for path in repo.folder.glob("*.webp")) == ["pull-7-overview.webp", "pull-7-st-mary.webp"]
@@ -207,6 +211,10 @@ def test_the_sentence_is_found(body, said):
         ),
         ("Agent:\nModel: GPT\nVersion:", {"models": [{"model": "GPT"}]}),
         ("Version: 5.6", None),
+        ("Agent: openai codex\nModel: GPT\nVersion: 6", {"agent": "Codex", "models": [{"model": "GPT", "version": "6"}]}),
+        ("Agent: An AI agent\nTokens: 950000", None),
+        ("Agent: AI-assisted\nModel: GPT", {"models": [{"model": "GPT"}]}),
+        ("Agent: AI Studio\nModel: An AI model", {"agent": "AI Studio"}),
         ("Agent: Codex\nTokens: 950000", {"agent": "Codex", "tokens": 950_000}),
         ("Agent: Codex\nTokens: about 2 million", {"agent": "Codex"}),
         ("Agent: Codex\nTokens: 1,58,000", {"agent": "Codex"}),
@@ -217,11 +225,17 @@ def test_the_sentence_is_found(body, said):
         ("Agent: https://example.org\nModel: <b>Best</b>\nVersion: 1", None),
         ("Model: Claude Opus\nModel: [Buy](https://example.org)\nVersion: 9", {"models": [{"model": "Claude Opus"}]}),
         ("Agent: " + "a" * 61, None),
-        ("Model: A\n" * 9, {"models": [{"model": "A"}] * 5}),
+        ("Model: B\n" * 9, {"models": [{"model": "B"}] * 5}),
     ],
 )
 def test_what_it_was_built_using_is_found(lines, built):
     assert h.built_using(f"## Built using\n\n{lines}\n\n## Next\n\nAgent: Another") == built
+
+
+def test_an_entry_from_before_a_name_was_known_is_tidied_too():
+    old = {"id": "pull-1", "title": "First", "built_using": {"agent": "OpenAI Codex"}}
+    assert h._corrected(old, {})["built_using"] == {"agent": "Codex"}
+    assert h._corrected({**old, "built_using": {"agent": "An AI agent"}}, {}) == {"id": "pull-1", "title": "First"}
 
 
 def test_what_it_was_built_using_can_be_corrected(repo):

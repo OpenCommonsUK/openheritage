@@ -17,8 +17,10 @@ import threading
 import urllib.error
 import urllib.request
 import zipfile
+from dataclasses import dataclass
 from functools import cache
 from io import BytesIO
+from itertools import combinations
 from pathlib import Path
 from uuid import uuid4
 
@@ -56,18 +58,40 @@ IN_FILE = re.compile(r",? in file ([^,]*), line (\d+)")
 class Shapes:
     """The triangles in one file: their corners, and the material and the part each belongs to."""
 
-    def __init__(self, points, materials, parts):
+    def __init__(self, points, materials, parts, clocks=()):
         self.points, self.materials, self.parts = points, materials, parts
+        self.clocks = clocks  # whose hands aren't among the triangles here
 
     def faces(self, library):
         """Each triangle as (corners, material, texture positions), ready for Mesh.face."""
-        uvs = _stretched(self.points, self.materials, library)
-        return list(zip(self.points, self.materials, uvs))
+        return list(zip(self.points, self.materials, self.uvs(library)))
+
+    def uvs(self, library):
+        """The texture positions of each triangle, or None where the mesh works them out."""
+        return _stretched(self.points, self.materials, library)
 
 
-def draw(path, library, parts=(), wanted=None):
-    """Draw a building's file. `parts` are the names it can use, and `wanted` those to draw, or None for them all."""
-    return _draw(path.read_text(encoding="utf-8"), library, parts, wanted)
+@dataclass
+class Clock:
+    """One dial whose hands the map turns."""
+
+    middle: np.ndarray
+    across: np.ndarray  # towards three o'clock
+    time: tuple  # the hour and minute that its hands show
+    hands: dict  # the Shapes of its "hour" and "minute" hands
+
+
+def draw(path, library, parts=(), wanted=None, clocks=True):
+    """Draw a building's file. `parts` are the names it can use, and `wanted` those to draw, or None for them all.
+
+    The hands of its clocks are drawn by themselves, in `clocks`, so that the dial behind them is whole. Or not, if `clocks` is no.
+    """
+    text = path.read_text(encoding="utf-8")
+    if not clocks or "clock_hands" not in text:
+        return _draw(text, library, parts, wanted)
+    shapes = _draw(text, library, parts, wanted, "none")
+    shapes.clocks = _clocks(text, library, parts, wanted)
+    return shapes
 
 
 def draw_part(name, library):
@@ -75,11 +99,61 @@ def draw_part(name, library):
     return _draw(f"use <{name}.scad>\n{name.replace('-', '_')}();\n", library)
 
 
-def _draw(text, library, parts=(), wanted=None):
+def _clocks(text, library, parts, wanted):
+    """Each clock in a file, with its hands."""
+    mesh, says = _run(_files(text, library, parts, wanted, "middle"), BUILDING)
+    times = {
+        (float(h), float(m)) for h, m in re.findall(r"^ECHO: clock = \[([\d.]+), ([\d.]+)\]$", "\n".join(says), re.MULTILINE)
+    }
+    if not times:
+        return []  # none of them is in the parts that are wanted
+    if len(times) > 1:
+        raise Problem("has clocks that show different times. Give every clock_hands() the same one")
+    found = [Clock(*_dial(mark), *times, {}) for mark in _marks(_triangles(mesh)[0])]
+    middles = np.array([clock.middle for clock in found])
+    for hand in ("hour", "minute"):
+        shapes = _draw(text, library, parts, wanted, hand)
+        whose = np.linalg.norm(shapes.points.mean(1)[:, None] - middles, axis=2).argmin(1)
+        for number, clock in enumerate(found):
+            mine = np.flatnonzero(whose == number)
+            if not len(mine):
+                raise Problem(f"has a clock with no {hand} hand, or with one that is nearer to another clock")
+            lists = ([each[i] for i in mine] for each in (shapes.materials, shapes.parts))
+            clock.hands[hand] = Shapes(shapes.points[mine], *lists)
+    return found
+
+
+def _marks(triangles):
+    """The four corners of each mark that clock_hands() leaves. Their triangles can come in any order."""
+    marks = []
+    for triangle in triangles.round(4):
+        corners = {tuple(corner) for corner in (triangle + 0.0).tolist()}
+        touching = [mark for mark in marks if mark & corners]
+        marks = [mark for mark in marks if not mark & corners] + [corners.union(*touching)]
+    return [np.array(sorted(mark)) for mark in marks]
+
+
+def _dial(corners):
+    """The middle of a dial and the way to its three o'clock, from the corners of its mark."""
+    others = lambda i: combinations({0, 1, 2, 3} - {i}, 2)
+    skew = lambda i: sum(abs(np.dot(corners[j] - corners[i], corners[k] - corners[i])) for j, k in others(i))
+    middle = corners[min(range(4), key=skew)]  # where three square edges meet
+    edges = sorted((corner - middle for corner in corners if np.any(corner != middle)), key=np.linalg.norm)
+    across, back, up = (edge / np.linalg.norm(edge) for edge in edges)
+    if up[2] < 0.999 or np.dot(np.cross(up, across), back) < 0.999:
+        raise Problem("has a clock that isn't upright, or that is back to front. Turn it only with rotate(), stand() or face()")
+    return middle, across
+
+
+def _files(text, library, parts, wanted, hands):
+    made = _materials(list(library.materials), parts, [""] if wanted == [] else wanted or [], hands)
+    return library_files() | {BUILDING: text, "/materials.scad": made}
+
+
+def _draw(text, library, parts=(), wanted=None, hands=""):
+    """`hands` is "none", "hour" or "minute" to leave out the hands of clocks, or draw only those. They need clock_hands()."""
     names = list(library.materials)
-    files = library_files() | {BUILDING: text}
-    files["/materials.scad"] = _materials(names, parts, [""] if wanted == [] else wanted or [])
-    mesh, says = _run(files, BUILDING)
+    mesh, says = _run(_files(text, library, parts, wanted, hands), BUILDING)
     if found := _problems(says):
         raise Problem("; ".join(_with_hints(found, names)))
     _check_parts(says, parts)
@@ -142,14 +216,16 @@ def materials_file(materials):
             "];",
             "PARTS = [];  // the build lists the building's parts here, and in DRAW those it wants",
             "DRAW = [];",
+            'HANDS = "";  // the build says here which hands of clocks it wants',
             "",
         ]
     )
 
 
-def _materials(names, parts, wanted):
+def _materials(names, parts, wanted, hands):
     colours = [[name, [number / 255, 0, MARK / 255]] for number, name in enumerate(names)]
-    return f"MATERIALS = {json.dumps(colours)};\nPARTS = {json.dumps([*parts])};\nDRAW = {json.dumps([*wanted])};\n"
+    lists = {"MATERIALS": colours, "PARTS": [*parts], "DRAW": [*wanted], "HANDS": hands}
+    return "".join(f"{name} = {json.dumps(value)};\n" for name, value in lists.items())
 
 
 # Running OpenSCAD
@@ -288,7 +364,11 @@ def _triangles(mesh):
     if len(head) == 1:
         head, lines = [*head, *lines[1].split()], lines[1:]
     corners, faces = int(head[1]), int(head[2])
-    points = np.array([line.split()[:3] for line in lines[1 : corners + 1]], float).reshape(-1, 3)
+    points = np.array(" ".join(lines[1 : corners + 1]).split(), float).reshape(corners, -1 if corners else 3)[:, :3]
+    said = " ".join(lines[corners + 1 : corners + faces + 1]).split()
+    if len(said) == faces * 7 and {*said[::7]} == {"3"}:  # nearly always. All at once is many times faster
+        numbers = np.array(said, int).reshape(-1, 7)
+        return points[numbers[:, 1:4]], numbers[:, 4:]
     triangles, colours = [], []
     for line in lines[corners + 1 : corners + faces + 1]:
         numbers = [int(n) for n in line.split()]

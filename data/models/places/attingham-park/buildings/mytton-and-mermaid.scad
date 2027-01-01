@@ -1,7 +1,7 @@
 // The Mytton and Mermaid, a hotel beside the river at Atcham, with its old stables round a yard. Lengths are in metres. x runs
 // along the house, from the river in the west to the east, and y runs to the north, towards the road. Zero is behind the
 // house, at the height of the ground, 47.4 m above the sea. The walls, roofs and chimneys are where the laser survey found
-// them. The windows, the door and the clock turret are from photographs.
+// them. The windows, the door and the turret are from photographs.
 
 use <openheritage-1.scad>
 
@@ -120,7 +120,7 @@ module pavilion(from, to, ridge) {
   blocks(from, to, HIGH_EAVES - 0.1);
 }
 module turret() {
-  // White boards, with a clock on each side, under a pointed lead roof.
+  // White boards, with a round opening with slats on each side, under a pointed lead roof.
   material("white-paint") box([-0.75, -0.75, -1.2], [0.75, 0.75, 0.95]);
   material("white-paint") box([-0.9, -0.9, 0.85], [0.9, 0.9, 1]);
   material("lead") hull() {
@@ -129,7 +129,7 @@ module turret() {
   }
   for (a = [0 : 90 : 270]) rotate(a) translate([0, -0.72, 1.05]) rotate([90, 0, 0]) {
     material("white-paint") cylinder(r = 0.42, h = 0.3, $fn = 20);
-    material("slate") cylinder(r = 0.31, h = 0.33, $fn = 20);
+    material("louvres") cylinder(r = 0.31, h = 0.33, $fn = 20);
   }
   material("black-iron") {
     box([-0.02, -0.02, 2.9], [0.02, 0.02, 4.6]);

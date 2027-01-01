@@ -94,7 +94,7 @@ async function words() {
   $('names').replaceChildren(...others.map(([lang, textContent]) => el('span', { lang, textContent })));
   $('names').hidden = !others.length;
   if (placeOf(PLACE)) tagsOf(placeOf(PLACE)); // another place in the same model may have been chosen
-  $('lead').textContent = `${D.description} Tap any building, path, wood or tree to find out what it is.`;
+  $('lead').textContent = D.description;
   const official = (D.websites || []).map(website);
   if (official.length) $('websites').replaceChildren(many(official));
   $('websites').hidden = !official.length;

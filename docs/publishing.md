@@ -6,7 +6,7 @@ Finished models are never kept in git. When a change is merged, [the Publish wor
 
 1. The workflow works out a fingerprint of everything that each place is made from. Those that the public map was made from are kept there, in each place's `latest.json`. Where the two are different, the place is out of date. `python3 -m pipeline waiting` shows the same list on any computer.
 2. A place whose **models or data files** are out of date is checked, built and sent, which takes a minute or two.
-3. A place whose **ground, trees or photographs** are out of date has those made first, which takes 5 to 15 minutes, or longer if it has many new photographs. Up to 15 places are made side by side. Its models wait, and everything goes at the same time, so that nobody sees a new garden on old grass.
+3. A place whose **ground, trees or photographs** are out of date has those made first, which takes 5 to 15 minutes, or longer if it has many new photographs. Up to 15 places are made side by side. Its models wait, and everything goes at the same time, so that nobody sees a new garden on old grass. Each place is sent as soon as its own are made, and the lists of places once, after the last.
 4. Only files that came out different are sent. Every file keeps one address, such as `https://files.openheritage.uk/place/clumber-park/photo/thumbs.json`. The [schemas](../schemas) are sent too, because every data file links to the one it follows.
 5. `place/clumber-park/latest.json` is written last, with a new version for each kind of file and what it was made from. The map reads it first, so visitors see the change within a minute or so.
 6. The workflow asks openheritage.uk for the place, as a visitor would, and fails if it doesn't get the new version.
@@ -27,7 +27,7 @@ A map that somebody already has open could still mix the two until they reload i
 | The code in `pipeline/landscape/` | Nothing by itself. See below |
 | Anything else, such as the preview, the check or a schema | Nothing |
 
-Building the models of every place is shared out between up to ten computers, and each builds up to four at once. [pipeline/changed.py](../pipeline/changed.py) decides all of this, and the tests make each kind of change to see that it reaches what it should.
+Building the models of every place is shared out between up to ten computers, and each builds up to four at once. Shapes that OpenSCAD drew in earlier runs are kept in GitHub's cache for a month, each by everything it was drawn from, so only what is different is drawn again. Pull requests use them too, but only `main` can add to them. [pipeline/changed.py](../pipeline/changed.py) decides all of this, and the tests make each kind of change to see that it reaches what it should.
 
 A pull request goes by the same rules. The check only looks at the places that it affects, or at all of them if it changes something they all use. It builds only those whose models would come out different, so a change to a schema or to the check itself builds nothing. If it changes the code that makes landscapes, the check also makes the smallest place's ground and trees from the start, or its photographs if that is the code that changed.
 
@@ -41,7 +41,7 @@ Making every landscape again could take more than a day, once there are thousand
 
 The run is marked as failed, GitHub emails whoever merged the change, and the top of the run's page says which place it was and why. The other places are still sent. The place itself stays as it was, and stays out of date, so it is tried again by the next merge, by a run early every morning, or when somebody presses "Re-run failed jobs".
 
-Merges can come as close together as you like. Only one job sends at a time, and the others queue. Two runs never make the same place's landscape at once: the second waits, then looks whether there is anything left to do. If a place changes again while its landscape is being made, the older one isn't sent.
+Merges can come as close together as you like. Only one job at a time sends models without a landscape, or the lists, and the others queue. Places with a new landscape don't queue for that, because each is sent by itself. Two runs never make the same place's landscape at once: the second waits, then looks whether there is anything left to do. Models that changed while a landscape was being sent go at the end of the second run. If a place's files change again before its models are sent, those are left to the run for that change. If a place changes again while its landscape is being made, the older one isn't sent.
 
 If a run says that a place was sent but visitors don't get it, the files are on R2 and something between them and the visitor is wrong, so look at Cloudflare.
 
@@ -50,7 +50,7 @@ If a run says that a place was sent but visitors don't get it, the files are on 
 `openheritage.uk/place/<slug>/history` lists every change to a place's model, and the same address with `.json` after it has the data. Nobody keeps it by hand. Each time a place is published, [pipeline/history.py](../pipeline/history.py) looks in git for what was merged since the last time and adds it:
 
 - **A pull request that changed the place's files** says what is under "For its history page" in it, or its title if that is empty. If it says "Nothing.", or "Nothing that a visitor can see is different.", it is left out. Its screenshots are copied to `place/<slug>/history/`, because GitHub doesn't promise to keep them. Without any, the picture for the front page is used, if the same pull request made a new one.
-- **What it was made with** is under "Built using" in the same pull request: the agent, each model with its version, and the [number of tokens](../AGENTS.md#open-the-pull-request), or "By hand". Without any, the page says nothing about it. Only plain names of up to 60 letters are taken, and no more than five models.
+- **What it was made with** is under "Built using" in the same pull request: the agent, each model with its version, and the [number of tokens](../AGENTS.md#open-the-pull-request), or "By hand". Without any, the page says nothing about it. Only plain names of up to 60 letters are taken, and no more than five models. An agent that people call by several names, such as Codex and OpenAI Codex, gets one from `SAME_AGENT` in [pipeline/history.py](../pipeline/history.py), and words that don't say which it was, such as "An AI agent", are left out.
 - **A change to something shared**, such as a material, is only listed if the models, or the ground and trees, came out different.
 
 What an entry says is kept from then on, so editing a merged pull request changes nothing. To correct one or leave it out, add it to [data/history.json](../data/history.json) under the place, by its id in `history.json`, such as `pull-88`. `title` and `built_using` say something else instead, and `hidden` leaves it out. Leave out what nobody could see on the map.
@@ -155,7 +155,7 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 We keep a copy of what the Sentinel-2 satellites saw of the whole United Kingdom, the Isle of Man and the Channel Islands, in spring, summer, autumn and winter, in `sources/sentinel-2/` on files.openheritage.uk. It is for whoever draws a place, and for anyone else. The [Sentinel-2 workflow](../../../actions/workflows/sentinel-2.yml) makes it with [pipeline/landscape/sentinel.py](../pipeline/landscape/sentinel.py), in 63 squares of about 100 km. Run it about once a year, or with the names of some squares to make only those again. All four seasons take about 95 GB.
 
 - **Each square** begins with the clearest recent picture, and what is under cloud there comes from other clear days. In spring and summer it takes green days before dry ones.
-- **`finish`** comes last. It makes `summer.vrt` and the others, which open the whole country as one picture, `index.json`, which lists the squares and the days they are from, and `place/<slug>.jpg`, a picture of each place in the four seasons. Run the workflow after adding places to get theirs.
+- **`finish`** comes last. It makes `summer.vrt` and the others, which open the whole country as one picture, `index.json`, which lists the squares and the days they are from, and a picture of each place in the four seasons, which goes with the place's other files as `place/<slug>/satellite.jpg`. Run the workflow after adding places to get theirs.
 - **The map isn't made from it.** A place's ground comes from the four pictures that its `sentinel` names, downloaded from where they are published.
 
 ### Laser surveys

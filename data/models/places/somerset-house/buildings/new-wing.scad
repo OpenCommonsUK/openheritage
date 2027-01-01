@@ -115,7 +115,12 @@ translate([-MIDDLE[0], -MIDDLE[1], 0]) {
       for (x = [-1.43, 1.43]) box([x - 0.18, -0.3, 14.6], [x + 0.18, 0.02, 18.27]);
     }
     translate([0, -0.1, 18.74]) royal_arms(2.1);
-    material("clock-face") translate([0, -0.52, 19.55]) slab(0.02, 0.04) circle(0.42, $fn = 16);
+    // The clock is nearly black, with gilt figures and hands
+    translate([0, -0.52, 19.55]) {
+      material("black-iron") slab(0.02, 0.04) circle(0.42, $fn = 24);
+      material("gold-paint") for (h = [0 : 30 : 330]) slab(0.02, 0.05) rotate(h) translate([-0.02, 0.27]) square([0.04, 0.1]);
+      clock_hands() { material("gold-paint") clock_hand(0.22, 0.05, 0.03, out = 0.055, thick = 0.01); material("gold-paint") clock_hand(0.36, 0.03, 0.03, out = 0.07, thick = 0.01); }
+    }
     // Over it an attic with statues, a gable full of carving, and Britannia with her trident at the top.
     openings() {
       material(WALL) box([-7, 0.5, CORNICE - 0.02], [7, 3.4, 34.15]);

@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "passage",
+      "geometry": {"type": "Point", "coordinates": [-0.2685165, 51.41483297]},
+      "properties": {
+        "name": "Underground passage",
+        "group": "Buildings",
+        "osm": "w1566625478",
+        "start_date": "1538/1540",
+        "description": "A narrow brick passage joins the two houses under the garden. A lead pipe carried the water from the upper tank down to the lower one. Open the lower house and press \"See inside\" to look at it.",
+        "how": "The passage is drawn with the lower house, and runs straight between the two rooms. Its length comes from the laser survey of the houses above, which are 20 metres apart as [English Heritage](english-heritage) says, and its width from OpenStreetMap. [The official list](historic-england-entry) says that the vault is brick, with a low pointed arch.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {
+            "basis": "guess",
+            "note": "How high it is, how deep it lies and how evenly it climbs. The two small rooms that open off it aren't drawn, because no open source says where they are. The official list says that it is 25 metres long, which may take in the rooms at its ends."
+          },
+          "start_date": {"basis": "recorded", "sources": ["historic-england-entry"], "others": [{"value": "1529~", "sources": ["english-heritage"]}]}
+        },
+        "view": {"center": [-0.2685165, 51.41483297], "zoom": 20.3, "pitch": 55, "bearing": 160}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lord-chancellor-walk",
+      "geometry": {"type": "Point", "coordinates": [-0.26812, 51.41507]},
+      "properties": {
+        "name": "Lord Chancellor Walk",
+        "group": "Landscape",
+        "description": "Houses were built here in about 1970, and the conduit was left in the garden of one of them. The houses are private.",
+        "how": "The houses are measured by the laser survey. The white ones and the mown banks follow [a photograph from the junction](commons-116071681). The other drives and the front walls aren't drawn.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["english-heritage"]}},
+        "photos": ["commons-116071681", "commons-121436255"],
+        "view": {"center": [-0.26812, 51.41507], "zoom": 19.3, "pitch": 62, "bearing": 15}
+      }
+    }
+  ]
+}

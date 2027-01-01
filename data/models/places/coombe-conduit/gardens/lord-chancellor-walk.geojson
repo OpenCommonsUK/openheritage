@@ -1,0 +1,57 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "lord-chancellor-walk",
+  "keeps_trees": true,
+  "drawn_as_in": "2013",
+  "how": "The banks in front of the white houses are mown grass in [a photograph from the junction](commons-116071681). In the satellite pictures they are too small to tell from the paving.",
+  "evidence": {
+    "outline": {
+      "basis": "guess",
+      "sources": ["openstreetmap"],
+      "note": "The edges follow the streets and the houses. The drive is as wide as the garage, and the other drives aren't drawn."
+    },
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.26745, 51.41508], [-0.26745907, 51.41507365], [-0.2679306, 51.41489418], [-0.26825069, 51.41515654], [-0.26799916, 51.41528097],
+            [-0.2678951, 51.41534341], [-0.26775118, 51.41544485], [-0.26755, 51.41535], [-0.26745, 51.41508]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "drive",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.26798957, 51.41502432], [-0.2679463, 51.41498956], [-0.26800965, 51.41495873], [-0.26805235, 51.41499377], [-0.26798957, 51.41502432]]]
+      },
+      "properties": {"kind": "path", "surface": "asphalt"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.26793025, 51.41489536], [-0.26800834, 51.41495913], [-0.26794612, 51.41498942], [-0.26793879, 51.41498353],
+            [-0.26781513, 51.41504372], [-0.26798777, 51.41518241], [-0.26811144, 51.41512222], [-0.26798975, 51.41502446],
+            [-0.26805139, 51.41499446], [-0.26824869, 51.41515638], [-0.26799817, 51.41528032], [-0.26789403, 51.41534281], [-0.26775003, 51.4154443],
+            [-0.26755, 51.41535], [-0.26745, 51.41508], [-0.26745577, 51.41507596], [-0.26793025, 51.41489536]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    }
+  ]
+}

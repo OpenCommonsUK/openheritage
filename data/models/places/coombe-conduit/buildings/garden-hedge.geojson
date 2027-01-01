@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-hedge",
+  "geometry": {"type": "Point", "coordinates": [-0.2689837, 51.4148001]},
+  "properties": {
+    "name": "Garden hedge",
+    "osm": "w1566625268",
+    "ele": 29.0,
+    "how": "The line is from OpenStreetMap and the ground under it from the laser survey.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "How high the hedge is. The ground is measured."},
+      "details": {"basis": "guess"}
+    }
+  },
+  "model": {"file": "garden-hedge.scad", "turn": 0}
+}

@@ -8,6 +8,7 @@ from .uses import shared
 from .downloads import MEASURED, SITE, attribution, write_downloads
 from .gltf import PICTURES, kind_of, write_glb
 from .markdown import with_addresses
+from .outline import outlines
 from .page import make_page, write_page
 from .pages import write_pages
 from .place import PLACES, ROOT, Place
@@ -26,6 +27,7 @@ FINE, COARSE = 200, 50  # the same for texture positions, under and over 160
 def build(slug):
     """Write one place's files, and say what was written."""
     place = Place(PLACES / slug)
+    outlines(place)
     scene = Scene(place).everything()
     _check_named(slug, scene)
     folder = BUILD / slug
@@ -139,6 +141,8 @@ def write_map_model(folder, scene):
     }
     if scene.mesh.normals:  # the map works out how a smooth surface faces, so it only needs to know which features have one
         model["rounded"] = sorted({scene.mesh.features[triangle] for triangle in scene.mesh.normals})
+    if scene.mesh.clocks:
+        model["clocks"] = scene.mesh.clocks
     if scene.mesh.pictures:  # materials with a number after those in `mats`
         model["pictures"] = [f"scan-{i}{PICTURES[kind_of(picture)]}" for i, picture in enumerate(scene.mesh.pictures)]
     names, triangles = folder / "map-model.json", folder / "map-model.bin"

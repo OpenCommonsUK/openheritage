@@ -6,7 +6,7 @@
 // Building files depend on this one. Adding to it is fine. A change that would alter buildings that people have already
 // drawn goes in a new file, openheritage-2.scad, and this one stays as it is.
 
-include <materials.scad>  // MATERIALS, PARTS and DRAW. The build puts its own version in place of this one
+include <materials.scad>  // MATERIALS, PARTS, DRAW and HANDS. The build puts its own version in place of this one
 
 // # Saying what things are
 
@@ -29,7 +29,9 @@ module material(name) {
   found = [for (m = MATERIALS) if (m[0] == name) m[1]];
   assert(len(found) == 1, str("there is no material called \"", name, "\""));
   number = is_undef($part) ? [] : [for (i = [0 : 1 : len(PARTS) - 1]) if (PARTS[i] == $part) i + 1];
-  let ($material = name) color(found[0] + [0, len(number) == 0 ? 0 : number[0] / 255, 0]) children();
+  // The build draws the hands of clocks apart from the rest, which is when HANDS says something
+  if (HANDS == "" || HANDS == (is_undef($hand) ? "none" : $hand))
+    let ($material = name) color(found[0] + [0, len(number) == 0 ? 0 : number[0] / 255, 0]) children();
 }
 
 // # Blocks
@@ -1101,3 +1103,32 @@ module bar(from, to, width) {
   translate(from) rotate([0, acos(along[2] / norm(along)), atan2(along[1], along[0])])
     translate([-width / 2, -width / 2, 0]) cube([width, width, norm(along)]);
 }
+
+// # Clocks
+
+// The hands of a clock, which the map turns to the time in the United Kingdom. Move it to the middle of the dial. Draw the
+// hour hand first and then the minute hand, both as they are at twelve, with `clock_hand()` or any other shapes: z is up, x is
+// towards three o'clock and minus y comes out of the dial. Give each its own `material()`, and keep both clear of the dial, so
+// that they can turn. `time` is what they show in pictures and downloads, as [hour, minute], and has to be the same for
+// every clock of a building. For a clock that has stopped in life, draw the hands without this.
+module clock_hands(time = [10, 10]) {
+  assert($children == 2, "clock_hands() needs two things in it: the hour hand, then the minute hand");
+  assert(is_undef($material), "clock_hands() is inside material(). Put a material() round each hand instead");
+  assert(is_undef($hand), "clock_hands() is inside another one. Put them side by side");
+  assert(len(time) == 2 && time[0] >= 0 && time[0] < 24 && time[1] >= 0 && time[1] < 60,
+    str("clock_hands(", time, "): the time is [hour, minute], such as [10, 10]"));
+  echo(clock = time);
+  if (HANDS == "middle")  // three edges of 1, 2 and 3 tell the build where the dial is and which way it faces
+    color(MATERIALS[0][1]) polyhedron([[0, 0, 0], [0.1, 0, 0], [0, 0.2, 0], [0, 0, 0.3]], [[0, 1, 2], [0, 3, 1], [0, 2, 3], [1, 3, 2]]);
+  else {
+    let ($hand = "hour") rotate([0, 30 * time[0] + time[1] / 2, 0]) children(0);
+    let ($hand = "minute") rotate([0, 6 * time[1], 0]) children(1);
+  }
+}
+
+// One plain hand for `clock_hands()`, pointing at twelve. `length` is from the middle to its tip, `tail` is how far it goes past
+// the middle, and `tip` is how wide it is at the end. Its back is `out` in front of zero, and it is `thick`.
+module clock_hand(length, width = 0.06, tail = 0.1, tip = undef, out = 0.02, thick = 0.02)
+  let (end = is_undef(tip) ? width : tip)
+  translate([0, -out, 0]) rotate([90, 0, 0]) linear_extrude(thick)
+    polygon([[-width / 2, -tail], [width / 2, -tail], [end / 2, length], [-end / 2, length]]);

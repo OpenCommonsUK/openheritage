@@ -42,7 +42,10 @@ module tower() {
     square_block(TOWER + 0.2, TOWER_TOP - 0.01, CUPOLA_FLOOR);
   }
   // The dial fills the middle 67% of its picture, so the picture is bigger than the hole that shows it.
-  material("clock-face") four_sides(TOWER / 2 - 0.08) translate([0, 0, DIAL_AT]) slab(0.02) square(DIAL * 2 / 0.67, center = true);
+  four_sides(TOWER / 2 - 0.08) translate([0, 0, DIAL_AT]) {
+    material("clock-dial") slab(0.02) square(DIAL * 2 / 0.67, center = true);
+    clock_hands() { material("dark-timber") clock_hand(0.5, 0.1, 0.12, tip = 0.05, out = 0.01); material("dark-timber") clock_hand(0.82, 0.07, 0.15, tip = 0.03, out = 0.035); }
+  }
   material("ashlar") {
     square_block(TOWER + 0.4, 7.95, 8.13);
     square_block(TOWER + 0.5, 10.85, TOWER_TOP);

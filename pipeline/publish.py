@@ -35,18 +35,20 @@ import gzip
 import hashlib
 import json
 import os
+import subprocess
 import tempfile
 import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 
 from . import changed, contributors, history, list_photos, list_videos, place_files, share, things
 from .build import BUILD, build
 from .check import check
 from .downloads import SITE, every_organisation, every_place, every_plant, renamed, write_plants, write_walks
-from .place import PLACES, Place, place_list, places
+from .place import PLACES, ROOT, Place, place_list, places
 from .schema import SCHEMAS
 from .shapes import Problem
 from .side_by_side import side_by_side
@@ -190,8 +192,11 @@ def _latest(source, slugs):
 
 
 def publish(bucket, slugs):
-    """Check, build and send the models and data files of these places. One that fails doesn't stop the others."""
-    return _each(bucket, slugs, lambda slug: _models(bucket, slug, {}, {}))
+    """Check, build and send the models and data files of these places. One that fails doesn't stop the others.
+
+    One that main has newer files of is left out. They may be on their way already, and the two must not be mixed.
+    """
+    return _each(bucket, slugs, lambda slug: None if overtaken(slug) else _models(bucket, slug, {}, {}))
 
 
 def publish_slow(bucket, slug):
@@ -217,7 +222,7 @@ def publish_slow(bucket, slug):
             found["landscape"] = files(BUILD / slug / "landscape")
         return _models(bucket, slug, found, made)
 
-    return _each(bucket, [slug], send_it)[slug]
+    return _each(bucket, [slug], send_it, newest=False)[slug]
 
 
 def _models(bucket, slug, found, made):
@@ -268,11 +273,28 @@ def _remade(bucket, slug, found):
     return remade
 
 
-def _each(bucket, slugs, do):
-    """Check and build each place, then do something with it. Returns what is current for each, or says which went wrong."""
+def overtaken(slug):
+    """Whether somebody merged a change to a place's files after the commit that is here. The run for that change sends it."""
+    folder = (PLACES / slug).relative_to(ROOT).as_posix()
+    try:
+        git = partial(subprocess.run, cwd=ROOT, check=True, capture_output=True, text=True, timeout=60)
+        git(["git", "fetch", "--quiet", "origin", "main"])
+        newer = git(["git", "log", "-1", "--format=%h", "HEAD..FETCH_HEAD", "--", folder]).stdout.strip()
+    except (OSError, subprocess.SubprocessError):  # without GitHub there is nothing to go by, and this is the newest we have
+        return False
+    if newer:
+        print(f"{slug}: its files have changed since, in {newer}. The run for that change sends it", flush=True)
+    return bool(newer)
+
+
+def _each(bucket, slugs, do, newest=True):
+    """Check and build each place, then do something with it. Returns what is current for each, or says which went wrong.
+
+    `newest` is False when something newer could be sending at the same time, so its schemas aren't written over.
+    """
     if wrong := check([]).problems:
         raise Problem("Nothing was published. " + "; ".join(wrong))
-    send_schemas(bucket)
+    send_schemas(bucket, newest)
     current, failed = {}, {}
     for slug, wrong in side_by_side(_ready, slugs):
         try:
@@ -282,7 +304,7 @@ def _each(bucket, slugs, do):
         except Exception as error:  # whatever it is, the other places still have to be sent
             failed[slug] = f"{slug} wasn't published. {error if isinstance(error, Problem) else repr(error)}"
             print(failed[slug], flush=True)
-    failed |= served(current)
+    failed |= served({slug: latest for slug, latest in current.items() if latest})
     if failed:
         raise Problem("\n".join(failed.values()))
     return current
@@ -298,11 +320,17 @@ def _ready(slug):
         return str(error) if isinstance(error, Problem) else repr(error)
 
 
-def send_schemas(bucket):
-    """Send the schemas first, so that nothing links to one that isn't there. Each goes to the address in its `$id`."""
+def send_schemas(bucket, newest=True):
+    """Send the schemas first, so that nothing links to one that isn't there. Each goes to the address in its `$id`.
+
+    Unless these are the newest, only those that aren't there at all are sent.
+    """
+    there = {} if newest else bucket.names("schema/")
     for path in sorted(SCHEMAS.glob("*.schema.json")):
         body = path.read_bytes()
-        bucket.write(json.loads(body)["$id"].removeprefix(f"{SITE}/"), body, HOUR)
+        name = json.loads(body)["$id"].removeprefix(f"{SITE}/")
+        if name not in there:
+            bucket.write(name, body, HOUR)
 
 
 def send_list(bucket):

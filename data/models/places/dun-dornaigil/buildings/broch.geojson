@@ -1,0 +1,63 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "broch",
+  "geometry": {"type": "Point", "coordinates": [-4.63916335, 58.36627469]},
+  "properties": {
+    "name": "Dun Dornaigil",
+    "ele": 17.4,
+    "osm": "r19127477",
+    "listing": ["HES SM90113"],
+    "wikidata": "Q1134211",
+    "group": "Buildings",
+    "view": {"center": [-4.63916335, 58.36627469], "zoom": 20.55, "pitch": 70, "bearing": -109},
+    "description": "A triangular stone spans the low entrance to the broch. The highest stretch of wall stands above it. Walk round the curve of the wall to see how quickly it drops to a low ring.",
+    "how": "The [entrance](commons-131182201) and [lintel close up](commons-21029592) give the front its shape. The [side profile](commons-21029593), [inner face](commons-7327922) and [view across the river](commons-129266937) show the taper and the low wall. The catalogue gives the surviving height as about seven metres. The river follows OpenStreetMap. The widths of 16 m for the river and 1.5 m for the tributary are estimates from the satellite image and [view along the valley](commons-13033509). The [rocky bank](commons-9286174) and [view upstream](commons-129266937) show turf and stones between the wall and the river. The slope, shelves, rushes and areas of exposed grey rock are estimates. The schist finish represents colour only. At the edges, the road and water follow OpenStreetMap lines into the satellite image. The camera positions for [Webb](commons-131182201) and [Emmans](commons-135256222) are estimated from the doorway and tall wall. The original points show a different side. The two SwissStephe pictures, the two Bubobubo2 pictures and the Lianachan view also have estimated positions. The [view towards Ben Hope](commons-156508278) uses an estimated position south of the broch to line up the road and wall. The close views of the lintel and inner face need the camera aimed at those details. The three Donald Bain views and the [1982 photograph](commons-140624932) also use estimated camera positions. The opening in that photograph is uncertain. Its shape and the [benchmark](commons-156508231) have not been reconstructed.",
+    "photos": [
+      "commons-131182201",
+      "commons-21029592",
+      "commons-21029593",
+      "commons-71961973",
+      "commons-134447827",
+      "commons-7327922",
+      "commons-7763885",
+      "commons-9286175",
+      "commons-106991361",
+      "commons-129266937",
+      "commons-149910877",
+      "commons-135256222",
+      "commons-7327902",
+      "commons-156508278",
+      "commons-9286174",
+      "commons-140624932",
+      "commons-156508231",
+      "commons-13033509"
+    ],
+    "evidence": {
+      "position": {
+        "basis": "guess",
+        "sources": ["openstreetmap", "os-terrain-50"],
+        "note": "Centred on the [mapped outer wall](openstreetmap), within two metres of the monument record at 245718, 945011. Entrance direction is estimated. The recorded camera positions do not all agree. The 17.4 m terrace approximates ground beside the doorway on the 50 m terrain grid. The [river bank](commons-9286174) falls away below the wall."
+      },
+      "outline": {
+        "basis": "guess",
+        "sources": ["openstreetmap", "wikimedia-commons"],
+        "note": "The outer ring on OpenStreetMap measures about 14.1 m across. The model allows 14.6 m including projecting stones. Wall thickness and the interior are estimates."
+      },
+      "heights": {
+        "basis": "guess",
+        "note": "Only the approximate seven metre peak comes from the catalogue. The rest of the profile is judged from photographs."
+      },
+      "details": {
+        "basis": "guess",
+        "note": "The opening and triangular lintel follow the photographs. The pale stones near the entrance, mottled upper wall and darker broken edge follow the east view. Individual stones, threshold and patches of lichen are illustrative. Material names describe appearance only. The depth of the recess, turf and rubble inside are approximate. No internal galleries are shown. A [1982 photograph](commons-140624932) shows an opening in the wall. Its present extent is uncertain."
+      },
+      "description": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The [lintel and doorway](commons-131182201) and the [outline across the river](commons-129266937) show the contrast in height."
+      }
+    }
+  },
+  "model": {"file": "broch.scad", "turn": 101}
+}

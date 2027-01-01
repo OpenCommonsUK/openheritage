@@ -76,9 +76,46 @@ jobs:
 
   models: # every other place whose models are out of date
     if: github.ref == 'refs/heads/main'
-    # Only one job sends at a time. Without `queue: max`, a merge would cancel one that is still waiting.
+    # Only one of these sends at a time, and the lists with it. Places with a new landscape don't wait for it, because nothing
+    # else sends the same place meanwhile. Without `queue: max`, a merge would cancel one that is still waiting.
     concurrency:
       group: publish
       queue: max
     uses: ./.github/workflows/models.yml
     secrets: inherit
+
+  lists: # once every landscape has been sent, instead of after each
+    needs: [waiting, landscape]
+    if: needs.waiting.outputs.landscapes != '[]' && !cancelled() && github.ref == 'refs/heads/main' # some can have been sent even if others failed
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: # with `models`
+      group: publish
+      queue: max
+    environment: publish # holds the key to R2, and only lets main use it
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }} # as it is now
+          fetch-depth: 0 # the history of each place comes from git
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v7 # draws the OpenSCAD files
+        with:
+          node-version: 24
+      - uses: actions/cache@v6
+        with:
+          path: build/tools
+          key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - run: pip install -r requirements-publish.txt
+      - name: Send the models that changed while a landscape was being sent, and then the lists
+        env:
+          PLACES: ${{ join(fromJSON(needs.waiting.outputs.landscapes).*.place, ' ') }}
+          GITHUB_TOKEN: ${{ github.token }} # to read pull requests for the history of each place
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python3 -m pipeline publish $PLACES --late

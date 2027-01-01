@@ -93,9 +93,8 @@ module dial() rotate([90, 0, 0]) {
   material("gold-paint") {
     for (r = [0.68, 0.43]) difference() { cylinder(r = r, h = 0.1, $fn = 28); translate([0, 0, -1]) cylinder(r = r - 0.03, h = 2, $fn = 28); }
     for (i = [0 : 11]) rotate(i * 30) box([-0.035, 0.46, 0], [0.035, 0.62, 0.1]);
-    rotate(-60) box([-0.03, -0.1, 0], [0.03, 0.36, 0.11]);
-    rotate(-300) box([-0.025, -0.1, 0], [0.025, 0.55, 0.12]);
   }
+  rotate([-90, 0, 0]) clock_hands() { material("gold-paint") clock_hand(0.36, out = 0.105); material("gold-paint") clock_hand(0.55, 0.05, out = 0.13); }
 }
 module blind() material(TRIM) slab(0.02, 0.07) difference() { arch("pointed", 1.1, 2.6); translate([0, -0.1]) arch("pointed", 0.8, 2.5); }
 

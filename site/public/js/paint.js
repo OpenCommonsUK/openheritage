@@ -640,6 +640,62 @@ const plain = (g, n, colour, specks, count = 700) => {
   g.globalAlpha = 1;
 };
 
+// Clock dials, and the hands of those that don't turn: how far round from twelve each is, how long, and how wide
+const blueDial = (g, n) => {
+  g.fillStyle = '#ece8dc';
+  g.fillRect(0, 0, n, n);
+  g.fillStyle = '#c9b78d';
+  for (let i = 0; i < 7; i++)
+    for (const x of [0, n - 56]) g.fillRect(x + (x && i % 2 ? 16 : 0), (i * n) / 7 + 2, i % 2 ? 40 : 56, n / 7 - 4);
+  g.save();
+  g.translate(n / 2, n / 2);
+  g.fillStyle = '#a9c6d2';
+  g.beginPath();
+  g.arc(0, 0, n * 0.33, 0, 7);
+  g.fill();
+  g.strokeStyle = '#8d7a45';
+  g.lineWidth = 7;
+  g.stroke();
+  g.fillStyle = '#7d6a35';
+  for (let i = 0; i < 12; i++) {
+    g.rotate(Math.PI / 6);
+    g.fillRect(-4, -n * 0.31, 8, i % 3 == 2 ? 34 : 22);
+  }
+  g.restore();
+};
+const blackDial = (g, n) => {
+  g.fillStyle = '#efece2';
+  g.fillRect(0, 0, n, n);
+  g.save();
+  g.translate(n / 2, n / 2);
+  g.fillStyle = '#17191b';
+  g.beginPath();
+  g.arc(0, 0, n * 0.49, 0, 7);
+  g.fill();
+  g.strokeStyle = '#efece2';
+  g.lineWidth = n * 0.17;
+  g.beginPath();
+  g.arc(0, 0, n * 0.375, 0, 7);
+  g.stroke();
+  g.fillStyle = '#17191b';
+  for (let i = 0; i < 12; i++) {
+    g.rotate(Math.PI / 6);
+    // The hours in Roman numerals, too small to read, as strokes
+    for (const x of i % 3 === 2 ? [-0.036, 0, 0.036] : [-0.02, 0.02]) g.fillRect((x - 0.009) * n, -0.445 * n, 0.018 * n, 0.14 * n);
+  }
+  g.restore();
+};
+const dialHands = (g, n, colour, hands) => {
+  g.strokeStyle = colour;
+  g.lineCap = 'round';
+  for (const [a, l, w] of hands) {
+    g.lineWidth = w;
+    g.beginPath();
+    g.moveTo(n / 2, n / 2);
+    g.lineTo(n / 2 + Math.sin(a) * l * n, n / 2 - Math.cos(a) * l * n);
+    g.stroke();
+  }
+};
 const P = {
   // [metres per repeat across, up] or 'bay' when the mesh supplies whole window bays
   brick: [2.7, 1.8, (g, n) => bricks(g, n, ['#a4573d', '#94492f', '#ae6547', '#8b4a36', '#a55c40'], '#a08c7a', 24, 12)],
@@ -1283,42 +1339,16 @@ const P = {
       g.fillRect(0, 0, n, n);
     },
   ],
+  clockdial: ['bay', 0, blueDial], // for hands that turn
   clock: [
     'bay',
     0,
     (g, n) => {
-      g.fillStyle = '#ece8dc';
-      g.fillRect(0, 0, n, n);
-      g.fillStyle = '#c9b78d';
-      for (let i = 0; i < 7; i++)
-        for (const x of [0, n - 56]) g.fillRect(x + (x && i % 2 ? 16 : 0), (i * n) / 7 + 2, i % 2 ? 40 : 56, n / 7 - 4);
-      g.save();
-      g.translate(n / 2, n / 2);
-      g.fillStyle = '#a9c6d2';
-      g.beginPath();
-      g.arc(0, 0, n * 0.33, 0, 7);
-      g.fill();
-      g.strokeStyle = '#8d7a45';
-      g.lineWidth = 7;
-      g.stroke();
-      g.fillStyle = '#7d6a35';
-      for (let i = 0; i < 12; i++) {
-        g.rotate(Math.PI / 6);
-        g.fillRect(-4, -n * 0.31, 8, i % 3 == 2 ? 34 : 22);
-      }
-      g.strokeStyle = '#5d5030';
-      g.lineCap = 'round';
-      for (const [a, l, w] of [
+      blueDial(g, n);
+      dialHands(g, n, '#5d5030', [
         [-1.05, 0.17, 10],
         [0.55, 0.26, 7],
-      ]) {
-        g.lineWidth = w;
-        g.beginPath();
-        g.moveTo(0, 0);
-        g.lineTo(Math.sin(a) * l * n, -Math.cos(a) * l * n);
-        g.stroke();
-      }
-      g.restore();
+      ]);
     },
   ],
   sage: [
@@ -2387,42 +2417,16 @@ const P = {
       g.fill();
     },
   ],
+  blackclockdial: ['bay', 0, blackDial], // for hands that turn
   blackclock: [
     'bay',
     0,
     (g, n) => {
-      g.fillStyle = '#efece2';
-      g.fillRect(0, 0, n, n);
-      g.save();
-      g.translate(n / 2, n / 2);
-      g.fillStyle = '#17191b';
-      g.beginPath();
-      g.arc(0, 0, n * 0.49, 0, 7);
-      g.fill();
-      g.strokeStyle = '#efece2';
-      g.lineWidth = n * 0.17;
-      g.beginPath();
-      g.arc(0, 0, n * 0.375, 0, 7);
-      g.stroke();
-      g.fillStyle = '#17191b';
-      for (let i = 0; i < 12; i++) {
-        g.rotate(Math.PI / 6);
-        // The hours in Roman numerals, too small to read, as strokes
-        for (const x of i % 3 === 2 ? [-0.036, 0, 0.036] : [-0.02, 0.02]) g.fillRect((x - 0.009) * n, -0.445 * n, 0.018 * n, 0.14 * n);
-      }
-      g.strokeStyle = '#d9b64a';
-      g.lineCap = 'round';
-      for (const [a, l, w] of [
-        [-1.05, 0.22, 0.03],
-        [0.55, 0.36, 0.022],
-      ]) {
-        g.lineWidth = w * n;
-        g.beginPath();
-        g.moveTo(0, 0);
-        g.lineTo(Math.sin(a) * l * n, -Math.cos(a) * l * n);
-        g.stroke();
-      }
-      g.restore();
+      blackDial(g, n);
+      dialHands(g, n, '#d9b64a', [
+        [-1.05, 0.22, 0.03 * n],
+        [0.55, 0.36, 0.022 * n],
+      ]);
     },
   ],
   ballast: [

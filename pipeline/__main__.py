@@ -206,7 +206,8 @@ def main():
     publish.add_argument(
         "--share", metavar="FILE", help="if there is a lot to build, send nothing and add `shares`, a list of lists, to this file"
     )
-    publish.add_argument("--part", action="store_true", help="this is one of those shares, so leave the lists of places alone")
+    publish.add_argument("--part", action="store_true", help="others are sent at the same time, so leave the lists of places alone")
+    publish.add_argument("--late", action="store_true", help="of these places, only those whose models are still out of date")
     publish.add_argument("--lists", action="store_true", help="send only the lists of places")
 
     late = commands.add_parser("waiting", help="say which places are out of date on the public map")
@@ -766,9 +767,10 @@ def run_publish(options):
                 unpack(options.places[0], options.landscape)
             if publish_slow(bucket, options.places[0]) is None:
                 _annotate("warning", f"{options.places[0]} has changed since this was made, so the run for that change sends it")
-            send_list(bucket)
+            if not options.part:
+                send_list(bucket)
             return 0
-        slugs = options.places or waiting(bucket)["models"]
+        slugs = waiting(bucket, options.places)["models"] if options.late else options.places or waiting(bucket)["models"]
         if options.share and len(groups := shares(slugs)) > 1:
             send_schemas(bucket)  # first, so that nothing links to one that isn't there
             _output(options.share, shares=groups)

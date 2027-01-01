@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [520500, 169800],
+  "extent": [520300, 169600, 520700, 170000],
+  "core": [520300, 169600, 520700, 170000],
+  "sentinel": {
+    "spring": "S2B_30UXC_20240520_0_L2A",
+    "summer": "S2B_30UXC_20240729_0_L2A",
+    "autumn": "S2A_30UXC_20231015_0_L2A",
+    "winter": "S2B_30UXC_20250125_0_L2A"
+  },
+  "sun": {"azimuth": 250, "altitude": 40},
+  "materials": {"walls": "brick", "roof": "roof_tiles", "brick": "old-red-brick"},
+  "view": {"center": [-0.26852, 51.41482], "zoom": 20, "pitch": 46, "bearing": 125},
+  "laser": {"survey": 2022, "fine": 2016, "flights": [2023, 2021, 2018]},
+  "guide": ["lower-conduit-house", "passage", "upper-conduit-house", "lord-chancellor-walk"],
+  "no_tree": [[-0.26853855, 51.41458744], [-0.26861177, 51.41455256], [-0.26842118, 51.41464866], [-0.26837738, 51.41466599], [-0.26843318, 51.41471178]]
+}
