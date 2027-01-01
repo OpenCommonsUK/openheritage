@@ -9,12 +9,24 @@
     "ele": 4.3,
     "group": "Buildings",
     "description": "Two arms of stone enclose the working harbour. The higher outer wall faces the Atlantic.",
-    "how": "The [first photograph](commons-13682653) and [another view](commons-135131467) show the form and materials. The wall heights, cap stones and portions below the waterline are estimated.",
+    "how": "The [first photograph](commons-13682653) and [another view](commons-135131467) show the form and materials. The two decks are near 4.5 to 4.7 m above sea level. The outer parapet, ends of the walls and submerged faces are approximate.",
     "evidence": {
-      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
-      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
-      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The wall heights, cap stones and portions below the waterline are estimated."},
-      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The wall heights, cap stones and portions below the waterline are estimated."},
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The mapped location and laser returns indicate the outline. Edges between returns are estimates."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The principal heights follow the 2021 and 2024 laser returns. Profiles between the returns are estimated."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The two decks are near 4.5 to 4.7 m above sea level. The outer parapet, ends of the walls and submerged faces are approximate."
+      },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "photos": ["commons-13682653", "commons-135131467", "commons-106171191", "commons-148398241"],
