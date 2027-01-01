@@ -77,7 +77,7 @@ def test_the_pictures_are_on_github_but_not_in_the_branch(taken, monkeypatch, tm
         text = screenshots.send("giants-causeway").read_text()
     commit = text.partition("someone/openheritage/")[2].partition("/")[0]
     assert text.count(f"(https://raw.githubusercontent.com/someone/openheritage/{commit}/") == 10
-    assert git("ls-tree", "--name-only", commit, folder=github).split()[1] == "causeway-hotel.jpg"
+    assert git("ls-tree", "--name-only", commit, folder=github).split()[0] == "causeway-hotel.jpg"
     assert git("rev-parse", "nook", folder=github) == git("rev-parse", "HEAD"), "the branch is as it was"
     assert git("status", "--porcelain") == ""
 
