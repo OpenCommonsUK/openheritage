@@ -4,7 +4,7 @@
 // "photo" is a size read from commons-51038734, taken square on from the east and scaled by the laser sizes.
 use <openheritage-1.scad>
 
-STONE = "portland-stone";
+STONE = "caen-stone";
 WALL = [5, 9.3];        // half the plan of the walls (laser for 9.3, photo for 5)
 PIL = 0.17;             // how far the pilasters stand out (photo)
 PORCH = [7.5, 7.05];    // half the plan of the porches, at the frieze (photo)
@@ -43,19 +43,24 @@ module fluted(width, height) {
     for (i = [0 : 7]) translate([-w + 0.045 + i * (width - 0.09) / 7, 0, 0]) box([-0.035, -PIL, 0.45], [0.035, 0, height - head]);
   }
   material(STONE) {
-    box([-w * 1.02, -PIL - 0.02, height - head - 0.02], [w * 1.02, 0.05, height - head + 0.07]);
-    for (row = [0, 1], i = [-1.5 + row / 2 : 1 : 1.5]) translate([i * w * 0.6, 0, height - head + 0.07 + row * 0.33]) hull() {
-      box([-0.12, -PIL - 0.01, 0], [0.12, 0, 0.02]);
-      box([-0.08, -PIL - 0.16, 0.32], [0.08, 0, 0.4]);
+    box([-w * 1.06, -PIL - 0.05, height - head - 0.02], [w * 1.06, 0.05, height - head + 0.06]);
+    // the bell, which spreads towards the top, and two rows of leaves over it
+    hull() {
+      box([-w, -PIL, height - head], [w, 0.05, height - head + 0.05]);
+      box([-w * 1.22, -PIL - 0.1, height - 0.2], [w * 1.22, 0.05, height - 0.12]);
     }
-    box([-w * 1.05, -PIL - 0.03, height - 0.5], [w * 1.05, 0.05, height - 0.1]);
-    for (s = [-1, 1]) translate([s * w * 1.1, -PIL - 0.02, height - 0.3]) rotate([90, 0, 0]) cylinder(r = 0.15, h = 0.16, center = true, $fn = 8);
-    box([-w * 1.3, -PIL - 0.17, height - 0.14], [w * 1.3, 0.05, height]);
+    for (row = [0, 1], i = [-1 - row / 2 : 1 : 1 + row / 2]) translate([i * w * 0.74, 0, height - head + 0.05 + row * 0.34]) hull() {
+      box([-w * 0.36, -PIL - 0.05 - row * 0.03, 0], [w * 0.36, 0, 0.02]);
+      box([-w * 0.3, -PIL - 0.1 - row * 0.03, 0.22], [w * 0.3, 0, 0.24]);
+      box([-w * 0.16, -PIL - 0.22 - row * 0.03, 0.33], [w * 0.16, 0, 0.39]);
+    }
+    for (s = [-1, 1]) translate([s * w * 1.1, -PIL - 0.02, height - 0.3]) rotate([90, 0, 0]) cylinder(r = 0.17, h = 0.3, center = true, $fn = 8);
+    box([-w * 1.35, -PIL - 0.22, height - 0.14], [w * 1.3, 0.05, height]);
   }
 }
 
 // A round carved badge, in stand()
-module badge(stone = "carved-grey-stone") material(stone) rotate([90, 0, 0]) {
+module badge() material(STONE) rotate([90, 0, 0]) {
   rotate_extrude($fn = 14) translate([0.34, 0]) square([0.09, 0.1]);
   cylinder(r = 0.36, h = 0.03, $fn = 14);
   cylinder(r = 0.2, h = 0.1, $fn = 6);
@@ -107,9 +112,9 @@ module shell() openings() {
   for (s = [0, 180]) rotate(s) {
     // the two ends: a window over a small door
     stand([-WALL[0], -WALL[1]], [WALL[0], -WALL[1]]) translate([WALL[0], 0, 2.5])
-      casement_window(1.0, 2.7, lights = 2, panes = [2, 6], depth = 0.35, frame = "white-paint", sides = STONE);
+      casement_window(1.35, 2.75, lights = 2, panes = [2, 6], depth = 0.35, frame = "white-paint", sides = STONE);
     stand([-WALL[0], -WALL[1] - 0.3], [WALL[0], -WALL[1] - 0.3]) translate([WALL[0], 0, 0.02])
-      opening("flat", 1.0, 1.8, depth = 0.4, fill = "black-iron", sides = STONE);
+      opening("flat", 1.3, 1.85, depth = 0.4, fill = "black-iron", sides = STONE);
     // the two walls of the passage
     stand([-INSIDE, VAULT], [INSIDE, VAULT]) translate([INSIDE + 0.5 * (s == 0 ? 1 : -1), 0, 0]) {
       translate([0, 0, 2.6]) casement_window(1.1, 2.5, lights = 2, panes = [2, 6], depth = 0.35, frame = "white-paint", sides = STONE);
@@ -165,11 +170,11 @@ module entablature() {
     }
   }
   material(STONE) {
-    edge(0.36);               // dentils
-    edge(0.95, more = true);  // modillions
+    edge(0.42);               // dentils
+    edge(0.8, more = true);  // modillions
   }
 }
-// A row of blocks under the cornice: dentils 0.36 apart, or modillions 0.95 apart
+// A row of blocks under the cornice: dentils 0.42 apart, or modillions 0.8 apart
 module edge(gap, more = false) {
   low = more ? 13.74 : 13.33;
   off = more ? 0.34 : 0.15;
@@ -187,7 +192,7 @@ module edge(gap, more = false) {
     long = norm(b - a);
     n = max(1, round(long / gap));
     deep = more ? 0.68 : 0.13;
-    wide = more ? 0.34 : 0.17;
+    wide = more ? 0.28 : 0.17;
     high = more ? 0.25 : 0.28;
     stand(a, b) for (i = [0 : n - 1]) translate([(i + 0.5) * long / n, 0, low]) box([-wide / 2, -deep, 0], [wide / 2, 0.05, high]);
   }
@@ -196,12 +201,15 @@ module edge(gap, more = false) {
 module attic() {
   a = ATTIC;
   difference() {
+    union() {
     material(STONE) {
       box([-a[0], -a[1], 14], [a[0], a[1], ATTIC_TOP - 0.01]);
-      box([-a[0] - 0.12, -a[1] - 0.12, 14], [a[0] + 0.12, a[1] + 0.12, 15.5]);
       box([-a[0] - 0.1, -a[1] - 0.1, 18.38], [a[0] + 0.1, a[1] + 0.1, 18.5]);
       box([-a[0] - 0.2, -a[1] - 0.2, 18.5], [a[0] + 0.2, a[1] + 0.2, 18.62]);
       box([-a[0] - 0.05, -a[1] - 0.05, 18.6], [a[0] + 0.05, a[1] + 0.05, ATTIC_TOP]);
+    }
+    // its foot, darker with the weather (height from commons-51038734 and commons-99754263)
+    material("portland-stone") box([-a[0] - 0.12, -a[1] - 0.12, 14], [a[0] + 0.12, a[1] + 0.12, 15.85]);
     }
     material("lead") {
       box([-4.3, -6.55, 15.65], [4.3, -3.7, 20]);   // the open top of the ventilation shaft (laser)
@@ -220,7 +228,7 @@ module carving() {
   // badges over the arches and on the ends
   both() stand([-WALL[0], 10], [-WALL[0], -10]) for (y = [-5.13, -1.9, 0, 1.9, 5.13]) translate([10 + y, 0, 11.25]) badge();
   both() stand([-WALL[0], -WALL[1]], [WALL[0], -WALL[1]]) translate([WALL[0], 0, 0]) {
-    for (x = [-1.4, 0, 1.4]) translate([x, 0, 11.25]) badge("blackened-stone");
+    for (x = [-1.4, 0, 1.4]) translate([x, 0, 11.25]) badge();
     // the long carved panel
     translate([0, 0, 9.1]) material("blackened-stone") {
       box([-1.85, -0.04, -0.5], [1.85, 0.05, 0.5]);
@@ -247,7 +255,7 @@ module hoop(r, wide, deep, n = 14) rotate([90, 0, 0]) translate([0, 0, -deep / 2
   translate([0, 0, -0.1]) cylinder(r = r - wide, h = deep + 0.2, $fn = n);
 }
 module scroll(r) {  // a curl of leaves with a flower in it
-  hoop(r, 0.05, 0.07, 9);
+  hoop(r, 0.05, 0.07, 8);
   rotate([90, 0, 0]) cylinder(r = r * 0.45, h = 0.12, center = true, $fn = 5);
   for (a = [35, 215]) rotate([0, a, 0]) box([r * 0.3, -0.025, -0.035], [r, 0.025, 0.035]);
 }
@@ -304,6 +312,6 @@ part("surroundings") {
   sides() {
     translate([8.3, 2.75, -0.15]) lamp();
     material(STONE) { box([7.3, 7.5, -0.5], [7.65, 10.2, 0.3]); box([5.5, 9.9, -0.5], [7.65, 10.25, 0.3]); }
-    railings([[7.48, 7.5, 0.28], [7.48, 10.08, 0.28], [5.4, 10.08, 0.28]], height = 1.45, gap = 0.3);
+    railings([[7.48, 7.5, 0.28], [7.48, 10.08, 0.28], [5.4, 10.08, 0.28]], height = 1.45, gap = 0.32);
   }
 }
