@@ -26,7 +26,7 @@
     "group": "Statues in Parliament Square",
     "description": "Jacob Epstein made this striding figure of the South African prime minister and field marshal. It was unveiled in 1956, on a plinth of South African granite.",
     "photos": ["commons-38052347", "commons-180072136"],
-    "view": {"center": [-0.12689337, 51.50085732], "zoom": 20.35, "pitch": 72, "bearing": 356},
+    "view": {"center": [-0.12689337, 51.50085732], "zoom": 20.1, "pitch": 72, "bearing": 356},
     "listing": ["NHLE 1226373"]
   },
   "model": {"file": "jan-smuts-statue.glb", "turn": 4}

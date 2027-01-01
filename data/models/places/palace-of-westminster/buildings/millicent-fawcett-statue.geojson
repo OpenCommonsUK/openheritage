@@ -26,7 +26,7 @@
     "group": "Statues in Parliament Square",
     "description": "Millicent Fawcett, who campaigned for votes for women, was the first woman to have a statue in this square. Gillian Wearing made it, and it was unveiled in 2018. Portraits of other campaigners go round the plinth.",
     "photos": ["commons-84947183", "commons-149060895", "commons-153352429", "commons-160701788", "commons-84947390"],
-    "view": {"center": [-0.12721623, 51.50066149], "zoom": 20.35, "pitch": 72, "bearing": 270}
+    "view": {"center": [-0.12721623, 51.50066149], "zoom": 20.1, "pitch": 72, "bearing": 270}
   },
   "model": {"file": "millicent-fawcett-statue.glb", "turn": 90}
 }

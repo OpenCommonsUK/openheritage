@@ -36,7 +36,7 @@
       "commons-185760699",
       "commons-143778128"
     ],
-    "view": {"center": [-0.12486844, 51.50123908], "zoom": 17.9, "pitch": 58, "bearing": 222}
+    "view": {"center": [-0.12486844, 51.50123908], "zoom": 17.9, "pitch": 58, "bearing": 268}
   },
   "model": {"file": "portcullis-house.scad", "turn": -1.2}
 }

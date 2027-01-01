@@ -26,7 +26,7 @@
     "group": "Statues in Parliament Square",
     "description": "The prime minister of the First World War throws out an arm as if in the middle of a speech. Glynn Williams made the statue, unveiled in 2007. The plinth is slate from Penrhyn in his home county, Caernarfonshire.",
     "photos": ["commons-192947363", "commons-42197047", "commons-160703270"],
-    "view": {"center": [-0.1266633, 51.500846], "zoom": 20.35, "pitch": 72, "bearing": 348}
+    "view": {"center": [-0.1266633, 51.500846], "zoom": 20.1, "pitch": 72, "bearing": 348}
   },
   "model": {"file": "david-lloyd-george-statue.glb", "turn": 12}
 }

@@ -25,7 +25,7 @@
     "group": "Statues in Parliament Square",
     "description": "Disraeli wears the robes of the Order of the Garter, and the plinth calls him by his title, Earl of Beaconsfield. Mario Raggi made the statue, which was unveiled in 1883.",
     "photos": ["commons-101307954", "commons-14051002", "commons-141276741"],
-    "view": {"center": [-0.12731059, 51.50064411], "zoom": 20.35, "pitch": 72, "bearing": 270},
+    "view": {"center": [-0.12731059, 51.50064411], "zoom": 20.1, "pitch": 72, "bearing": 270},
     "listing": ["NHLE 1226370"]
   },
   "model": {"file": "benjamin-disraeli-statue.glb", "turn": 90}
