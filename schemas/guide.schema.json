@@ -22,7 +22,7 @@
               "name": {"type": "string", "minLength": 1, "description": "Its usual name. It comes first, so people can tell what the file is."},
               "group": {
                 "enum": ["Buildings", "Gardens", "Landscape", "Viewpoints"],
-                "description": "Which list of the guide it goes in. A viewpoint is a spot that people go to for what they see from it. Most places have none to three."
+                "description": "Which list of the guide it goes in. A viewpoint is a spot that people go to for what they see from it. Most places have none to three, and a large one can have more."
               },
               "listing": {"$ref": "common.json#/$defs/listing"},
               "wikidata": {"$ref": "common.json#/$defs/wikidata"},
