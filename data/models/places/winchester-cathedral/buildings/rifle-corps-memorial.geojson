@@ -1,0 +1,39 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "rifle-corps-memorial",
+  "geometry": {"type": "Point", "coordinates": [-1.31447183, 51.06125937]},
+  "properties": {
+    "name": "King's Royal Rifle Corps Memorial",
+    "group": "Buildings",
+    "osm": "n2927404766",
+    "listing": ["NHLE 1447365"],
+    "historic": "memorial",
+    "memorial": "war_memorial",
+    "start_date": "1922",
+    "architect": "John Tweed",
+    "ele": 37.78,
+    "description": "A bronze rifleman stands with his left foot forward and his fist closed, and looks out over the ground ahead of him. John Tweed made him for the King's Royal Rifle Corps, which lost 12,840 men in the First World War. The badge of the regiment is carved on the front.",
+    "how": "The place, the paving and the height of the stone are from the laser survey. The soldier is modelled by a program from photographs of [the front](commons-147494314), [from below](commons-147494315), [his left side](commons-147494316) and [the back](commons-108004426).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "heights": {
+        "basis": "guess",
+        "note": "The soldier, 1.9 metres tall with his helmet, is scaled from [a photograph](commons-147494314). The stone below him is measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "What he carries on his back, which is only seen from far off, and the exact turn of the memorial, which the few laser points leave about 10 degrees in doubt. The rest is from photographs",
+        "sources": ["wikimedia-commons"]
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-147494314", "commons-147494315", "commons-147494316", "commons-108004426", "commons-108004428"],
+    "view": {"center": [-1.3144718, 51.0612594], "zoom": 21, "pitch": 72, "bearing": 15}
+  },
+  "model": {"file": "rifle-corps-memorial.glb", "turn": -5}
+}

@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "west-paving",
+  "geometry": {"type": "Point", "coordinates": [-1.31311486, 51.06069797]},
+  "properties": {
+    "name": "Paving before the west front",
+    "ele": 36.0,
+    "how": "The ground is from the laser survey. The [buff surface before the west front](commons-137767120) and the [flagstones beyond the war memorial](commons-147494404) are from photographs.",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "outline": {"basis": "guess", "note": "Where each surface ends"},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-137767120", "commons-147494404"]
+  },
+  "model": {"file": "west-paving.scad", "turn": -17.25, "lies_on_ground": true}
+}

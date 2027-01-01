@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [448200, 129300],
+  "extent": [447900, 129000, 448500, 129600],
+  "core": [448000, 129100, 448400, 129500],
+  "sun": {"azimuth": 240, "altitude": 42},
+  "materials": {"walls": "brick", "roof": "roof_tiles"},
+  "view": {"center": [-1.31345, 51.06068], "zoom": 17.75, "pitch": 60, "bearing": 55},
+  "laser": {"survey": 2022, "fine": 2015, "flights": [2021]},
+  "sentinel": {
+    "spring": "S2A_30UXB_20260527_1_L2A",
+    "summer": "S2C_30UXB_20250619_0_L2A",
+    "autumn": "S2B_30UXB_20261017_0_L2A",
+    "winter": "S2B_30UXB_20260110_0_L2A"
+  },
+  "no_tree": [
+    [-1.3135561, 51.0606072], [-1.3144809, 51.0607925], [-1.3144668, 51.0607835], [-1.3142107, 51.060728], [-1.314353, 51.0607558],
+    [-1.313741, 51.0606443], [-1.314111, 51.0607184], [-1.3125976, 51.0607725], [-1.3127681, 51.0608184], [-1.3126544, 51.0607908],
+    [-1.3126402, 51.0607817]
+  ],
+  "guide": ["cathedral", "old-minster", "rifle-corps-memorial", "county-war-memorial", "chapter-house-arches", "deanery", "jane-austen-statue", "churchyard"]
+}

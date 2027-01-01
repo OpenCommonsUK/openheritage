@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "old-minster",
+  "geometry": {"type": "Point", "coordinates": [-1.31311486, 51.06069797]},
+  "properties": {
+    "name": "Old Minster",
+    "group": "Landscape",
+    "ele": 36.0,
+    "start_date": "0660~",
+    "description": "Lines of brick in the grass beside the nave mark out the church that stood here first. The Old Minster was built in the 600s, grew much larger in the 900s, and was pulled down in 1093 when the Norman cathedral beside it was ready. It was dug up in the 1960s.",
+    "how": "The laser survey sees brick as darker than grass, and the whole plan shows in it. Each line was traced from that, and checked against [a photograph taken by drone](commons-175062595). Lines that are fainter than the rest may be missing.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "All of it is drawn in one kind of brick, though some of the lines are paler stone"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-1.3138124, 51.0610939], "zoom": 19.2, "pitch": 30, "bearing": 100},
+    "photos": ["commons-175062595", "commons-137766877"]
+  },
+  "model": {"file": "old-minster.scad", "turn": -17.25, "lies_on_ground": true}
+}
