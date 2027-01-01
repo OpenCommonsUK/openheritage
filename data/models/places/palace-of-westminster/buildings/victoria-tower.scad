@@ -58,7 +58,7 @@ for (a=[0:90:270]) rotate(a) {
     crown(2.35,89,7.9);
   }
 }
-material("lead") translate([0,0,74.6]) linear_extrude(height=8.75,scale=0.67) square(16,center=true);
+material("lead") translate([0.3,-0.3,74.4]) linear_extrude(height=8.95,scale=0.67) square(16,center=true);
 band(5.5,83.3,1.7,"lead");
 band(5.3,85,3.3,"black-iron");
 crown(1.65,88.3,8.6);

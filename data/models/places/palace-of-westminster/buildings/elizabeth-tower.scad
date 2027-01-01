@@ -70,14 +70,14 @@ for (a=[0:90:270]) rotate(a) {
     material(GOLD) translate([0,0,69]) cylinder(r=0.1,h=1.5,$fn=6);
   }
 }
-taper(12.25,5.65,65,8.5);
-stage(5.8,73.4,6.1,"black-iron");
-for (z=[73.4,74.1,79.1]) stage(6,z,0.34,GOLD);
+taper(11.9,5.12,64.65,7.85);
+stage(5.18,72.5,6.1,"black-iron");
+for (z=[72.5,73.2,78.2]) stage(5.6,z,0.34,GOLD);
 for (a=[0:90:270]) rotate(a) {
-  for (x=[-2.8:0.7:2.8]) material(GOLD) translate([x-0.09,-3.05,74]) cube([0.18,0.19,5.2]);
+  for (x=[-2.56:0.64:2.56]) material(GOLD) translate([x-0.09,-2.75,73.1]) cube([0.18,0.19,5.2]);
   for (z=[67,70],x=[-2.5,0,2.5]) material("black-iron")
     translate([x-0.31,-6.65+(z-65)*0.37,z]) cube([0.62,1,0.95]);
 }
-taper(5.9,0.37,79.5,13);
+taper(5.35,0.37,78.6,13.9);
 material(GOLD) translate([0,0,92.4]) cylinder(r=0.16,h=TOP-92.4,$fn=8);
 for (z=[92.5,94.3,95.6]) material(GOLD) translate([0,0,z]) sphere(r=0.37,$fn=8);

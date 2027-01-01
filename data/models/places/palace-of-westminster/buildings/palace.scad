@@ -18,8 +18,8 @@ module block(x,y,w,d,h,m=STONE,z=-0.9) {
 
 module pin(z,h,r=0.56) {
   material(TRIM) translate([0,0,z]) {
-    cylinder(r=r,h=h*0.49,$fn=5);
-    translate([0,0,h*0.45]) cylinder(r1=r*1.14,r2=0.06,h=h*0.55,$fn=5);
+    cylinder(r=r,h=h*0.49,$fn=4);
+    translate([0,0,h*0.45]) cylinder(r1=r*1.14,r2=0.06,h=h*0.55,$fn=4);
   }
 }
 
@@ -30,9 +30,9 @@ module front(length,bays,top,rows=3,needles=true) {
   for (i=[0:bays-1]) translate([(i+0.5)*pitch,0,0]) {
     for (j=[0:rows-1]) {
       sill=1.6+j*floor;
-      block(-pitch*0.31,-0.13,pitch*0.62,0.2,sill+floor*0.76,"leaded-window",sill);
+      block(-pitch*0.29,-0.13,pitch*0.58,0.2,sill+floor*0.76,"leaded-window",sill);
     }
-    block(-0.09,-0.25,0.18,0.33,top-1,TRIM,1);
+    block(-0.15,-0.25,0.30,0.33,top-1,TRIM,1);
   }
   for (i=[0:bays]) translate([i*pitch,0,0]) {
     block(-0.39,-0.62,0.78,0.79,top+0.45,TRIM);
@@ -74,6 +74,8 @@ module river_front() {
     }
     translate([RIVER,b[0],0]) rotate(90) front(b[1]-b[0],b[2],b[3],b[2]==11?4:3);
   }
+  // Projecting mouldings below the principal storey.
+  for (z=[1,7.8,14.2]) block(50.7,SOUTH,1.08,NORTH-SOUTH,z+0.28,TRIM,z);
   for (y=[-45,25.8]) {
     turret(40,y,11,8.2,35);
     translate([51,y,0]) rotate(90) front(8.2,2,27,4,false);
@@ -110,19 +112,19 @@ module lantern(x,y,h) {
 
 module central_tower() {
   translate(CROSSING) {
-    for (s=[[0,27,11.6,11.6,STONE],[27,33,11.6,9.3,ROOF],
-            [33,48,9.3,9.3,STONE],[48,52,9.5,6.1,ROOF],
-            [52,65,6,6,TRIM],[65,70,6.3,4,ROOF],[70,SPIRE,4,0.13,TRIM]])
+    for (s=[[0,27,11.6,11.6,STONE],[27,33,11.6,7.2,ROOF],
+            [33,48,7.2,7.2,STONE],[48,52,7.4,4.4,ROOF],
+            [52,65,4.4,4.4,TRIM],[65,70,4.6,2.7,ROOF],[70,SPIRE,2.7,0.13,TRIM]])
       material(s[4]) translate([0,0,s[0]]) rotate(22.5)
         cylinder(r1=s[2],r2=s[3],h=s[1]-s[0],$fn=8);
     for (a=[0:45:315]) rotate(a) {
-      for (s=[[8.6,34,47,3.8],[5.55,53,64,2.55]]) {
+      for (s=[[6.65,34,47,3.25],[4.06,53,64,2.15]]) {
         block(-s[3]/2,-s[0]-0.12,s[3],0.32,s[2],"leaded-window",s[1]);
         block(-0.12,-s[0]-0.28,0.24,0.46,s[2],TRIM,s[1]);
       }
       rotate(22.5) {
-        translate([9,0,0]) pin(33,23,1.15);
-        translate([6,0,0]) pin(51,21,0.81);
+        translate([7,0,0]) pin(33,23,0.93);
+        translate([4.4,0,0]) pin(51,21,0.65);
       }
     }
   }
@@ -132,8 +134,11 @@ module courts() {
   // Chambers, cross passages and the two wings facing the bridge and gardens.
   wing(-4,-123,16,76,19.4,25.45);
   block(1,-122,5.5,75,25.5,"lead",23);
-  wing(-4,37,17,41,20,26.5);
-  wing(0.8,-47,6.2,85,23,28);
+  // Shallow lead roof over the Commons, with lower strips to either side.
+  wing(-4,22,16,55,25.25,26);
+  block(-12,22,8,17,21,"lead");
+  block(12,22,4,15,25.8,"lead");
+  wing(0.8,-47,6.2,69,23,28);
   wing(-8.8,81,15,53,18.5,24);
   wing(-4,119,55,8.6,19,23);
   wing(-15,-138,67,8.6,19,23);
@@ -141,7 +146,7 @@ module courts() {
   translate([50,127.6,0]) rotate(180) front(54,10,21);
   translate([-15,-138,0]) front(65,11,21);
   translate([-8.8,134,0]) rotate(-90) front(52,9,21);
-  for (b=[[-9,74,45,11,22,26],[-12,22,29,19,23,28],
+  for (b=[[-9,74,45,11,20.5,22.3],
           [15,28,26,5,24,27],[-8,-47,24,13,19,25],[14,-43,27,5,24,27],
           [11,-11,31,11,23,28],[11,-93,26,11,11.5,13],[18,-93,19,6,24,26],[28,-87,9,49,19.8,21],
           [28,32,9,45,19,21],[26,-38,11,66,8,11],[11,-37,4,65,8,11],
