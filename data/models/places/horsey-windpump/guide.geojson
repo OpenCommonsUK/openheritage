@@ -28,6 +28,23 @@
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
         "view": {"center": [1.63872, 52.74138], "zoom": 18.6, "pitch": 68, "bearing": 200}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "across-the-fields",
+      "geometry": {"type": "Point", "coordinates": [1.6387, 52.7402]},
+      "properties": {
+        "name": "Across the fields",
+        "group": "Viewpoints",
+        "photos": ["commons-143630006"],
+        "description": "The red brick mill stands by itself in the flat fields near Horsey Mere. Its sails once worked a pump that kept the land from flooding.",
+        "how": "The spot is close to where [the mill](commons-143630006) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [1.6387, 52.7402], "to": [1.639, 52.7411]}
+      }
     }
   ]
 }
