@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "royal-artillery-memorial",
+  "geometry": {"type": "Point", "coordinates": [-0.15195265, 51.50256643]},
+  "properties": {
+    "name": "Royal Artillery Memorial",
+    "osm": "w185084284",
+    "listing": ["NHLE 1231613"],
+    "wikidata": "Q7373706",
+    "historic": "memorial",
+    "ele": 14.27,
+    "how": "A neighbour of the arch, drawn simply. Each step of the stone and the slope of the gun are measured by laser. The gun and the figure facing the arch follow [a photograph through the arch](commons-51038734).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Only the side that faces the arch was seen in a photograph, and from far off. The bronze figures on the other sides are a guess in all but their places, and the carved panels are left out"
+      }
+    },
+    "photos": ["commons-51038734"],
+    "view": {"center": [-0.15194, 51.50256], "zoom": 19.5, "pitch": 70, "bearing": 275}
+  },
+  "model": {"file": "royal-artillery-memorial.glb", "turn": 22.09, "holds_ground": true}
+}

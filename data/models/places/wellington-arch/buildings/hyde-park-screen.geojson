@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "hyde-park-screen",
+  "geometry": {"type": "Point", "coordinates": [-0.15230484, 51.50323501]},
+  "properties": {
+    "name": "Hyde Park Screen",
+    "osm": "w185548919",
+    "listing": ["NHLE 1278089"],
+    "architect": "Decimus Burton",
+    "ele": 16.3,
+    "how": "A neighbour of the arch, drawn plainly. Its plan and its main heights are measured by laser. The columns, the three arches and the railings follow photographs of [the south side](commons-172893983) and [the park side](commons-138046199).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The gates are plain bars, and the carved frieze is only hinted at. The eastern gate is hidden by trees in the survey, so it is drawn like the western one"
+      },
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-172893983", "commons-138046199"]
+  },
+  "model": {"file": "hyde-park-screen.scad", "turn": 20.09}
+}
