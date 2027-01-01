@@ -140,6 +140,36 @@
         "label_height": 8,
         "view": {"center": [-6.5564, 57.0517], "zoom": 16.4, "pitch": 68, "bearing": 190}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "coroghon-mor-from-the-cliffs",
+      "geometry": {"type": "Point", "coordinates": [-6.488328, 57.064472]},
+      "properties": {
+        "name": "Coroghon Mòr from the cliffs",
+        "group": "Viewpoints",
+        "photos": ["commons-150114507"],
+        "description": "From the cliffs by Compass Hill you look down on Coroghon Mòr, a stack of rock with the ruin of a small tower on it. Keep back from the edge.",
+        "how": "This is the spot where [Coroghon Mòr from the cliffs](commons-150114507) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-6.488328, 57.064472], "to": [-6.488652, 57.060315], "height": 4}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canna-harbour-from-sanday",
+      "geometry": {"type": "Point", "coordinates": [-6.493499999999999, 57.0525]},
+      "properties": {
+        "name": "Canna harbour from Sanday",
+        "group": "Viewpoints",
+        "description": "From the grass by the shore of Sanday, you look across the harbour to the cliffs of Canna and the big house among its trees. The two islands are joined by a bridge.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-6.493499999999999, 57.0525], "to": [-6.4934, 57.0587], "height": 3}
+      }
     }
   ]
 }
