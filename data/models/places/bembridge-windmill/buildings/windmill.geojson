@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "windmill",
+  "geometry": {"type": "Point", "coordinates": [-1.09571582, 50.68339969]},
+  "properties": {
+    "name": "Bembridge Windmill",
+    "building": "yes",
+    "wikidata": "Q4885081",
+    "ele": 36.55,
+    "how": "The circle fitted to the 2021 laser points narrows from 4 m radius at the foot to about 2.6 m below the cap. The survey shows the bare stocks, as in [this repair view](commons-144927449). The [complete sails](commons-94463597) supply their latticework.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "ea-aerial"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "historic-england-list"],
+        "note": "The sail angle is one possible position. Lattice spacing, the rear of the cap and the openings on the far side are estimates. The [close view](commons-3870655) shows the changing width of the tower. The extent of the cement render on the south side is approximate."
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "man_made": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "start_date": "1700~",
+    "listing": ["NHLE 1034383"],
+    "description": "A wooden cap sits on the tapering stone tower. Turning the cap brought all four sails into the wind.",
+    "group": "Buildings",
+    "view": {"center": [-1.09563653, 50.683533], "zoom": 19.1, "bearing": 20, "pitch": 60},
+    "photos": ["commons-94463597", "commons-3870655", "commons-144927449", "commons-28719617", "commons-28719616", "commons-144928148"],
+    "man_made": "windmill"
+  },
+  "model": {"file": "windmill.scad", "turn": 0}
+}
