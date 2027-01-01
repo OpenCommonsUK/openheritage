@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "building-in-the-tower",
+  "geometry": {"type": "Point", "coordinates": [-2.71716397, 51.8123998]},
+  "properties": {
+    "name": "Building inside the Great Tower",
+    "openmap_local": "os-350656-212883",
+    "building": "yes",
+    "ele": 28.84,
+    "how": "The shape and heights come from the laser survey, and the brown tiles from [a photograph from the air](commons-138456210).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The walls are left plain, because no open photograph shows them"}
+    },
+    "photos": ["commons-138456210"]
+  },
+  "model": {"file": "building-in-the-tower.scad", "turn": 5}
+}
