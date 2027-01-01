@@ -99,6 +99,11 @@ jobs:
         with:
           path: build/tools
           key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - uses: actions/cache/restore@v6 # shapes that publishing has drawn already, so that only what is different is drawn here
+        with:
+          path: build/shapes
+          key: drawn-none # never saved, so it takes the newest that main has
+          restore-keys: drawn-
       - run: pip install -r requirements.txt
       - name: Check the places, and build those that come out different, apart from the ones that their maps are opened with
         env:
@@ -135,6 +140,11 @@ jobs:
         with:
           path: build/tools
           key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - uses: actions/cache/restore@v6 # shapes that publishing has drawn already, so that only what is different is drawn here
+        with:
+          path: build/shapes
+          key: drawn-none # never saved, so it takes the newest that main has
+          restore-keys: drawn-
       - run: pip install -r requirements.txt
       - name: Open them with the files that are public now # the site's code is live before any place is built again
         if: needs.changed.outputs.site # with the same code and the same files, there is nothing new to see

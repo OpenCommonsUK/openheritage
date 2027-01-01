@@ -27,7 +27,7 @@ A map that somebody already has open could still mix the two until they reload i
 | The code in `pipeline/landscape/` | Nothing by itself. See below |
 | Anything else, such as the preview, the check or a schema | Nothing |
 
-Building the models of every place is shared out between up to ten computers, and each builds up to four at once. [pipeline/changed.py](../pipeline/changed.py) decides all of this, and the tests make each kind of change to see that it reaches what it should.
+Building the models of every place is shared out between up to ten computers, and each builds up to four at once. Shapes that OpenSCAD drew in earlier runs are kept in GitHub's cache for a month, each by everything it was drawn from, so only what is different is drawn again. Pull requests use them too, but only `main` can add to them. [pipeline/changed.py](../pipeline/changed.py) decides all of this, and the tests make each kind of change to see that it reaches what it should.
 
 A pull request goes by the same rules. The check only looks at the places that it affects, or at all of them if it changes something they all use. It builds only those whose models would come out different, so a change to a schema or to the check itself builds nothing. If it changes the code that makes landscapes, the check also makes the smallest place's ground and trees from the start, or its photographs if that is the code that changed.
 

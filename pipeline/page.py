@@ -186,10 +186,10 @@ def _event(event):
 
 def _boxes(scene):
     """The lowest and highest corner of each building, with its surveyed shape if it has one."""
-    points, _, _, features = scene.mesh.arrays()
+    points = scene.mesh.arrays()[0]
     boxes = {}
-    for i, name in enumerate(scene.mesh.ids):
-        mine = points[features == i].reshape(-1, 3)
+    for name, triangles in zip(scene.mesh.ids, scene.mesh.by_feature()):
+        mine = points[triangles].reshape(-1, 3)
         if len(mine):
             low, high = (mine.min(0) + [*scene.origin, 0], mine.max(0) + [*scene.origin, 0])
             before = boxes.get(name.split("/")[0], (low, high))

@@ -90,10 +90,14 @@ class Scene:
             mesh.scan(*read_scan(building.shape))
             return
         if building.shape and building.shape.suffix == ".scad":
-            faces = scad.draw(building.shape, self.place.library, building.parts, wanted).faces(self.place.library)
-        else:
-            faces = read_glb(building.shape, self.place.library.materials, building.parts, wanted)
-        for points, material, uv, *curve in faces:  # only a hand-made model can be a curve
+            drawn = scad.draw(building.shape, self.place.library, building.parts, wanted)
+            points, uvs = drawn.points, drawn.uvs(self.place.library)
+            if turned_out:
+                points, uvs = points[:, ::-1], [None if uv is None else uv[::-1] for uv in uvs]
+            mesh.triangles(points, drawn.materials, uvs)
+            return
+        for points, material, uv, *curve in read_glb(building.shape, self.place.library.materials, building.parts, wanted):
+            # only a hand-made model can be a curve
             normals = curve[0] if curve else None
             if turned_out:
                 points, uv = points[::-1], None if uv is None else uv[::-1]

@@ -87,6 +87,24 @@ class Mesh:
             self.materials.append(self.material_index[self.looks.get(material, material)])
             self.features.append(len(self.ids) - 1)
 
+    def triangles(self, points, materials, uvs):
+        """Many triangles at once, each drawn as `face` would draw it. `uvs` has None for those with no texture positions.
+
+        A drawing can have a hundred thousand, and one at a time they take longer than everything else together.
+        """
+        p = np.asarray(points, float).reshape(-1, 3, 3)
+        steps = p - p[:, [2, 0, 1]]
+        keep = np.flatnonzero((np.sqrt((steps * steps).sum(2)) > 1e-5).all(1))
+        p = p[keep]
+        uv = flat_uvs(p)
+        for i, number in enumerate(keep):
+            if uvs[number] is not None:
+                uv[i] = uvs[number]
+        self.points += list((p @ self.turn.T + self.offset).reshape(-1, 3))
+        self.uvs += list(uv.reshape(-1, 2))
+        self.materials += [self.material_index[self.looks.get(materials[i], materials[i])] for i in keep]
+        self.features += [len(self.ids) - 1] * len(keep)
+
     def scan(self, points, uvs, picture):
         """Every triangle of a scan, with the photograph that is wrapped round it."""
         self.points += list((points @ self.turn.T + self.offset).reshape(-1, 3))
@@ -123,10 +141,10 @@ class Mesh:
         a, b = np.asarray(a, float), np.asarray(b, float)
         length = np.hypot(*(b - a))
         along = (b - a) / length
-        out = np.array([along[1], -along[0]])
+        (ax, ay), (east, north) = a.tolist(), along.tolist()
 
-        def at(u, z, proud=0.0):
-            return (*(a + along * u + out * proud), z)
+        def at(u, z, proud=0.0):  # written out, because this runs for every corner of every window
+            return ax + east * u + north * proud, ay + north * u - east * proud, z
 
         outline = [(0, z0), (length, z0), (length, z1), (0, z1)]
         self.sheet([outline] + [o["outline"][::-1] for o in openings], at, material)
@@ -536,6 +554,23 @@ def flat_uv(p):
         angle = atan2(ay, ax)
         round_to_it = (p @ n).mean() * (angle if angle > 0.01 - pi else angle + 2 * pi)  # due west is one angle, not two
     return np.stack([p @ across + round_to_it, p @ up], -1)
+
+
+def flat_uvs(p):
+    """The same as `flat_uv`, for many triangles at once."""
+    after = p[:, [1, 2, 0]]
+    n = np.stack([(p[..., i] * after[..., j] - p[..., j] * after[..., i]).sum(1) for i, j in ((1, 2), (2, 0), (0, 1))], -1)
+    size = np.sqrt((n * n).sum(1))
+    n = np.where(size[:, None] > 0, n / np.where(size > 0, size, 1)[:, None], [0, 0, 1.0])
+    level = np.abs(n[:, 2]) > 0.95
+    across = np.stack([-n[:, 1], n[:, 0], np.zeros(len(n))], -1)
+    across /= np.where(level, 1, np.sqrt((across * across).sum(1)))[:, None]
+    up = np.cross(n, across)
+    angle = np.arctan2(n[:, 1], n[:, 0])
+    angle = np.where(angle > 0.01 - pi, angle, angle + 2 * pi)
+    round_to_it = np.where(np.abs(n[:, 2]) < 0.2, (p * n[:, None]).sum(2).mean(1) * angle, 0.0)
+    upright = np.stack([(p * across[:, None]).sum(2) + round_to_it[:, None], (p * up[:, None]).sum(2)], -1)
+    return np.where(level[:, None, None], p[..., :2], upright)
 
 
 class _Turned:

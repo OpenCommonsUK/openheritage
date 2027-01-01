@@ -8,6 +8,7 @@ from .uses import shared
 from .downloads import MEASURED, SITE, attribution, write_downloads
 from .gltf import PICTURES, kind_of, write_glb
 from .markdown import with_addresses
+from .outline import outlines
 from .page import make_page, write_page
 from .pages import write_pages
 from .place import PLACES, ROOT, Place
@@ -26,6 +27,7 @@ FINE, COARSE = 200, 50  # the same for texture positions, under and over 160
 def build(slug):
     """Write one place's files, and say what was written."""
     place = Place(PLACES / slug)
+    outlines(place)
     scene = Scene(place).everything()
     _check_named(slug, scene)
     folder = BUILD / slug

@@ -61,8 +61,11 @@ class Shapes:
 
     def faces(self, library):
         """Each triangle as (corners, material, texture positions), ready for Mesh.face."""
-        uvs = _stretched(self.points, self.materials, library)
-        return list(zip(self.points, self.materials, uvs))
+        return list(zip(self.points, self.materials, self.uvs(library)))
+
+    def uvs(self, library):
+        """The texture positions of each triangle, or None where the mesh works them out."""
+        return _stretched(self.points, self.materials, library)
 
 
 def draw(path, library, parts=(), wanted=None):
@@ -288,7 +291,11 @@ def _triangles(mesh):
     if len(head) == 1:
         head, lines = [*head, *lines[1].split()], lines[1:]
     corners, faces = int(head[1]), int(head[2])
-    points = np.array([line.split()[:3] for line in lines[1 : corners + 1]], float).reshape(-1, 3)
+    points = np.array(" ".join(lines[1 : corners + 1]).split(), float).reshape(corners, -1 if corners else 3)[:, :3]
+    said = " ".join(lines[corners + 1 : corners + faces + 1]).split()
+    if len(said) == faces * 7 and {*said[::7]} == {"3"}:  # nearly always. All at once is many times faster
+        numbers = np.array(said, int).reshape(-1, 7)
+        return points[numbers[:, 1:4]], numbers[:, 4:]
     triangles, colours = [], []
     for line in lines[corners + 1 : corners + faces + 1]:
         numbers = [int(n) for n in line.split()]

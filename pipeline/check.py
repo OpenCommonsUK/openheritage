@@ -854,8 +854,9 @@ def check_twice(place, building, triangles, report):
         return
     low, high = triangles.min(axis=1), triangles.max(axis=1)
     bounds = boxes(*low.T, *high.T)
+    whole_box = box(*low.min(axis=0), *high.max(axis=0))
     for name, plan in place.plans.items():
-        if not plan.intersects(box(*low.min(axis=0), *high.max(axis=0))):
+        if not plan.intersects(whole_box):
             continue
         above = triangles[intersects(bounds, plan)]
         shared = union_all(polygons(above), grid_size=0.01).intersection(plan).area if len(above) else 0

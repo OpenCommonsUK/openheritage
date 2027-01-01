@@ -75,6 +75,26 @@ def test_a_wall_that_faces_due_west_has_one_pattern():
     assert low == pytest.approx(high, abs=1e-4)
 
 
+def test_many_triangles_at_once_are_drawn_as_one_at_a_time_would_be():
+    points = np.random.default_rng(1).normal(size=(200, 3, 3)) * 20
+    points[:40, :, 2] = 3.0  # level
+    points[40:80, :, :2] = points[40:80, :1, :2] + points[40:80, :, 2:] * [0.3, 0.7]  # upright
+    points[80:90, 2] = points[80:90, 1]  # nothing but a line, which isn't drawn
+    points[90:100, :, 0], points[90:100, 2, 1] = -5.0, 40.0  # due west or due east
+    uvs = [point[:, :2] / 7 if i % 9 == 0 else None for i, point in enumerate(points)]
+    materials = ["slate" if i % 2 else "ashlar" for i in range(len(points))]
+    one, many = (Mesh((100, 200), ["ashlar", "slate"]) for _ in range(2))
+    for mesh in (one, many):
+        mesh.feature("tower")
+        mesh.frame(130, 220, 7, 33)
+    for triangle in zip(points, materials, uvs):
+        one.face(*triangle)
+    many.triangles(points, materials, uvs)
+    for a, b in zip(one.arrays(), many.arrays()):
+        assert a.shape == b.shape
+        np.testing.assert_allclose(a, b, atol=1e-9)
+
+
 def test_a_plain_house_has_the_same_size_and_windows_in_far_fewer_triangles():
     house = {"shape": "house", **BLOCK, "ridge": "x", "windows": "brick"}
     (full, *_), (few, _, materials, _) = (_drawn(house, plain).arrays() for plain in (False, True))
