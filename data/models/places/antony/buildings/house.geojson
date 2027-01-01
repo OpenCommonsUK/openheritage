@@ -9,8 +9,8 @@
     "building": "yes",
     "ele": 29.65,
     "group": "Buildings",
-    "description": "A colonnaded porch shelters the front door. On the garden side a flight of steps leads up to a much smaller canopy.",
-    "how": "The outline and ridge follow the Environment Agency’s one-metre survey. The windows are spaced by eye from [the entrance](commons-54857826) and [the garden front](commons-4441257).",
+    "description": "A carriage drive passes under the front porch. The steps to the front door are inside it. On the garden side the steps lead up to a smaller canopy.",
+    "how": "The outline and ridge follow the Environment Agency’s one-metre survey. The windows are spaced by eye from [the entrance](commons-54857826) and [the garden front](commons-4441257). The [front view](commons-148090688) shows steps between stone bases. The [side view](commons-117444016) shows the drive running through the porch.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {
@@ -26,11 +26,11 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The entrance and garden photographs show the nine bays, pediments and attic windows. The ends, rear row of stacks, portico depth, window divisions and steps are approximate."
+        "note": "The front steps rise behind the carriage drive. Six risers and their depth are estimates. The ends, rear stacks, portico depth and window divisions are approximate."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
-    "photos": ["commons-54857826", "commons-4441257", "commons-43856121"],
+    "photos": ["commons-54857826", "commons-4441257", "commons-43856121", "commons-148090688", "commons-117444016"],
     "view": {"center": [-4.22727416, 50.38526307], "zoom": 19.5, "pitch": 68, "bearing": -43}
   },
   "model": {"file": "house.glb", "turn": 45}
