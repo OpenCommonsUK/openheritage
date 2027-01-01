@@ -423,3 +423,11 @@ function show(place) {
   remember(place.id);
   popup.on('close', () => remember());
 }
+// For the Escape key. Returns whether there was one to close.
+export function closePopup() {
+  if (!popup?.isOpen()) return false;
+  const inside = popup.getElement().contains(document.activeElement);
+  popup.remove();
+  if (inside) map.getCanvas().focus({ focusVisible: false }); // so that the keyboard goes on from the map
+  return true;
+}
