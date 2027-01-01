@@ -14,6 +14,6 @@
   "materials": {"walls": "stone", "roof": "roof_tiles"},
   "view": {"center": [-3.00577644, 51.24842553], "zoom": 18, "bearing": 63, "pitch": 51},
   "laser": {"survey": 2022, "fine": 2023, "flights": [2021]},
-  "guide": ["low-light"],
+  "guide": ["low-light", "from-the-beach", "from-the-dunes"],
   "sea": 3.1
 }
