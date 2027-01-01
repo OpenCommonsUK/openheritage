@@ -14,5 +14,5 @@
   "materials": {"walls": "stone", "roof": "slate"},
   "view": {"center": [-0.14237734, 51.5011123], "zoom": 17.12, "pitch": 55, "bearing": -112},
   "laser": {"survey": 2022, "fine": 2012, "flights": [2020, 2018]},
-  "guide": ["palace", "victoria-memorial"]
+  "guide": ["palace", "victoria-memorial", "from-the-victoria-memorial", "across-the-flower-beds"]
 }
