@@ -16,8 +16,8 @@
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "To about 10 cm at the front. The back wing is by eye"},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "No photograph shows the north end, so its walls are left plain"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "To about 10 cm at the front. The back wing is by eye"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "No photograph shows the north end, so its walls are left plain"},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
     },

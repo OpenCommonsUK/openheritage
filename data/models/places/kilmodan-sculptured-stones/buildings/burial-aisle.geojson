@@ -23,7 +23,7 @@
         "note": "The thickness of the walls is from the photographs and the recorded size of the room"
       },
       "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "To about 10 cm"},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back and the north side are guesses"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back and the north side are guesses"},
       "start_date": {"basis": "recorded", "sources": ["hes-kilmodan-statement"], "note": "Built in the 18th century, before the church of 1783"},
       "description": {"basis": "recorded", "sources": ["hes-kilmodan-stones", "hes-kilmodan-statement"]}
     },

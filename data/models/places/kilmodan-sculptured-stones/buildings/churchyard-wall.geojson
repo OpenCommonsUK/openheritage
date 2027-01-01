@@ -12,7 +12,7 @@
     "evidence": {
       "position": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The wall is by eye"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The wall is by eye"},
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
