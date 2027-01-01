@@ -49,6 +49,12 @@ These are in [guide.geojson](guide.geojson).
 - Orangery border (`orangery-border`)
 - Kew Green (`kew-green`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- Across the lawn (`across-the-lawn`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.
