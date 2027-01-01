@@ -41,4 +41,11 @@ These are in [guide.geojson](guide.geojson).
 - The thorn at St John's (`glastonbury-thorn`)
 - Gog and Magog (`gog-and-magog`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The town and the Levels (`the-town-and-the-levels`)
+- North from the tower (`north-from-the-tower`)
+
 Another 2665 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
