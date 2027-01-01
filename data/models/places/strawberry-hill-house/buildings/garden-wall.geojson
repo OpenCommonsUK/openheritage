@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-wall",
+  "geometry": {"type": "Point", "coordinates": [-0.33469835, 51.43834355]},
+  "properties": {
+    "name": "Gateway and garden wall",
+    "group": "Buildings",
+    "osm": "w963229395",
+    "barrier": "wall",
+    "description": "The way in from the road is through this little gateway, with a turret on each side and a stepped top. The curved wall on both sides has battlements, carved panels and low arches at its foot. In the court behind is an open stone screen like a piece of cloister. Lady Waldegrave had the road moved back in the 19th century to make the curving drive outside.",
+    "how": "The line is from [OpenStreetMap](openstreetmap) and agrees with the [laser survey](environment-agency-lidar). Sizes are from photographs of [the gateway](commons-166702255), [the west end of the wall](commons-133844988) and [the screen in the court](commons-143536205). The number of arches on each side is a guess, and so is the wall under the big tree.",
+    "photos": ["commons-166702255", "commons-133844994", "commons-143536205", "commons-133845493", "commons-133845022", "commons-164848167"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The number of arches in the wall on each side. The rest is from photographs."},
+      "description": {"basis": "recorded", "sources": ["wikipedia"], "note": "What it looks like is from photographs."}
+    },
+    "view": {"center": [-0.3346843, 51.4383243], "zoom": 20.3, "pitch": 66, "bearing": 205},
+    "ele": 9.75
+  },
+  "model": {
+    "file": "garden-wall.scad",
+    "turn": 13.5,
+    "parts": [
+      {"id": "wall", "name": "Curved wall"},
+      {"id": "gateway", "name": "Gateway"},
+      {"id": "court-screen", "name": "Screen across the court"},
+      {"id": "fence", "name": "Garden fence"},
+      {"id": "lamps", "name": "Lamp standards"}
+    ]
+  }
+}

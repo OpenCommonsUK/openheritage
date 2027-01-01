@@ -1,0 +1,108 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "house",
+  "geometry": {"type": "Point", "coordinates": [-0.33476034, 51.43820365]},
+  "properties": {
+    "name": "Strawberry Hill House",
+    "group": "Buildings",
+    "osm": "w207444024",
+    "listing": ["NHLE 1261987"],
+    "wikidata": "Q7622436",
+    "building": "detached",
+    "historic": "house",
+    "start_date": "1749/1776",
+    "description": "Horace Walpole bought a small, plain house here and spent the next 27 years turning it into a \"little Gothic castle\" for his collection. He and two friends, John Chute and Richard Bentley, called themselves the Committee of Taste. They gave it battlements, pinnacles and pointed windows, then a cloister with a gallery over it, a Round Tower and a slim turret with a pointed roof. In the 19th century Lady Waldegrave made the Round Tower taller and added the patterned chimneys. Walpole said that the house gave him the idea for *The Castle of Otranto*, the first Gothic novel.",
+    "how": "The plan is from [OpenStreetMap](openstreetmap) and the heights are from the [laser survey](environment-agency-lidar). Every window, band and pinnacle on the garden sides was placed from photographs of [the south and east fronts](commons-121853641), [the south front](commons-51689227) and [the south-east corner](commons-144561788), after working out where each photographer stood. The road side is from [a view of its blocks over the garden wall](commons-133844988).",
+    "photos": [
+      "commons-121853641",
+      "commons-51689227",
+      "commons-144561788",
+      "commons-166704957",
+      "commons-133844988",
+      "commons-19592352",
+      "commons-51689234",
+      "commons-35818644",
+      "commons-133831525"
+    ],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The tops of the thinnest chimneys are from photographs, because the laser missed them. The west sides of the towers and the ground floor behind the garden wall can't be seen in open photographs, and are plain or guessed. Carving is simplified."
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "rchme-strawberry-hill"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "victorian-web"]}
+    },
+    "view": {"center": [-0.3347231, 51.4381811], "zoom": 19.2, "pitch": 66, "bearing": -52},
+    "ele": 9.8
+  },
+  "model": {
+    "file": "house.scad",
+    "turn": 13.5,
+    "parts": [
+      {
+        "id": "villa",
+        "name": "South front",
+        "start_date": "1753",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["rchme-strawberry-hill"]}}
+      },
+      {
+        "id": "east-front",
+        "name": "East front",
+        "start_date": "1755/1756",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["rchme-strawberry-hill"]}}
+      },
+      {
+        "id": "library",
+        "name": "Library block",
+        "start_date": "1753/1754",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["rchme-strawberry-hill"]}}
+      },
+      {
+        "id": "hall",
+        "name": "Hall",
+        "start_date": "1753/1754",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["rchme-strawberry-hill"]}}
+      },
+      {
+        "id": "north-block",
+        "name": "Holbein Chamber block",
+        "start_date": "1758/1759",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["rchme-strawberry-hill"]}}
+      },
+      {
+        "id": "north-west-block",
+        "name": "North-west block",
+        "evidence": {"details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The west side and the window under the bow are guesses."}}
+      },
+      {
+        "id": "gallery",
+        "name": "Gallery and Great Cloister",
+        "start_date": "1760/1763",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["rchme-strawberry-hill"]}}
+      },
+      {
+        "id": "round-tower",
+        "name": "Round Tower",
+        "start_date": "1761/1771",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["rchme-strawberry-hill"]}}
+      },
+      {
+        "id": "beauclerk-tower",
+        "name": "Beauclerk Tower",
+        "start_date": "1776",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["wikipedia"]}}
+      },
+      {
+        "id": "link",
+        "name": "Link to the Waldegrave Wing",
+        "evidence": {"details": {"basis": "guess", "note": "The west side can't be seen in any open photograph, so it is plain."}}
+      },
+      {"id": "iron-stair", "name": "Iron stair"}
+    ]
+  }
+}

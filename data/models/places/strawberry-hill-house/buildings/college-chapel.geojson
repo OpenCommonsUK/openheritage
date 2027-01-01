@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "college-chapel",
+  "geometry": {"type": "Point", "coordinates": [-0.3350551, 51.4365418]},
+  "properties": {
+    "name": "St Mary's College Chapel",
+    "group": "Buildings",
+    "osm": "w1336564140;w963229377;w963229378;w963229379",
+    "listing": ["NHLE 1414413"],
+    "building": "chapel",
+    "start_date": "196X",
+    "ele": 10.4,
+    "description": "The college's tall brick chapel stands at the far end of the lawn from Walpole's white house. It dates from the 1960s, was the last work of the architect Sir Albert Richardson, and is a listed building.",
+    "how": "The plan is from [OpenStreetMap](openstreetmap) and the heights are from the [laser survey](environment-agency-lidar). Its windows and piers follow [a photograph from the lawn](commons-133831484), which shows the north and east sides. The other two are a guess.",
+    "photos": ["commons-133831484"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The south and west sides, and the number of windows."},
+      "start_date": {"basis": "recorded", "sources": ["taking-stock"]},
+      "description": {"basis": "recorded", "sources": ["taking-stock", "historic-england-list"]}
+    }
+  },
+  "model": {"file": "college-chapel.scad", "turn": 9.5}
+}
