@@ -31,6 +31,8 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Look at photographs of every wall in `barriers.geojson` whose height is `assumed`.** The survey found nothing there, so it may not be a wall. At Tintern Abbey two of them hid the foot of the church, and were railings and a light wire fence. A building file with the same `osm` id takes the place of the wall.
 - **Low earthworks need a surface of their own.** Banks 20 cm high vanish in the ground's 2 metre steps. The turf over the chapel at Hilton of Cadboll is a `.glb` in `short-grass` made from the laser points, with `lies_on_ground` so that the ground doesn't come through.
 - **Look at an older flight before you draw something tall that no photograph shows.** The flight of 2023 has something 24 metres high among the college roofs at Strawberry Hill. Those of 2018 and 2021 have nothing there, so it was a crane or the like.
+- **Draw a formal garden in the axes of its house.** At Ham House the laser points, the photograph from straight above and OpenStreetMap were all turned until the house stood square. Its parterre, lawns, clipped drums and hedges then had round numbers, and one `turn` served every file.
+- **Look at the laser points between 0.9 and 1.8 metres above the ground round them.** They showed every clipped hedge of the Wilderness at Ham House under its trees, where `compare` saw only leaves, and four huts as well. OpenStreetMap had the same hedges 2 to 5 metres away.
 - **`start` sets a `turn`. Set it to 0 if you type positions straight from the grid.** The piers of St Michael's Mount stood 71 degrees out, which the preview can't show. `compare` and one picture from straight above do.
 
 ## Photographs and colours
@@ -114,6 +116,7 @@ Give a reader only pictures that were made after your last change. After about t
 
 - **If Chromium opens a preview but never saves the picture, try Chrome Headless Shell.** At Bodiam Castle, Chromium timed out after three minutes. Setting `CHROME` to the path of `chrome-headless-shell` made the same preview in seconds.
 - **`landscape` can stop at `country` on a computer with 8 GB of memory.** It reads 200 satellite squares at once. Calling the same functions in `country.py` for a dozen squares at a time, and painting in a process of its own, gave the picture with less than that.
+- **If a shape "uses color()" and you never wrote it, look for `material()` inside a `hull()` or a `slab()`.** Both make a new shape and lose what it was made of. Put `material()` round them instead.
 - **"No satellite picture covers the whole place" can mean that none could be downloaded.** At Coombe Conduit, `basic` ran behind a proxy with a certificate of its own, which rasterio doesn't know, so every picture failed in silence. Setting `GDAL_CURL_CA_BUNDLE` to the proxy's certificate file put it right.
 - **Don't give a passage a file of its own if all of it is underground.** `screenshots` stops with "The shape is empty". At Coombe Conduit it became a part of the building that it starts from, with an entry in `guide.geojson` for its words.
 - **Name the place when you run `build`.** Without one, it builds them all.
