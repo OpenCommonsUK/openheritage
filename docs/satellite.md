@@ -8,7 +8,7 @@ A pixel is 10 m across. That shows fields, woods, water, moors and beaches, and 
 
 Every place on our list has a picture with the four seasons side by side, 4 km across, north up, with the place in the ring and the day that each was taken:
 
-`https://files.openheritage.uk/sources/sentinel-2/place/<slug>.jpg`, such as [Clumber Park's](https://files.openheritage.uk/sources/sentinel-2/place/clumber-park.jpg)
+`https://files.openheritage.uk/place/<slug>/satellite.jpg`, such as [Clumber Park's](https://files.openheritage.uk/place/clumber-park/satellite.jpg)
 
 Look at it before you draw, and see:
 

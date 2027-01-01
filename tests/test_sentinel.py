@@ -1,5 +1,7 @@
 """Our own copy of the satellite pictures: which day each part of a square comes from, and what is kept."""
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 import rasterio
@@ -107,3 +109,8 @@ def test_every_part_of_a_square_has_a_few_days_to_choose_from():
     taken = sentinel.enough(scenes)
     assert [name.split()[0] for name in taken] == ["side"] * sentinel.A_YEAR + ["whole"] * sentinel.A_YEAR
     assert sentinel.enough([]) == []
+
+
+def test_a_places_picture_goes_with_its_other_files():
+    assert sentinel._address(Path("place/clumber-park/satellite.jpg")) == "place/clumber-park/satellite.jpg"
+    assert sentinel._address(Path("summer-30UXC.tif")) == "sources/sentinel-2/summer-30UXC.tif"

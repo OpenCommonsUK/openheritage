@@ -155,7 +155,7 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 We keep a copy of what the Sentinel-2 satellites saw of the whole United Kingdom, the Isle of Man and the Channel Islands, in spring, summer, autumn and winter, in `sources/sentinel-2/` on files.openheritage.uk. It is for whoever draws a place, and for anyone else. The [Sentinel-2 workflow](../../../actions/workflows/sentinel-2.yml) makes it with [pipeline/landscape/sentinel.py](../pipeline/landscape/sentinel.py), in 63 squares of about 100 km. Run it about once a year, or with the names of some squares to make only those again. All four seasons take about 95 GB.
 
 - **Each square** begins with the clearest recent picture, and what is under cloud there comes from other clear days. In spring and summer it takes green days before dry ones.
-- **`finish`** comes last. It makes `summer.vrt` and the others, which open the whole country as one picture, `index.json`, which lists the squares and the days they are from, and `place/<slug>.jpg`, a picture of each place in the four seasons. Run the workflow after adding places to get theirs.
+- **`finish`** comes last. It makes `summer.vrt` and the others, which open the whole country as one picture, `index.json`, which lists the squares and the days they are from, and a picture of each place in the four seasons, which goes with the place's other files as `place/<slug>/satellite.jpg`. Run the workflow after adding places to get theirs.
 - **The map isn't made from it.** A place's ground comes from the four pictures that its `sentinel` names, downloaded from where they are published.
 
 ### Laser surveys
