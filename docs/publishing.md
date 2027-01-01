@@ -50,7 +50,7 @@ If a run says that a place was sent but visitors don't get it, the files are on 
 `openheritage.uk/place/<slug>/history` lists every change to a place's model, and the same address with `.json` after it has the data. Nobody keeps it by hand. Each time a place is published, [pipeline/history.py](../pipeline/history.py) looks in git for what was merged since the last time and adds it:
 
 - **A pull request that changed the place's files** says what is under "For its history page" in it, or its title if that is empty. If it says "Nothing.", or "Nothing that a visitor can see is different.", it is left out. Its screenshots are copied to `place/<slug>/history/`, because GitHub doesn't promise to keep them. Without any, the picture for the front page is used, if the same pull request made a new one.
-- **What it was made with** is under "Built using" in the same pull request: the agent, each model with its version, and the [number of tokens](../AGENTS.md#open-the-pull-request), or "By hand". Without any, the page says nothing about it. Only plain names of up to 60 letters are taken, and no more than five models. An agent that people call by several names, such as Codex and OpenAI Codex, gets one from `SAME_AGENT` in [pipeline/history.py](../pipeline/history.py), and words that don't say which it was, such as "An AI agent", are left out.
+- **What it was made with** is under "Built using" in the same pull request: the agent, each model with its version, under the agent that ran it, and the [number of tokens](../AGENTS.md#open-the-pull-request), or "By hand". Without any, the page says nothing about it. Only plain names of up to 60 letters are taken, and no more than five models. An agent that people call by several names, such as Codex and OpenAI Codex, gets one from `SAME_AGENT` in [pipeline/history.py](../pipeline/history.py), and words that don't say which it was, such as "An AI agent", are left out.
 - **A change to something shared**, such as a material, is only listed if the models, or the ground and trees, came out different.
 
 What an entry says is kept from then on, so editing a merged pull request changes nothing. To correct one or leave it out, add it to [data/history.json](../data/history.json) under the place, by its id in `history.json`, such as `pull-88`. `title` and `built_using` say something else instead, and `hidden` leaves it out. Leave out what nobody could see on the map.
@@ -111,7 +111,7 @@ To replace one, somebody has to delete it from the bucket first.
 
 - **A place** counts for whoever sent the pull request that added its `place.json`.
 - **A change** is any pull request that was merged into `main`, also one that is only about the site. Commits without one don't count.
-- **The models, the agents and the tokens** are what the pull requests say under "Built using", as for [the history of a place](#the-history-of-each-place), or what `data/history.json` says instead. Those that say nothing aren't guessed at, so both pages say how many changes a number is from if it isn't from all of them. For pull requests from before they began to say it, `people` in `data/history.json` can have one total for somebody. It is used in place of what those pull requests say about tokens. Someone's most used model is the one in most of their changes. `openheritage.uk/contributors/agents` is made from the same file.
+- **The models, the agents and the tokens** are what the pull requests say under "Built using", as for [the history of a place](#the-history-of-each-place), or what `data/history.json` says instead. Those that say nothing aren't guessed at, so both pages say how many changes a number is from if it isn't from all of them. For pull requests from before they began to say it, `people` in `data/history.json` can have one total for somebody. It is used in place of what those pull requests say about tokens. A change that two agents made counts for both, each with its own models, and its tokens are only in the person's total. Someone's most used model is the one in most of their changes. `openheritage.uk/contributors/agents` is made from the same file.
 - **Bots** are left out, and so are the accounts in `AGENTS`, which GitHub counts as people.
 
 It uses only names and pictures that GitHub shows everyone. The pictures are copied to `contributor/` on files.openheritage.uk, so that GitHub isn't told who looks at the page.
@@ -125,6 +125,8 @@ Whoever makes a place, maintainers too, opens one issue for it with [the form](.
 - **Merging** a pull request that says `Closes #` and the issue's number closes it.
 
 `python3 -m pipeline making` prints what it would do and changes nothing.
+
+When a place is on the map, what is left to put right goes in one issue called "Kinwarton Dovecote: what still looks wrong". Give it the labels [`improve model`](../../../issues?q=is%3Aopen+label%3A%22improve+model%22), `model` and `good first issue` by hand. `model` is also on the places that are still being made, so `improve model` is what tells the two apart. A fault in code or materials that every place shares gets an issue of its own, with `shared code` instead of `improve model` and `good first issue`.
 
 ## Undo a change
 
