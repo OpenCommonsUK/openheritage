@@ -14,6 +14,6 @@
     "autumn": "S2B_30UXC_20221018_0_L2A",
     "winter": "S2C_30UXC_20260214_0_L2A"
   },
-  "guide": ["tower", "bridge", "moat", "church"],
+  "guide": ["tower", "bridge", "moat", "church", "from-the-tower-garden"],
   "no_tree": [[-1.095466, 51.823286], [-1.095434, 51.823457]]
 }
