@@ -6,6 +6,7 @@
   "properties": {
     "name": "Waterloo Vase",
     "group": "Landscape",
+    "osm": "w542451753",
     "listing": ["NHLE 1239244"],
     "man_made": "monument",
     "artist_name": "Richard Westmacott",

@@ -16,7 +16,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Summer House | [garden-summer-house](buildings/garden-summer-house.geojson) | [w1173202018](https://www.openstreetmap.org/way/1173202018), [NHLE 1239210](https://historicengland.org.uk/listing/the-list/list-entry/1239210) |
 | Sundial | [garden-sundial](buildings/garden-sundial.geojson) |  |
 | Victoria Memorial | [victoria-memorial](buildings/victoria-memorial.geojson) | [w374945234](https://www.openstreetmap.org/way/374945234), [w374945233](https://www.openstreetmap.org/way/374945233), [w374945230](https://www.openstreetmap.org/way/374945230), [w374945229](https://www.openstreetmap.org/way/374945229), [w374945232](https://www.openstreetmap.org/way/374945232), [w374945231](https://www.openstreetmap.org/way/374945231), [w554703202](https://www.openstreetmap.org/way/554703202), [w554703203](https://www.openstreetmap.org/way/554703203), [w554703204](https://www.openstreetmap.org/way/554703204), [w554703205](https://www.openstreetmap.org/way/554703205), [NHLE 1273864](https://historicengland.org.uk/listing/the-list/list-entry/1273864), [Q1333411](https://www.wikidata.org/wiki/Q1333411) |
-| Waterloo Vase | [waterloo-vase](buildings/waterloo-vase.geojson) | [NHLE 1239244](https://historicengland.org.uk/listing/the-list/list-entry/1239244) |
+| Waterloo Vase | [waterloo-vase](buildings/waterloo-vase.geojson) | [w542451753](https://www.openstreetmap.org/way/542451753), [NHLE 1239244](https://historicengland.org.uk/listing/the-list/list-entry/1239244) |
 | Winged Victory | [victoria-memorial-gold](buildings/victoria-memorial-gold.geojson) | [NHLE 1273864](https://historicengland.org.uk/listing/the-list/list-entry/1273864) |
 
 ## Gardens and landscape
