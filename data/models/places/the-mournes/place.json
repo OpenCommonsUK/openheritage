@@ -6,7 +6,7 @@
   "core": [738200, 826600, 739200, 827600],
   "view": {"center": [-5.915, 54.188], "zoom": 12.6, "pitch": 62, "bearing": 215},
   "sentinel": {
-    "spring": "S2B_29UPA_20260429_0_L2A",
+    "spring": "S2C_29UPA_20250516_0_L2A",
     "summer": "S2B_29UPA_20260708_0_L2A",
     "autumn": "S2B_29UPA_20240906_0_L2A",
     "winter": "S2B_29UPA_20260228_0_L2A"

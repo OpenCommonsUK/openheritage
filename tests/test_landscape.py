@@ -280,6 +280,46 @@ def test_a_tree_on_openstreetmap_gets_the_plant_of_its_species():
                                         "lombardy-poplar", "poplar", "holm-oak", "broadleaf"]  # fmt: skip
 
 
+def test_a_listed_tree_gets_its_plant_and_two_never_share_one():
+    pytest.importorskip("scipy")
+    from scipy.spatial import cKDTree
+
+    from pipeline.geo import grid_of
+    from pipeline.landscape.trees import _listed
+
+    grid = grid_of("England")
+    plants = Place(PLACES / "clumber-park").library.plants
+    names = list(plants)
+    spots = [[515000.0, 168000.0], [515020.0, 168000.0], [515040.0, 168000.0], [515060.0, 168000.0]]
+    # The first two are both nearest to the first trunk, nothing in the library looks like the third, and the last is too far away.
+    written = [("Quercus robur", 1.0), ("Tilia europaea", 2.0), ("Ginkgo biloba", 20.0), ("Cedrus atlantica", 41.0)]
+    written.append(("Fagus sylvatica", 67.0))
+    places = grid.to_lonlat([[515000.0 + across, 168000.0] for _, across in written])
+    listed = [{"species": name, "longitude": str(at[0]), "latitude": str(at[1])} for (name, _), at in zip(written, places)]
+    kind, known = np.full(4, names.index("conifer")), np.full(4, 2)
+    found = _listed(listed, plants, {name: i for i, name in enumerate(names)}, grid, cKDTree(spots), kind, known)
+    assert [names[i] for i in kind] == ["oak", "conifer", "cedar", "conifer"]
+    assert known.tolist() == [0, 2, 0, 2] and found == 2
+
+
+def test_a_tree_with_a_recorded_kind_is_told_from_one_that_is_only_broadleaved():
+    from pipeline.landscape.trees import GUESSED, RECORDED, UNKNOWN, _named
+
+    number = {"broadleaf": 0, "conifer": 1, "oak": 2}
+    kind, known = np.array([2, 0, 1, 2, 0]), np.array([RECORDED, RECORDED, RECORDED, GUESSED, UNKNOWN])
+    assert _named(kind, known, number).tolist() == [True, False, False, False, False]
+
+
+def test_names_that_are_not_written_as_ours_are_known():
+    from pipeline.landscape.trees import _latin, _plant_of
+
+    latin = _latin(Place(PLACES / "clumber-park").library.plants)
+    written = ["Betula pendula", "Cedrus libani", "Pinus nigra", "Fraxinus excelsior 'Jaspidea'", "Betula jacquemontii",
+               "Fraxinus", "Fraxinus ornus", "Prunus"]  # fmt: skip
+    assert [_plant_of(name, latin) for name in written] == [
+        "silver-birch", "cedar", "corsican-pine", "ash", "himalayan-birch", "ash", None, None]  # fmt: skip
+
+
 def test_every_plant_has_a_form_that_the_landscape_knows():
     features = pytest.importorskip("pipeline.landscape.features")
     assert {plant["form"] for plant in Place(PLACES / "clumber-park").library.plants.values()} <= set(features.FORMS)

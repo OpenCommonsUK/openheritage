@@ -10,12 +10,13 @@ Read [Work with the person who sent you](#work-with-the-person-who-sent-you) and
 | --- | --- |
 | Help with a first contribution, or find something to do | [Find something to do](#find-something-to-do) |
 | Improve a place or a building that is drawn already | [Set up](#set-up), then [Improve something that is drawn](#improve-something-that-is-drawn) |
-| Add a whole place | [Before you start](#before-you-start) and [Set up](#set-up), then follow [docs/recipe.md](docs/recipe.md) from step 1 |
+| Make a 3D model of a place that has none, or add a whole place | [Before you start](#before-you-start) and [Set up](#set-up), then follow [docs/recipe.md](docs/recipe.md) from step 1 |
 | Correct a fact, a name or a position | [Set up](#set-up), then [Correct a fact](#correct-a-fact) |
 | Add one building to a place | [Set up](#set-up), then [Add or improve a building](#add-or-improve-a-building) |
 | Carry on with work that was begun | Your notes in `build/notes.md`, `git status` and `git log`, then the part that you had reached |
 | Answer the comments on a pull request | [After you send it](#after-you-send-it) |
 | Find laser surveys, or see whether one covers a place | [docs/laser-surveys.md](docs/laser-surveys.md), for all of the UK, with licences and gaps |
+| Get the laser survey of a place in England | [docs/laser-surveys.md](docs/laser-surveys.md#take-ours-first), already cut out around each one |
 | See a place in England from straight above | [docs/aerial-photos.md](docs/aerial-photos.md), photographs that you may trace |
 | See the woods, fields and water round a place in each season | [docs/satellite.md](docs/satellite.md), satellite pictures of the whole country, with one ready for each place |
 | Find out why something looks wrong or takes so long | [docs/lessons.md](docs/lessons.md), what others learnt the hard way |
@@ -82,7 +83,7 @@ Download the repository first, with the `git clone` in [Set up](#set-up). Nobody
 
 This is for a whole place.
 
-1. **Settle which place it is.** Its line has to be in `data/places.geojson`. If you were given a name that fits several, or none, ask. If you were asked to choose, take a small one with one thing to draw, such as a dovecote, a chapel or a cross that stands outdoors. Leave out anything that is kept inside a museum or a church.
+1. **Settle which place it is.** Its line has to be in `data/places.geojson`. If you were given its page on openheritage.uk, its id is the end of that address. If you were given a name that fits several, or none, ask. If you were asked to choose, take a small one with one thing to draw, such as a dovecote, a chapel or a cross that stands outdoors. Leave out anything that is kept inside a museum or a church.
 2. **See that nobody has it already.** It is taken if `data/models/places/` has a folder for it, or if an open issue or pull request names it. Look for its name as well as its slug:
 
    ```sh

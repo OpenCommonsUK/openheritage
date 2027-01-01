@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "paths",
+  "geometry": {"type": "Point", "coordinates": [-2.78130853, 56.68933789]},
+  "properties": {
+    "name": "Path and gravel by the church",
+    "ele": 130,
+    "how": "The path from the gate, and the gravel, are placed by eye from photographs of [the church](commons-169473278) and [the slab](commons-141472320). Their height follows the laser survey.",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The edges are to within about a metre"},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-169473278", "commons-130338618"]
+  },
+  "model": {"file": "paths.glb", "turn": 0, "lies_on_ground": true}
+}

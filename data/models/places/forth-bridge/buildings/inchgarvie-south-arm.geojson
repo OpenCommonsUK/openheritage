@@ -1,0 +1,48 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "inchgarvie-south-arm",
+  "geometry": {"type": "Point", "coordinates": [-3.38883277, 56.0009755]},
+  "properties": {
+    "name": "Inchgarvie cantilever, south arm",
+    "group": "Buildings",
+    "building": "bridge",
+    "start_date": "1882/1890",
+    "architect": "John Fowler and Benjamin Baker",
+    "description": "This arm projects south from the Inchgarvie tower and carries the railway towards South Queensferry.",
+    "how": "The bridge axis and middle tower follow OpenStreetMap. [Westhofen’s account and drawings](westhofen-1890) give the tower spacing, the six bays in each arm, twelve pairs of lower diagonals and the taper from round tubes to square ends. Figures 119 and 120 show the internal viaduct. Figure 136 shows the suspended girders. The [side elevation](commons-99598059) and [view underneath](commons-117927326) help place the vertical ties and wind bracing. The [girder detail](commons-73125893) shows the lattice. The 2021 Scottish laser survey gives the track level and helps locate the bay junctions. Plate III, figures 11–17, shows how the track supports change from bay to bay. The two arms share an estimated average height. Figures 119 and 120 show the side and transverse frames of the internal viaduct. Each side of the arm stands on its own granite pier. The track is drawn with the left truss looking out from the tower, and the transverse strut bracing with the right.",
+    "photos": [
+      "commons-72914249",
+      "commons-119477176",
+      "commons-119477273",
+      "commons-38450687",
+      "commons-117927326",
+      "commons-73125893",
+      "commons-136679682",
+      "commons-185380857",
+      "commons-151811842",
+      "commons-73125891",
+      "commons-99598059"
+    ],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap", "scottish-lidar", "westhofen-1890"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap", "westhofen-1890"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["scottish-lidar", "westhofen-1890"],
+        "note": "The rail level of 50.4 m in the survey and the published height of 157 ft above high water give an approximate datum for the pier caps and 151 ft navigation clearance. The towers are 330 ft between member centres. The survey shows higher local peaks on the Fife tower."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "westhofen-1890"],
+        "note": "The 1890 dimensions describe the main steelwork. Intermediate levels, bay spacing, lattice pitch and smaller member sizes are estimates. The model simplifies the change to a square section in bay five and omits the maintenance buildings, rivets and smaller connections. The gusset shapes and lacing of the box girders are estimated from photographs."
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-3.387268, 56.001011], "zoom": 16.5, "pitch": 76, "bearing": 32},
+    "ele": 0.0
+  },
+  "model": {"file": "forth-bridge.scad", "turn": 283.895}
+}

@@ -10,11 +10,13 @@ const OFFERED = 10; // places to choose from, when several fit
 
 // What to paste into an agent. Every agent gets the same.
 export const prompt = (place) => {
+  const page = place && `${SITE}/place/${place.id}`;
+  const within = place?.model_in ? `, drawn as ${place.model_in.thing} in ${place.model_in.place}` : '';
   const task = !place
     ? 'Help me to make my first contribution to OpenHeritage.'
     : place.modelled
-      ? `Help me to improve the 3D model of ${place.name} ${place.model_in ? `(${place.model_in.thing} in ${place.model_in.place})` : `(${place.id})`} in OpenHeritage.`
-      : `Help me to add ${place.name} (${place.id}) to OpenHeritage.`;
+      ? `Help me to improve the 3D model of ${place.name} (${page}${within}) in OpenHeritage.`
+      : `Help me to make a 3D model of ${place.name} (${page}) for OpenHeritage.`;
   return `${task} Follow the guide at ${GUIDE}`;
 };
 
@@ -50,7 +52,7 @@ export function contribute(all, bar, url) {
 <li>
 <h3>Choose a place</h3>
 <p>Pick one that you know, and a small one if it's your first. No idea? Skip this, and your agent will suggest something, or see <a href="#issues">what needs doing</a>.</p>
-<form action="/contribute" class="search" role="search">
+<form action="/contribute" class="search" role="search" aria-label="Choose a place">
   <input type="search" name="place" value="${escaped(place?.name || asked)}" placeholder="Which place?" aria-label="Which place?" autocomplete="off" />
   <button type="submit">Choose</button>
 </form>

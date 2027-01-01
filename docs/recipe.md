@@ -38,18 +38,17 @@ An agent reads its whole conversation again at every step, so one long conversat
 3. **List the faults**, once, without correcting any. This is the pass that is worth a stronger model. `views` makes its pictures.
 4. **Correct them**, take the pictures and write the description of the pull request.
 
-In [Claude Code](https://code.claude.com), `/make-place <slug>` does all of this, and stops before anything is public. Its steps are in [.claude/skills/make-place/SKILL.md](../.claude/skills/make-place/SKILL.md), and its helpers in [.claude/agents](../.claude/agents). With another agent, give it those files to follow. It reads the pictures itself, with one reader instead of the several in [step 6](#6-set-it-beside-its-photographs), so look at them yourself before you say yes.
-
 ## 1. Find out what is there
 
 1. Read the place's line in `data/places.geojson`, its entry in the official list, and its organisation's page if you can open it.
 2. Write down **what people come to see**. Choose [up to six things](#how-big-a-place-is), the ones people come for most, and leave everything else as `basic` made it. A small place has one. With each, list what stands round it, such as a railing, steps, a sign or a wall. At a small place those are half of what a visitor sees.
 3. Look for somebody who measured it long ago. The [Royal Commissions' inventories](sources.md#old-surveys), county by county, often give the height, the thickness and the date of each part, and what the carving was before it wore away. Then look for [archaeologists' records](sources.md#archaeologists-records) of repairs and digs, which sometimes have measured drawings and close photographs.
 4. For each, note its OpenStreetMap id, its list number, which open photographs show it and from which sides, and whether the survey covers it. [Laser surveys](laser-surveys.md) says what there is in each country, and where there is none.
-5. **In England, look for a photograph from straight above.** We have one for many places, and [Photographs from the air](aerial-photos.md) says how to get it. It shows the plan of a ruin, a roof or a garden better than anything else.
-6. **Look at the place in the four seasons**, at `https://files.openheritage.uk/sources/sentinel-2/place/<slug>.jpg`. It shows which woods are bare in winter, and what is round the place. [Satellite pictures](satellite.md) says how to see more.
-7. **Look for a scan** that somebody has made of the place or of one of the things on your list, and that has an open licence. The map can show it as it is, instead of a drawing. [Look for one first](scans.md#look-for-one-first) says how to search and what counts as open. Say in the place's issue what you found, even if it was nothing.
-8. Correct the place's line first if it is wrong or an id is missing. Its Wikidata id, in `identifiers`, matters most, because `photos` uses it to find pictures that nobody gave a position. Give it `websites`, its page for visitors on the website of whoever runs it. The map links to it, and `check` asks for it. If two organisations share a place, give both pages, with the one that lets people in first.
+5. **In England, take our copy of the laser survey.** It is [cut out around each place](laser-surveys.md#take-ours-first), with the points, and finer heights where there are any.
+6. **In England, look for a photograph from straight above.** We have one for many places, and [Photographs from the air](aerial-photos.md) says how to get it. It shows the plan of a ruin, a roof or a garden better than anything else.
+7. **Look at the place in the four seasons**, at `https://files.openheritage.uk/sources/sentinel-2/place/<slug>.jpg`. It shows which woods are bare in winter, and what is round the place. [Satellite pictures](satellite.md) says how to see more.
+8. **Look for a scan** that somebody has made of the place or of one of the things on your list, and that has an open licence. The map can show it as it is, instead of a drawing. [Look for one first](scans.md#look-for-one-first) says how to search and what counts as open. Say in the place's issue what you found, even if it was nothing.
+9. Correct the place's line first if it is wrong or an id is missing. Its Wikidata id, in `identifiers`, matters most, because `photos` uses it to find pictures that nobody gave a position. Give it `websites`, its page for visitors on the website of whoever runs it. The map links to it, and `check` asks for it. If two organisations share a place, give both pages, with the one that lets people in first.
 
 **Stop and ask** the person you work for, or in the place's issue, if the pin is somewhere else than the place, if sources disagree about what stands there today, or if there is no open photograph of the main thing.
 

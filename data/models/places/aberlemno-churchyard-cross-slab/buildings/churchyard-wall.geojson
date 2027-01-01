@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "churchyard-wall",
+  "geometry": {"type": "Point", "coordinates": [-2.78130853, 56.68933789]},
+  "properties": {
+    "name": "Churchyard wall and gravestones",
+    "osm": "w320343191;w320343192",
+    "ele": 130,
+    "how": "The line and the height of the wall are measured from the laser survey, and so are the place and height of 34 gravestones that it hit. Five more, near the cross slab, are placed from [photographs](commons-168619784). There are other gravestones that aren't drawn, because nothing we have says where they stand.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The shape and stone of each gravestone. Photographs show the kinds, but not which is where"
+      }
+    },
+    "photos": ["commons-168619784", "commons-168619805"]
+  },
+  "model": {"file": "churchyard-wall.scad", "turn": 0}
+}

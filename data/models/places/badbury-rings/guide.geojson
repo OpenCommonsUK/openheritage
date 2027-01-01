@@ -1,0 +1,63 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "ramparts",
+      "geometry": {"type": "Point", "coordinates": [-2.05233161, 50.82642751]},
+      "properties": {
+        "name": "The three ramparts",
+        "group": "Landscape",
+        "listing": ["NHLE 1002679"],
+        "description": "Two banks and their ditches enclosed the hilltop first. The builders added a third, lower bank outside them. On the south side the ground falls about eight metres from the crest of the innermost bank to the bottom of its ditch.",
+        "how": "The [laser survey](environment-agency-lidar) gives the shape of the banks beneath the trees. The drop is measured due south along grid line E396400. Compare the [view from the air](commons-138604631) with the two phases described in the [list entry](historic-england-list).",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["historic-england-list", "environment-agency-lidar"]}
+        },
+        "photos": ["commons-138604631", "commons-25794731"],
+        "view": {"center": [-2.05233161, 50.82642751], "zoom": 16.2, "pitch": 47, "bearing": 166}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "west-entrance",
+      "geometry": {"type": "Point", "coordinates": [-2.05495884, 50.8269209]},
+      "properties": {
+        "name": "Western entrance",
+        "group": "Landscape",
+        "listing": ["NHLE 1002679"],
+        "description": "Follow the path uphill through the gaps in the banks. At the inner entrance the ends turn back into the fort. A narrow outer defence once guarded this approach, before a later track cut through it.",
+        "how": "The turns of the banks are from the [laser survey](environment-agency-lidar). The [list entry](historic-england-list) explains the later cut. The [path from the west](commons-174338786) shows the slope between the banks.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["historic-england-list", "environment-agency-lidar"]}
+        },
+        "photos": ["commons-174338786", "commons-139794355"],
+        "view": {"center": [-2.05495884, 50.8269209], "zoom": 18.3, "pitch": 58, "bearing": 105}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "south-ditch",
+      "geometry": {"type": "Point", "coordinates": [-2.05247192, 50.82492568]},
+      "properties": {
+        "name": "Southern ditch",
+        "group": "Landscape",
+        "listing": ["NHLE 1002679"],
+        "description": "Look along the ditch towards the east. The inner bank rises steeply on the left, while the next bank gives a lower, narrower ridge on the right.",
+        "how": "The [laser survey](environment-agency-lidar) gives the two crests and the intervening hollow. Compare the [grassy slopes](commons-129282766) just east of here.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["historic-england-list", "environment-agency-lidar"]}
+        },
+        "photos": ["commons-129282766", "commons-139794366"],
+        "view": {"center": [-2.05247192, 50.82492568], "zoom": 18.4, "pitch": 68, "bearing": 85}
+      }
+    }
+  ]
+}

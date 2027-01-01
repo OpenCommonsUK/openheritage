@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [396400, 103000],
+  "extent": [395900, 102500, 396900, 103500],
+  "core": [396100, 102700, 396700, 103300],
+  "laser": {"survey": 2022, "fine": 2010, "flights": [2018]},
+  "sentinel": {
+    "spring": "S2A_30UWB_20260527_0_L2A",
+    "summer": "S2A_30UWB_20230613_0_L2A",
+    "autumn": "S2A_30UWB_20251108_0_L2A",
+    "winter": "S2C_30UWB_20260105_0_L2A"
+  },
+  "sun": {"azimuth": 218, "altitude": 40},
+  "view": {"center": [-2.05233161, 50.82642751], "zoom": 16.1, "pitch": 48, "bearing": -25},
+  "guide": ["ramparts", "west-entrance", "south-ditch", "toposcope", "trig-point"]
+}

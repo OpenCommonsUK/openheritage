@@ -20,7 +20,7 @@ A map that somebody already has open could still mix the two until they reload i
 | A change to | Builds again |
 | --- | --- |
 | A place's files, its line in `data/places.geojson` or its part of `data/history.json` | That place |
-| Its gardens, rocks, walks, area, settings or measured buildings, or the shape or position of a building | Its ground and trees too |
+| Its gardens, rocks, walks, area, settings, list of trees or measured buildings, or the shape or position of a building | Its ground and trees too |
 | Which photographs it has | Its photographs too |
 | A shared material, part or plant | The places whose files, or the code that draws, have its name in them, and those where the plant grows. A new one affects none |
 | The shape library, or the code that `build` uses | The models of **every place** |
@@ -158,6 +158,14 @@ We keep a copy of what the Sentinel-2 satellites saw of the whole United Kingdom
 - **`finish`** comes last. It makes `summer.vrt` and the others, which open the whole country as one picture, `index.json`, which lists the squares and the days they are from, and `place/<slug>.jpg`, a picture of each place in the four seasons. Run the workflow after adding places to get theirs.
 - **The map isn't made from it.** A place's ground comes from the four pictures that its `sentinel` names, downloaded from where they are published.
 
+### Laser surveys
+
+We keep a copy of the Environment Agency's laser surveys, cut out around each place in England, in `place/<slug>/laser/` on files.openheritage.uk. It is for whoever draws a place, and [the guide](laser-surveys.md#take-ours-first) says what is in it. The [Laser surveys workflow](../../../actions/workflows/laser.yml) makes it with [pipeline/landscape/england.py](../pipeline/landscape/england.py). Run it with the names of new places after adding some, or with none for all of England, which takes several hours.
+
+- **How much is taken** comes from a place's official boundary, its outline on OpenStreetMap and the area of its model. If none of those is known, it goes by its tags. Half as much again as the place is across is kept around it, but at least 250 metres and at most 1 km.
+- **If some places fail**, the rest are still sent, and the workflow says which to run again.
+- **The map isn't made from it.** `landscape` downloads the Agency's whole squares, as before.
+
 ## The site
 
 [openheritage.uk](https://openheritage.uk) is a Cloudflare Worker. Cloudflare deploys it from `main` after each merge.
@@ -169,7 +177,7 @@ We keep a copy of what the Sentinel-2 satellites saw of the whole United Kingdom
 - **[site/worker/pages.js](../site/worker/pages.js)** makes the front page, the search, the map of every place, and a page for each nation, organisation and place without a model. They come from the published `places.geojson`, `organisations.json` and `things.json`, so a change to any of them shows within about ten minutes of being published.
 - **[site/worker/place-file.js](../site/worker/place-file.js)** makes the pages of a place quicker. The lists are megabytes of JSON, so each place also has a small file with all that its own pages need from them: its facts and photographs, the bigger place it belongs to, those nearby and its picture for links. It is `place/<slug>/page.json` on files.openheritage.uk, for places with and without a model. [pipeline/place_files.py](../pipeline/place_files.py) makes them last whenever the lists are sent, with the site's own code, and sends only those that came out different, which `place-files.json` keeps count of. If a file isn't there, the site uses the lists. When a page needs something more from the lists, add it to `placeFile` and add one to `FORMAT`, so that the site doesn't use files from before. They are for our pages, and can change at any time. Other programs should use the place's `.json` address.
 - **[site/worker/schema-org.js](../site/worker/schema-org.js)** says what search engines are told about those pages, and what kind of place each one is. Schema.org has few types that suit us, so it goes by a place's tags and names the rest from Wikidata. A new tag for a kind of building may need a line there.
-- **`site/public/img/places/`** holds a picture of each place's model for the front page, 800 by 450 pixels, as `<slug>.webp`. The front page shows four places at random, and changes them every five minutes. `python3 -m pipeline cover <slug>` takes it from the map on your computer, and `check` asks for it. Places that are drawn in the model of another, such as Tower Bridge in the Tower of London's, have one too.
+- **`site/public/img/places/`** holds a picture of each place's model for the front page, 800 by 450 pixels, as `<slug>.webp`. The front page shows four places at random, and changes them every five minutes. `python3 -m pipeline cover <slug>` takes it from the map on your computer, and `check` asks for it. Places that are drawn in the model of another, such as Tower Bridge in the Tower of London's, have one too. Lists and the markers on the map show copies 320 pixels wide, which [site/worker/small-pictures.mjs](../site/worker/small-pictures.mjs) makes in `small/` as part of each deploy, so they aren't in git.
 - **`site/public/img/country/`** holds the picture of the whole country, which is the map of all places and is under every one of them. `python3 -m pipeline nation` paints it, and nothing else changes it.
 - **`site/public/img/sites/`** holds the icons beside links to other websites: OpenCharities and OpenCompanies have their own, and `website.svg` is for a website whose owner has no logo in `logos/`.
 - **Pictures for links that are shared** in messages and on social media are made by [pipeline/share.py](../pipeline/share.py) whenever the lists are sent, 1200 by 630 pixels. A place with a model shows its picture from `site/public/img/places/`, a place without one shows its first photograph, and a building or garden in a model shows its own first photograph. Who took a photograph is written on it. They go to `place/<slug>/share.jpg` and `place/<slug>/share/<name>.jpg` on files.openheritage.uk, and `share.json` lists them. A page without one shows its place's, a nation, organisation or tag shows one of its places', and anything else uses `site/public/img/share/openheritage.jpg`.

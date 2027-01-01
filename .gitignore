@@ -7,14 +7,15 @@ __pycache__/
 node_modules/
 .wrangler/
 
+# Made from the pictures beside them by site/worker/small-pictures.mjs
+site/public/img/places/small/
+
 # Large source files that someone keeps beside the data, such as laser scans
 data/raw/
 
-# Settings for one editor or agent. What everyone needs goes in AGENTS.md, except the command that makes a place in Claude Code
+# Settings for one editor or agent. What everyone needs goes in AGENTS.md
 .vscode/
 .idea/
 .cursor/
-.claude/*
-!.claude/agents/
-!.claude/skills/
+.claude/
 CLAUDE.md
