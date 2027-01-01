@@ -12,7 +12,7 @@
     "historic": "monument",
     "start_date": "1911",
     "ele": 7.65,
-    "how": "The [survey](environment-agency-lidar) gives the stepped base and the taper of the central pier. The [view across the forecourt](commons-6488843) shows the spread of the gilded wings. The sculptural groups are shown in outline only.",
+    "how": "The [survey](environment-agency-lidar) gives the stepped base and the taper of the central pier. The [view across the forecourt](commons-6488843) shows the spread of the gilded wings. The [view from The Mall](commons-131529568) shows the square pier, the seated Queen and the figures below the globe.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -20,7 +20,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The standing figures represent the groups of carvings. Their poses, the wing tips and the mouldings are approximate. The outer sculptures and fountains are omitted."
+        "note": "The seated figures stand for groups of carvings. The four sides repeat the same simplified drapery. Their poses, the wing tips and the mouldings are approximate. The outer sculptures and fountains are omitted."
       },
       "start_date": {"basis": "recorded", "sources": ["openstreetmap"]}
     },
