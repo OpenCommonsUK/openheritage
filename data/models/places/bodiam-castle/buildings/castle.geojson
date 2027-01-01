@@ -11,7 +11,7 @@
     "historic": "castle",
     "start_date": "1385~",
     "ele": 8.9,
-    "how": "The [laser survey](environment-agency-lidar) gives the heights above the courtyard. The [aerial photograph](environment-agency-aerial-photo) shows the ruined ranges. Photographs show the [gatehouse](commons-90397974), [postern](commons-137760379) and [courtyard](commons-137760716). The darker stone and the band at the waterline follow the [north front](commons-90397974) and [south front](commons-90397975).",
+    "how": "The [laser survey](environment-agency-lidar) gives the heights above the courtyard. The [aerial photograph](environment-agency-aerial-photo) shows the ruined ranges. Photographs show the [gatehouse](commons-90397974), [postern](commons-137760379) and [courtyard](commons-137760716). The [gatehouse detail](commons-137760477) shows the paired lights and stair projection. The [courtyard entrance](commons-137760716) shows a clear path through the ruined arch. The [bridge photograph](commons-90397974) shows turf beside the island path. The darker stone and the band at the waterline follow the [north front](commons-90397974) and [south front](commons-90397975).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {
@@ -27,7 +27,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The spacing of the battlements, openings and corbels is approximate. The interior walls are simplified and the rooms, stairs and carvings are omitted. The pattern of damp and discolouration is illustrative."
+        "note": "The spacing of the battlements, openings and corbels is approximate. The arch mouldings and shields are simplified. The interior walls are simplified and the rooms, stairs and carvings are omitted. The pattern of damp and discolouration is illustrative."
       },
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"], "note": "The licence to fortify the castle dates from 1385. Building followed."},
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
