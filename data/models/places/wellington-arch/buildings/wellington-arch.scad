@@ -307,7 +307,7 @@ part("arch") {
   attic();
   carving();
 }
-part("gates") sides() translate([-3.72, 2.74, 0.08]) leaf();
+part("gates") sides() translate([-3.72, 2.74, 0.08]) rotate(-6) leaf();
 part("surroundings") {
   sides() {
     translate([8.3, 2.75, -0.15]) lamp();
