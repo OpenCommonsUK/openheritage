@@ -23,6 +23,7 @@ These are in [guide.geojson](guide.geojson).
 
 These are in [guide.geojson](guide.geojson).
 
+- Among the stones (`among-the-stones`)
 - The church from the stones (`the-church-from-the-stones`)
 
 ## Laid out in detail

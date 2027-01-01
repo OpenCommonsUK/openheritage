@@ -19,6 +19,23 @@
     },
     {
       "type": "Feature",
+      "id": "among-the-stones",
+      "geometry": {"type": "Point", "coordinates": [-5.2177771, 56.0082013]},
+      "properties": {
+        "name": "Among the stones",
+        "group": "Viewpoints",
+        "photos": ["commons-109935314", "commons-13538304"],
+        "description": "From the door of the burial aisle, the carved stones stand round the walls. The one in the middle has hunting scenes above and below a panel of interlace.",
+        "how": "This is about where [the photograph of the far wall](commons-109935314) was taken from. That photograph was fitted to the room to find the spot.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-5.2177771, 56.0082013], "height": 1.5, "to": [-5.2178263, 56.0082011], "to_height": 1.0, "inside": "carved-stones"}
+      }
+    },
+    {
+      "type": "Feature",
       "id": "the-church-from-the-stones",
       "geometry": {"type": "Point", "coordinates": [-5.21769, 56.00819]},
       "properties": {
