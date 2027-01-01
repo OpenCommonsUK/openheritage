@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "mill",
+  "geometry": {"type": "Point", "coordinates": [-4.23354957, 50.49195123]},
+  "properties": {
+    "name": "Cotehele Mill",
+    "osm": "w286134850",
+    "ele": 7.1,
+    "group": "Buildings",
+    "description": "An overshot wheel stands against the long back wall. A wooden channel crosses the path to bring it water. The main roof steps down at the end of the range.",
+    "how": "The [first photograph](commons-137770790) and [another view](commons-14375623) show the form and materials. The rear wheel, feed trough, support and railing dimensions are estimated. The two roof sections follow cross sections through the laser survey.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The outline was fitted to the mapped feature and the one-metre surface returns. Edges are approximate."
+      },
+      "heights": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The rear wheel, feed trough, support and railing dimensions are estimated. The two roof sections follow cross sections through the laser survey."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The rear wheel, feed trough, support and railing dimensions are estimated. The two roof sections follow cross sections through the laser survey."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-137770790", "commons-14375623", "commons-14375722", "commons-139472361", "commons-114664817"],
+    "view": {"center": [-4.23354957, 50.49195123], "zoom": 20, "pitch": 56, "bearing": -25}
+  },
+  "model": {"file": "mill.glb", "turn": 39}
+}
