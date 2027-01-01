@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "waldegrave-wing",
+  "geometry": {"type": "Point", "coordinates": [-0.33498156, 51.43806247]},
+  "properties": {
+    "name": "Waldegrave Wing",
+    "group": "Buildings",
+    "osm": "w1336564147",
+    "listing": ["NHLE 1261987"],
+    "building": "university",
+    "description": "Frances, Countess Waldegrave, began to restore the empty house in 1856, and added this stone wing. Four statues stand in niches between its tall windows, with shields over them. It is now part of St Mary's University and isn't usually open with the house.",
+    "how": "The plan is from [OpenStreetMap](openstreetmap) and the heights are from the [laser survey](environment-agency-lidar). Windows, niches and bands are placed from [a photograph of the garden front](commons-190745639) after working out where it was taken, and [another from below](commons-133845419). The south and west sides are plain, because no open photograph shows them.",
+    "photos": ["commons-190745639", "commons-133845419", "commons-190739344", "commons-190739250"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The statues are simple figures. The look of the chimneys and the plain south and west sides are guesses."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia", "victorian-web"], "note": "The statues and shields are from photographs."}
+    },
+    "view": {"center": [-0.3349637, 51.437983], "zoom": 19.8, "pitch": 66, "bearing": -65},
+    "ele": 9.8
+  },
+  "model": {"file": "waldegrave-wing.scad", "turn": 10.5}
+}

@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "college-ranges",
+  "geometry": {"type": "Point", "coordinates": [-0.3352156, 51.4375537]},
+  "properties": {
+    "name": "St Mary's University",
+    "group": "Buildings",
+    "osm": "w290044178;w963229371;w963229372;w963229373;w963229374;w963229375;w963229376;w1336564141;w1336564143;w1336564144;w1336564145;w1336564146",
+    "building": "university",
+    "ele": 10.4,
+    "description": "St Mary's, a Roman Catholic college, bought Strawberry Hill in 1923, and took the name of university in 2014. Its brick ranges, by the architects Pugin & Pugin, carry on southwards from Lady Waldegrave's wing.",
+    "how": "The plan is from [OpenStreetMap](openstreetmap) and the heights are from the [laser survey](environment-agency-lidar). The brick, the pale bands and the windows follow [a photograph from the lawn](commons-133831484), which shows only part of them. The rest of the windows repeat the same pattern.",
+    "photos": ["commons-133831484"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The windows on every side but the ones towards the lawn, and the chimneys."},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "taking-stock"]}
+    }
+  },
+  "model": {"file": "college-ranges.scad", "turn": 9.5}
+}
