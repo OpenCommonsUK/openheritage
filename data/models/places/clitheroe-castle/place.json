@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [374200, 441700],
+  "extent": [373900, 441400, 374500, 442000],
+  "core": [374000, 441500, 374400, 441900],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate", "stone": "worn-grey-stone"},
+  "view": {"center": [-2.3931, 53.8709], "zoom": 17.7, "pitch": 60, "bearing": -20},
+  "laser": {"survey": 2022, "flights": [2018]},
+  "sentinel": {
+    "spring": "S2A_30UWE_20260430_1_L2A",
+    "summer": "S2A_30UWE_20230603_0_L2A",
+    "autumn": "S2A_30UWE_20251025_1_L2A",
+    "winter": "S2C_30UWE_20260128_0_L2A"
+  },
+  "guide": ["keep", "museum", "court-house", "courtyard-range", "war-memorial", "bandstand", "pinnacle", "terraces", "mound", "pendle-view"]
+}

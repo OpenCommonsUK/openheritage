@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "yard",
+  "geometry": {"type": "Point", "coordinates": [-2.39310801, 53.87053442]},
+  "properties": {
+    "name": "Castle yard",
+    "man_made": "courtyard",
+    "ele": 110.0,
+    "how": "The heights are from the [laser survey](environment-agency-lidar). [Setts lie beside the old stables](commons-152436163), and smooth paving [on the rest](commons-106437582).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "oxford-archaeology-2008"],
+        "note": "The line between the setts and the smooth paving is judged from photographs. The pattern in the paving isn't drawn"
+      },
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-152436163", "commons-106437582"]
+  },
+  "model": {"file": "yard.glb", "turn": 0, "lies_on_ground": true}
+}

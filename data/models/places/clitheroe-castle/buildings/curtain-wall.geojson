@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "curtain-wall",
+  "geometry": {"type": "Point", "coordinates": [-2.39285188, 53.87079141]},
+  "properties": {
+    "name": "Wall down from the keep",
+    "osm": "w1429029989",
+    "barrier": "wall",
+    "ele": 110,
+    "how": "The line is from [the plan of 2008](oxford-archaeology-2008) and the upper half of its top from the [laser survey](environment-agency-lidar). [Its top end](commons-150138340) shows beside the keep.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["oxford-archaeology-2008", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["oxford-archaeology-2008"]},
+      "heights": {"basis": "guess", "sources": ["environment-agency-lidar"], "note": "Trees hide the lower half, which is made to follow the slope"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-150138340", "commons-106437582"]
+  },
+  "model": {"file": "curtain-wall.scad", "turn": 0}
+}

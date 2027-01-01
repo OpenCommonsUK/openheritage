@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bandstand",
+  "geometry": {"type": "Point", "coordinates": [-2.39472043, 53.87053902]},
+  "properties": {
+    "name": "Clitheroe Castle Bandstand",
+    "group": "Buildings",
+    "osm": "w341220369",
+    "building": "yes",
+    "leisure": "bandstand",
+    "ele": 84.75,
+    "how": "The laser survey gives both roofs, the stage and every step of the terraces. The white frame, the green panels and the bowed front follow [a photograph of 2018](commons-142320910), and the lines on the terraces also [one from the castle](commons-155490810).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The walls of the rooms at the back, which no photograph shows. The front is from photographs",
+        "sources": ["wikimedia-commons"]
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "An open stage that looks up at curved terraces, where the audience sits. It dates from the middle of the 1970s, and took the place of the park's first bandstand, which burned down.",
+    "start_date": "197X",
+    "photos": ["commons-142320910", "commons-155490810", "commons-116108546"],
+    "view": {"center": [-2.39452, 53.87054], "zoom": 19.6, "pitch": 62, "bearing": -85}
+  },
+  "model": {
+    "file": "bandstand.scad",
+    "turn": 9,
+    "lies_on_ground": true,
+    "parts": [
+      {"id": "stage", "name": "Bandstand"},
+      {"id": "terraces", "name": "Terraces", "osm": "w661446063", "evidence": {"details": {"basis": "photographs", "sources": ["wikimedia-commons"]}}}
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "terraces",
+  "keeps_trees": true,
+  "drawn_as_in": "2018",
+  "how": "The grass round the war memorial is from [a photograph of it](commons-199886331). Its edges are the walls and the yard.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "oxford-archaeology-2008"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.39316749, 53.87039041], [-2.39312174, 53.87037708], [-2.39303033, 53.87035941], [-2.39292387, 53.87035975], [-2.3928483, 53.87040943],
+            [-2.3926522, 53.87058085], [-2.3925925, 53.87070238], [-2.39272963, 53.87072889], [-2.39289582, 53.87061151], [-2.39292611, 53.87059793],
+            [-2.3929863, 53.87052942], [-2.3930315, 53.87048433], [-2.39309259, 53.870512], [-2.39312892, 53.8704939], [-2.39316749, 53.87039041]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.39316749, 53.87039041], [-2.39312174, 53.87037708], [-2.39303033, 53.87035941], [-2.39292387, 53.87035975], [-2.3928483, 53.87040943],
+            [-2.3926522, 53.87058085], [-2.3925925, 53.87070238], [-2.39272963, 53.87072889], [-2.39289582, 53.87061151], [-2.39292611, 53.87059793],
+            [-2.3929863, 53.87052942], [-2.3930315, 53.87048433], [-2.39309259, 53.870512], [-2.39312892, 53.8704939], [-2.39316749, 53.87039041]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    }
+  ]
+}
