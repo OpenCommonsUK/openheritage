@@ -18,9 +18,12 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The sizes and spacing of the small windows, ironwork and remains of the lower lantern are estimates."
+      },
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "fittings": {"basis": "guess", "note": "The sizes and spacing of the small windows, ironwork and remains of the lower lantern are estimates."},
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
       "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
     },

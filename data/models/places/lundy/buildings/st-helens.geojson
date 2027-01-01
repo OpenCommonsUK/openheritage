@@ -18,12 +18,15 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The tracery, depth of the porch, number of louvres and arrangement of the windows on the far side are approximate."
+      },
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "fittings": {"basis": "guess", "note": "The tracery, depth of the porch, number of louvres and arrangement of the windows on the far side are approximate."},
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
       "architect": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "viewpoint": {"basis": "guess", "note": "The position of the photographer for commons-168824752 is estimated from the visible walls."}
+      "view": {"basis": "guess", "note": "The position of the photographer for commons-168824752 is estimated from the visible walls."}
     },
     "ele": 114,
     "view": {"center": [-4.66469802, 51.16441182], "zoom": 18, "pitch": 61, "bearing": -146}

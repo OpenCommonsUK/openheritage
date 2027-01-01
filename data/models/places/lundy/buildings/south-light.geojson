@@ -6,28 +6,31 @@
   "properties": {
     "name": "South Lighthouse",
     "group": "Buildings",
-    "osm": "w179991275;w1026250372;w1026250373",
+    "osm": "w179991275;w1026250372;w1026250373;w296322260;w233485496;w233485499",
     "listing": ["NHLE 1326625"],
     "wikidata": "Q15618804",
     "start_date": "1897",
     "description": "The South Light looks out from the cliffs near the landing place. Its tower stands between the engine house and the higher accommodation block.",
-    "how": "The [2024 view](commons-170504870) and [earlier photograph](commons-126672963) show the lattice glazing, railings and roof lights. Roof heights and tower diameter come from the [survey](environment-agency-lidar). The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1326625) describes the passage.",
+    "how": "The [2024 view](commons-170504870) and [earlier photograph](commons-126672963) show the lattice glazing, railings and roof lights. Roof heights and tower diameter come from the [survey](environment-agency-lidar). The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1326625) describes the passage. The 2024 survey shows an open yard with walls about a metre high beside the tower and a panel on the grass, at the left of the photographs.",
     "photos": ["commons-170504870", "commons-126672963"],
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The horns, solar panel frame, window hoods, yard wall and parapets are approximate."
+      },
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "fittings": {"basis": "guess", "note": "Details of the ventilator, window spacing and parapets are estimates."},
-      "viewpoint": {
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "view": {
         "basis": "guess",
         "note": "Both photographers looked over the engine house roof. Their positions are estimated from the cliff heights and the alignment of the lantern and the roof lights."
-      },
-      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+      }
     },
     "ele": 46.54,
-    "view": {"center": [-4.65586406, 51.16206673], "zoom": 17.9, "pitch": 58, "bearing": -85}
+    "view": {"center": [-4.65586406, 51.16206673], "zoom": 17.9, "pitch": 58, "bearing": 45}
   },
   "model": {"file": "south-light.scad", "turn": -35}
 }

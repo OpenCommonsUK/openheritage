@@ -35,7 +35,13 @@ module sash() sash_window(0.79,1.26,panes = [2,2],sides = W,sill = T);
 openings() {
   material(W) turned([[3.34,-1.04],[3.34,0.57],[3.18,0.83],[2.84,GALLERY-1.24],
     [2.98,GALLERY-1.18],[2.98,GALLERY-1.02],[3.22,GALLERY-0.57],[3.58,GALLERY-0.29],[3.58,GALLERY]],40);
-  for (a = [0,180]) rotate(a) translate([0,-3.01,GALLERY-3.72]) sash_window(0.53,0.89,panes = [2,1],sides = W,lintel = T,sill = T);
+  for (a = [49,131,226,314]) rotate(a) translate([0,-3.01,GALLERY-3.72]) sash_window(0.53,0.89,panes = [2,1],sides = W,lintel = T,sill = T);
+}
+// Projecting white hoods, one to each side of the engine house.
+for (a = [49,131]) rotate(a) translate([0,-2.99,GALLERY-3.72]) material(T) {
+  translate([0,-0.13,0.98]) cube([1.14,0.49,0.13],center = true);
+  translate([0,-0.12,-0.05]) cube([0.96,0.35,0.12],center = true);
+  for (s = [-1,1]) translate([s*0.39,-0.14,0.42]) cube([0.14,0.28,0.99],center = true);
 }
 rail(3.43,GALLERY);
 translate([0,0,GALLERY]) {
@@ -43,12 +49,22 @@ translate([0,0,GALLERY]) {
   material("window-glass") translate([0,0,1.31]) cylinder(r = LANTERN,h = 3.45,$fn = 32);
   material(T) {
     // Two crossing sets of bars, each built of short chords.
-    for (a = [0:36:359], s = [-1,1], i = [0:3]) hull()
-      for (j = [i,i+1]) rotate(a+s*9*j) translate([LANTERN,0,1.29+0.87*j]) sphere(r = 0.045,$fn = 5);
+    for (a = [0:22.5:359], s = [-1,1], i = [0:3]) hull()
+      for (j = [i,i+1]) rotate(a+s*11.25*j) translate([LANTERN,0,1.29+0.87*j]) sphere(r = 0.031,$fn = 5);
     rim(LANTERN+0.24,4.68,0.16,0.35);
   }
   material(T) turned([[2.54,4.7],[2.54,4.97],[1.17,5.03],[1.17,6.66],[0.83,6.93],[0.31,7.01]],32);
   rail(2.13,4.94);
+  // Horns on frames at each side of the white ventilator.
+  material(T) for (side = [-1,1]) {
+    for (x = [-0.79,0.79]) translate([x,side*1.44,4.89]) cylinder(r = 0.063,h = 1.9,$fn = 8);
+    for (z = [5.38,5.99,6.6]) {
+      translate([0,side*1.43,z]) cube([1.83,0.12,0.11],center = true);
+      translate([-0.24,side*1.44,z]) rotate([0,90,0]) cylinder(r1 = 0.12,r2 = 0.29,h = 1.29,$fn = 16);
+    }
+  }
+  material("weathered-lead") for (side = [-1,1],z = [5.38,5.99,6.6])
+    translate([1.05,side*1.44,z]) rotate([0,90,0]) cylinder(r = 0.23,h = 0.017,$fn = 16);
   material("gold-paint") {
     translate([0,0,6.89]) cylinder(h = 0.94,r = 0.045,$fn = 8);
     translate([0,0,7.7]) cube([1.3,0.08,0.14],center = true);
@@ -66,3 +82,30 @@ openings() {
 }
 station(-20.32,-1.94,-18.21,0.53,4.48,0);
 material("teal-paint") box([-10.37,-8.39,1.66],[-10.32,7.32,1.92]);
+
+// The open rectangle in the survey has returns at about a metre round its edges.
+material("granite-rubble") {
+  box([-8.36,4.63,-1.18],[-1.29,5.08,0.96]);
+  box([-8.36,11.67,-1.18],[-1.29,12.08,1.04]);
+  box([-1.64,4.83,-1.18],[-1.23,11.73,1.01]);
+  box([-8.43,4.49,-1.18],[-8.09,11.82,1.22]);
+  box([-8.47,-25.71,-1.23],[-8.08,-1.26,1.26]);
+  box([-8.47,1.25,-1.23],[-8.08,19.21,1.26]);
+}
+// On the higher terrace the panel slopes towards the south.
+translate([-14.61,-19.67,2.62]) rotate(61) {
+  material("aluminium") for (y = [-1.64,1.64]) translate([0,y,-1.46]) cylinder(h = 2.01,r = 0.076,$fn = 8);
+  rotate([0,47,0]) {
+    material("aluminium") cube([2.48,4.5,0.12],center = true);
+    material("dark-blue-paint") for (x = [-0.6,0.6],i = [-1.5:1:1.5])
+      translate([x,1.09*i,0.072]) cube([1.14,1.04,0.06],center = true);
+  }
+}
+// Low flat roof on the higher side and a second open enclosure on the sea side.
+station(19.79,-2.12,24.29,4.43,7.45,1.62);
+material("granite-rubble") {
+  for (x = [1.21,5.59]) box([x,13.96,-1],[x+0.42,18.31,3.97]);
+  box([1.21,13.89,-1],[5.97,14.31,3.89]);
+  box([1.21,17.99,-1],[5.98,18.38,2.14]);
+}
+material("shadow") for (y = [-3.34,-1.91,-0.48,0.95,2.38]) box([9.35,y,0.39],[9.39,y+0.77,0.96]);

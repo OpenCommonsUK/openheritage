@@ -43,12 +43,12 @@ translate([0,0,GALLERY]) {
   material("window-glass") translate([0,0,1.31]) cylinder(r = LANTERN,h = 3.45,$fn = 32);
   material(T) {
     // Two crossing sets of bars, each built of short chords.
-    for (a = [0:36:359], s = [-1,1], i = [0:3]) hull()
-      for (j = [i,i+1]) rotate(a+s*9*j) translate([LANTERN,0,1.29+0.87*j]) sphere(r = 0.045,$fn = 5);
+    for (a = [0:22.5:359], s = [-1,1], i = [0:3]) hull()
+      for (j = [i,i+1]) rotate(a+s*11.25*j) translate([LANTERN,0,1.29+0.87*j]) sphere(r = 0.031,$fn = 5);
     rim(LANTERN+0.24,4.68,0.16,0.35);
   }
-  material(T) translate([0,0,4.74]) dome(2.45,1.78,32,7);
-  material("iron") turned([[0.42,6.43],[0.42,6.82],[0.26,6.96],[0.06,7.04],[0.06,7.52]],12);
+  material(T) translate([0,0,4.74]) dome(2.45,2.12,32,9);
+  material("iron") turned([[0.42,6.68],[0.42,7.11],[0.26,7.23],[0.06,7.35],[0.06,7.67]],12);
   rail(2.31,4.8);
 }
 
@@ -62,7 +62,7 @@ station(-1.03,-11.06,1.19,-2.53,4.93);
 station(-1.07,2.7,1.11,6.8,4.11);
 openings() {
   station(-5.97,6.35,5.54,14.61,4.07);
-  for (y = [8.23,11.68]) translate([-5.97,y,1.17]) rotate(-90) sash();
+  for (s = [-1,1],y = [8.23,11.68]) translate([s > 0 ? 5.54 : -5.97,y,1.17]) rotate(90*s) sash();
   translate([-3.66,6.35,0.2]) opening("flat",1.01,2.18,fill = "teal-paint",sides = T);
 }
 material(W) translate([-1.21,14.48,-2.6]) cylinder(h = 6.7,r = 2.37,$fn = 20);
@@ -71,5 +71,27 @@ material("window-glass") box([-3.25,21.03,0.34],[1.26,21.08,5.25]);
 material(T) {
   for (i = [0:6]) translate([-3.24+i*0.745,21.09,0.28]) cube([0.07,0.06,5.03]);
   for (z = [0.5:0.8:5.31]) translate([-3.31,21.09,z]) cube([4.66,0.06,0.08]);
-  for (x = [-2.2,0]) translate([x,18,5.38]) cylinder(h = 0.88,r = 0.24,$fn = 12);
+  for (x = [-3.3,1.29]) {
+    for (y = [16:1.12:20.9]) translate([x,y,5.39]) cylinder(h = 1.35,r = 0.045,$fn = 8);
+    for (z = [6.14,6.68]) translate([x,18.24,z]) cube([0.065,4.62,0.065],center = true);
+  }
+  for (x = [-3.3:1.13:1.3]) translate([x,20.74,5.39]) cylinder(h = 1.35,r = 0.045,$fn = 8);
+  for (z = [6.14,6.68]) translate([-1,20.74,z]) cube([4.66,0.08,0.07],center = true);
+  for (x = [-4.75,3.87]) translate([x,9,3.99]) cylinder(h = 0.62,r = 0.35,$fn = 12);
+}
+
+// The seaward photograph shows a tilted array and a short mast inside the roof rail.
+material("iron") {
+  for (x = [-2.25,0.24]) translate([x,19.07,5.35]) cylinder(h = 1.83,r = 0.076,$fn = 8);
+  translate([-1.55,20,5.33]) cylinder(h = 3.24,r = 0.078,$fn = 8);
+  for (z = [7.08,7.59]) translate([-1.55,20,z]) cube([0.95,0.11,0.08],center = true);
+}
+translate([-1,18.39,6.55]) rotate([36,0,0]) {
+  material("aluminium") cube([3.43,2.51,0.15],center = true);
+  material("dark-blue-paint") for (i = [-1:1],j = [-1,1])
+    translate([1.12*i,0.61*j,0.08]) cube([1.07,1.16,0.08],center = true);
+}
+material("teal-paint") {
+  box([5.5,6.33,-0.52],[5.58,14.64,0.46]);
+  box([-5.99,6.36,-0.52],[-5.91,14.64,0.46]);
 }

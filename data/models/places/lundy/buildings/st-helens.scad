@@ -106,3 +106,10 @@ translate([-4.64,7.54,0]) {
     thick = 0.24,merlon = 0.53,gap = 0.34,string = 18.93);
   material("white-paint") translate([1.9,-1.47,BELLS-0.1]) cylinder(h = 6.14,r = 0.047,$fn = 8);
 }
+
+// Dark stone cross set into the west gable above the rose.
+material("dark-stone") {
+  box([-8.125,-0.116,8.68],[-7.92,0.116,10.96]);
+  box([-8.125,-1.12,9.66],[-7.92,1.12,9.87]);
+  box([-8.125,-2.04,8.64],[-7.92,2.04,8.81]);
+}

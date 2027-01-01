@@ -31,19 +31,19 @@ part("tower") {
   // The hood and sill of the high west opening stand out further than the string.
   material(STONE) {
     turned([[2.7,15.49], [2.87,15.61], [2.9,15.8], [2.64,15.88]],48);
-    rotate(146) translate([0,1.27,15.57]) cylinder(h = 0.19, r = 2.08, $fn = 32);
+    rotate(146) translate([0,1.98,15.47]) cylinder(h = 0.32, r = 2.31, $fn = 32);
     rotate(-124) translate([0,-2.8,13.73]) cube([2.32,0.37,0.18],center = true);
   }
   material("white-paint") turned([[2.22,22.8], [2.22,24.02], [2.28,24.05], [2.28,24.17]],24);
   material("glass") translate([0,0,24.13]) cylinder(r = 2.14,h = 2.98,$fn = 20);
-  material(IRON) {
+  material("fresh-white-paint") {
     translate([0,0,24]) cylinder(r = 0.15,h = 1.88,$fn = 8);
     translate([0,0,25.5]) cylinder(r = 0.37,h = 0.6,$fn = 12);
     for (a = [0:18:359]) rotate(a) {
       translate([2.14,0,24]) cylinder(r = 0.052,h = 3.18,$fn = 6);
-      translate([3.13,0,22.8]) cylinder(r = 0.039,h = 1.13,$fn = 6);
+      translate([3.13,0,22.8]) cylinder(r = 0.058,h = 1.13,$fn = 6);
     }
-    for (z = [23.2,23.54,23.88]) ring(3.16,0.055,z,0.05);
+    for (z = [23.2,23.54,23.88]) ring(3.16,0.068,z,0.073);
     for (z = [25.08,26.04,27]) ring(2.18,0.1,z,0.05,20);
     ring(2.33,0.32,27.04,0.14,20);
   }
@@ -86,6 +86,10 @@ part("house") {
       for (x = [7.55:0.84:20.66]) translate([x,s*(x < 12.75 ? 4.69 : 4.06),x < 12.75 ? 5.55 : 5.87])
         cube([0.13,0.39,0.23],center = true);
     }
+    // The broad drip ledge over the ground floor on the south side.
+    box([6.61,-5.51,3.23],[12.94,-4.45,3.51]);
+    box([12.68,-4.94,3.23],[21.37,-3.92,3.51]);
+    box([6.61,-5.51,3.23],[7.15,-2.38,3.51]);
     box([6.77,-4.76,3.56],[12.86,4.76,3.76]);
     box([12.6,-4.14,3.56],[21.2,4.14,3.76]);
     translate([6.88,0,0]) rotate(-90) slab(0.18,0.12) difference() {

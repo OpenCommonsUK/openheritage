@@ -17,10 +17,17 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The window positions, guardrail, equipment over the glazed end and details of the passage are estimated."
+      },
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "fittings": {"basis": "guess", "note": "The window positions, roof equipment and details of the passage are estimated."},
-      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "view": {
+        "basis": "guess",
+        "note": "The position on the steps in commons-128795411 is estimated. A spur of rock hides the station from the recorded position."
+      }
     },
     "ele": 45.55,
     "view": {"center": [-4.67727322, 51.20171207], "zoom": 17.6, "pitch": 58, "bearing": 139}

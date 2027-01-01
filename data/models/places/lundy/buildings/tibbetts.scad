@@ -28,8 +28,8 @@ openings() {
   stand(PLAN[2],PLAN[3]) translate([0.84,0,0.87]) sash();
   translate([2.2,-0.4,0.04]) rotate(90) opening("flat",1,2.29,fill = "door",sides = T,ring = T);
 }
-translate([-0.93,1.49,3.28]) chimney_stack([0.95,0.81],1.65,stone = W,pots = 1,pot_height = 0.89);
+translate([-0.22,1.09,3.28]) chimney_stack([0.87,0.81],1.94,stone = W,trim = T,cap = "slab",bands = [1.41],pots = 1,pot_height = 0.92);
 translate([0,0.63,0]) rotate(-19) {
-  material("granite-rubble") rotate_extrude(angle = 350,$fn = 72) translate([YARD-0.45,-1.2]) square([0.45,2.22]);
-  material("lichened-coping") rotate_extrude(angle = 350,$fn = 72) translate([YARD-0.49,1]) square([0.54,0.1]);
+  material("granite-rubble") rotate_extrude(angle = 348,$fn = 72) translate([YARD-0.45,-1.2]) square([0.45,2.22]);
+  material("lichened-coping") rotate_extrude(angle = 348,$fn = 72) translate([YARD-0.49,1]) square([0.54,0.1]);
 }
