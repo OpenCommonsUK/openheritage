@@ -109,6 +109,34 @@ def test_a_later_flight_has_to_cover_the_middle(tmp_path):
     assert not (tmp_path / "points-2023.laz").exists()
 
 
+def test_flights_of_different_kinds_are_joined(tmp_path):
+    files = Files(tmp_path)
+    cloud(tmp_path / "a.laz", (400_000, 300_000, 400_200, 300_400))
+    cloud(tmp_path / "b.laz", (400_200, 300_000, 400_400, 300_400), version="1.4", kind=6)
+    late = laspy.read(tmp_path / "b.laz")
+    late.return_number[:] = late.number_of_returns[:] = 9
+    late.write(str(tmp_path / "b.laz"))
+    with zipfile.ZipFile(tmp_path / f"{england.FLIGHTS}-2021.zip", "w") as archive:
+        archive.write(tmp_path / "a.laz", "a.laz")
+        archive.write(tmp_path / "b.laz", "b.laz")
+    made = {}
+    england._points(tmp_path, [tile(england.FLIGHTS, 2021, "NaN")], BOX, files, made)
+    found = laspy.read(tmp_path / "points-2021.laz")
+    assert len(found) == 400 * 400 and np.asarray(found.return_number).max() == 7
+
+
+def test_an_older_flight_stands_in_for_a_damaged_file(tmp_path):
+    files, made = Files(tmp_path), {}
+    for product, year in ((england.NATIONAL, 2019), (england.FLIGHTS, 2016)):
+        cloud(tmp_path / f"{year}.laz", BOX)
+        if year == 2019:  # as the Agency's are: the right length, but zeros after the start
+            whole = (tmp_path / "2019.laz").read_bytes()
+            (tmp_path / "2019.laz").write_bytes(whole[:3000] + bytes(len(whole) - 3000))
+        files.add(f"{product}-{year}", tmp_path / f"{year}.laz")
+    england._points(tmp_path, [tile(england.NATIONAL, 2019), tile(england.FLIGHTS, 2016, "NaN")], BOX, files, made)
+    assert list(made) == ["points-2016.laz"] and not (tmp_path / "points-2019.laz").exists()
+
+
 def test_fine_heights_come_from_the_newest_flight_with_both(tmp_path):
     files, made = Files(tmp_path), {}
     tiles = []
