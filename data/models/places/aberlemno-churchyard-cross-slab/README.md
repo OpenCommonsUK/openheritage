@@ -21,6 +21,12 @@ These are in [guide.geojson](guide.geojson).
 
 - Churchyard (`churchyard`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The stone in the churchyard (`the-stone-in-the-churchyard`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.
