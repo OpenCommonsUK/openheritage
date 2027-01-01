@@ -1,0 +1,42 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbey-lodge",
+  "geometry": {"type": "Point", "coordinates": [-0.60844474, 54.48858648]},
+  "properties": {
+    "name": "Abbey Lodge",
+    "osm": "w845719269",
+    "building": "gatehouse",
+    "ele": 51.15,
+    "group": "Buildings",
+    "description": "People come in from the north through this stone arch and past the lodge beside it. In 2018 the lodge was where visitors paid, and English Heritage was about to make it a coffee shop.",
+    "photos": ["commons-157304572", "commons-134465259"],
+    "view": {"center": [-0.60844474, 54.48858648], "zoom": 20.2, "pitch": 64, "bearing": 150},
+    "how": "The plan, the roofs and the chimneys are from the [laser survey](environment-agency-lidar) and the [aerial photograph](environment-agency-aerial-photo). The north side is drawn from [a photograph beside the cross](commons-157304572), and the west side from [one in the mist](commons-134465259).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial-photo"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial-photo", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The south side, except for its two small gables, which are in the aerial photograph, and the east side. No open photograph shows them from the ground. The bars of the round window are a guess too, because photographs show it only as a dark disc"
+      },
+      "name": {
+        "basis": "recorded",
+        "sources": ["historic-england-archive"],
+        "note": "The name is in the catalogue entry for [a drawing of 1982](https://historicengland.org.uk/images-books/photos/item/MP/WHA0103)"
+      },
+      "description": {
+        "basis": "recorded",
+        "sources": ["english-heritage"],
+        "note": "From [its news of July 2018](https://english-heritage.org.uk/about/search-news/major-investment-for-whitby-abbey)"
+      }
+    }
+  },
+  "model": {
+    "file": "abbey-lodge.scad",
+    "turn": 8.5,
+    "parts": [{"id": "arch", "name": "Archway"}, {"id": "lodge", "name": "Lodge"}, {"id": "porch", "name": "New porch"}]
+  }
+}

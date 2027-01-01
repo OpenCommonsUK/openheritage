@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbey-lane-wall",
+  "geometry": {"type": "Point", "coordinates": [-0.60711493, 54.48825738]},
+  "properties": {
+    "name": "Wall by Abbey Lane",
+    "osm": "w718503480",
+    "ele": 56,
+    "how": "OpenStreetMap has this wall one to two metres too near the abbey, where it would hide the rebuilt arches. So it was moved to where the [laser survey](environment-agency-lidar) has it, and traced beside the arches from the [aerial photograph of 2012](environment-agency-aerial-photo).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial-photo"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial-photo", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The kind of stone, judged from [photographs of the site's other walls](commons-157304437)"
+      }
+    }
+  },
+  "model": {"file": "abbey-lane-wall.scad", "turn": 0}
+}

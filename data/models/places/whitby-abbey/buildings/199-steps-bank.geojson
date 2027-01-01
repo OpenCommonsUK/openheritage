@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "199-steps-bank",
+  "geometry": {"type": "Point", "coordinates": [-0.61126324, 54.48884436]},
+  "properties": {
+    "name": "Ground beside the 199 Steps",
+    "ele": 28,
+    "how": "The bank, the lane, the street at the foot and the paving at the top are from the [laser survey](environment-agency-lidar). The grass follows [a photograph from the steps](commons-56464439).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "What the lane, the street and the top are paved with"}
+    }
+  },
+  "model": {"file": "199-steps-bank.scad", "turn": 0, "lies_on_ground": true}
+}

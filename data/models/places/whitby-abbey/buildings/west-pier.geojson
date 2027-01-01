@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "west-pier",
+  "geometry": {"type": "Point", "coordinates": [-0.61364274, 54.49152303]},
+  "properties": {
+    "name": "West Pier",
+    "osm": "w288861502",
+    "ele": 0,
+    "how": "The outline is from OpenStreetMap, and the height of the deck from the [laser survey](environment-agency-lidar). It is drawn as a plain wall of stone with a paved top.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "Drawn up to 0.5 m higher than measured"},
+      "details": {
+        "basis": "guess",
+        "note": "The kind of stone, and how high the parapet is. The deck is drawn up to 0.5 m higher than the survey has it, to keep the ground under it"
+      }
+    },
+    "wikidata": "Q26545457"
+  },
+  "model": {"file": "west-pier.scad", "turn": 0}
+}

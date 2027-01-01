@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "westminster-bridge",
+  "geometry": {"type": "Point", "coordinates": [-0.12181561, 51.50084581]},
+  "properties": {
+    "name": "Westminster Bridge",
+    "osm": "w1254907848;w920237507;w920237508;w216998718;w369912041;w369912042;w369912043;w369912044;w369912045;w369912046",
+    "building": "bridge",
+    "ele": 3.25,
+    "how": "The pier centres follow [OpenStreetMap](openstreetmap). The laser survey gives the rise of the road. The profiles of the arches and lamps are estimates from the [view across the river](commons-1634181).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The deck rises from about 9 to 10.6 metres above sea level."},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The ribs, parapets, lamps and pier ends are simplified. The survey cannot see the underside of the deck."
+      }
+    },
+    "photos": ["commons-1634181"]
+  },
+  "model": {"file": "westminster-bridge.scad", "turn": -1.1}
+}

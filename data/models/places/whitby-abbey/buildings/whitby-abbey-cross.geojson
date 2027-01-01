@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "whitby-abbey-cross",
+  "geometry": {"type": "Point", "coordinates": [-0.60845454, 54.48901924]},
+  "properties": {
+    "name": "Whitby Abbey Cross",
+    "osm": "n11098379426",
+    "wikidata": "Q17526111",
+    "historic": "wayside_cross",
+    "ele": 51.5,
+    "how": "The [laser survey](environment-agency-lidar) gives its place and the height of its top, and the [aerial photograph of 2012](environment-agency-aerial-photo) the width of its steps. The steps, shaft and worn head are in proportion to that in [a photograph from the north-west](commons-157304572).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-aerial-photo"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Only the top was measured. The rest is in proportion, from the photograph."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The sides that the photograph doesn't show, and the shallow hollows down the shaft, which the official list calls fluted."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1148373"],
+    "description": "This medieval stone cross stands on a round flight of steps on the open ground between the abbey and the parish church. Its tall shaft is fluted, and only a worn stump is left at the top.",
+    "photos": ["commons-157304572"],
+    "view": {"center": [-0.60845, 54.48902], "zoom": 20.5, "pitch": 68, "bearing": 150}
+  },
+  "model": {"file": "whitby-abbey-cross.scad", "turn": 0}
+}

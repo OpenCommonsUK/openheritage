@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "field-fence",
+  "geometry": {"type": "Point", "coordinates": [-2.67713064, 51.69651021]},
+  "properties": {
+    "name": "Fence along the field",
+    "osm": "w990911286",
+    "ele": 12.72,
+    "how": "OpenStreetMap has a wall here, but [photographs from the field](commons-144773641) show only a light fence.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "How far apart its posts are, and its exact height. [A photograph of the south side](commons-165578210) shows temporary panels there"
+      }
+    },
+    "photos": ["commons-144773641", "commons-165578210"]
+  },
+  "model": {"file": "field-fence.scad", "turn": 0}
+}

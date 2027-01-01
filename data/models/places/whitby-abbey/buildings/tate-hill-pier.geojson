@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tate-hill-pier",
+  "geometry": {"type": "Point", "coordinates": [-0.61263692, 54.48930952]},
+  "properties": {
+    "name": "Tate Hill Pier",
+    "osm": "w100288535",
+    "ele": 0,
+    "how": "The outline is from OpenStreetMap, and the height of the deck from the [laser survey](environment-agency-lidar). It is drawn as a plain wall of stone with a paved top.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The kind of stone and the edge of the deck"}
+    }
+  },
+  "model": {"file": "tate-hill-pier.scad", "turn": 0}
+}

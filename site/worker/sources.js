@@ -3,7 +3,7 @@ import list from '../../data/datapackage.json' with { type: 'json' };
 import shared from '../../data/sources.json' with { type: 'json' };
 import { licence, SOFTWARE } from '../public/js/credits.js';
 import { versioned } from './files.js';
-import { OPEN_CODE, SITE, about, breadcrumb, escaped, layout, link, schema } from './layout.js';
+import { OPEN_CODE, REPOSITORY, SITE, about, breadcrumb, escaped, githubLink, layout, link, schema } from './layout.js';
 
 const terms = (id) => licence(id, (url, name) => ({ url, name })).map((t) => (t.url ? link(t.url, t.name) : escaped(t)));
 const table = (kind, columns, rows) =>
@@ -102,6 +102,7 @@ const main = ({ name, home, page, small }) => `
   ${breadcrumb([[home, name]])}
   <h1>Sources, credits and licence</h1>
   <p>The model, ground picture and data are released under the ${terms('ODbL-1.0')}. If you use them, credit “© OpenHeritage contributors” with a link to this page. No copyrighted map or photo was traced.</p>
+  <p>${githubLink('The files of this model, on GitHub', `${REPOSITORY}/tree/main/data/models/places/${home.split('/').pop()}`)}</p>
   <p>${OPEN_CODE}</p>
   <p>The icons beside links to official websites are the logos of those organisations. They belong to them and are not part of the ODbL data.</p>
   <h2>Sources</h2>

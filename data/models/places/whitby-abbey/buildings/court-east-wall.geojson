@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "court-east-wall",
+  "geometry": {"type": "Point", "coordinates": [-0.60827229, 54.48814642]},
+  "properties": {
+    "name": "Wall between the court and the abbey",
+    "osm": "w845719266",
+    "barrier": "wall",
+    "ele": 50.5,
+    "listing": ["NHLE 1148375"],
+    "how": "The line of the wall, its top and its piers are from the [laser survey](environment-agency-lidar). The two kinds of stone, the ledge between them and the shapes of the piers are from photographs of [the side towards the court](commons-157304437) and [from the north](commons-108866703).",
+    "photos": ["commons-157304437", "commons-157595085", "commons-108866703"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial-photo"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial-photo", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {
+    "file": "court-east-wall.scad",
+    "turn": 8.5,
+    "holds_ground": true,
+    "parts": [{"id": "wall", "name": "Wall"}, {"id": "bank", "name": "Edge of the abbey's field"}]
+  }
+}

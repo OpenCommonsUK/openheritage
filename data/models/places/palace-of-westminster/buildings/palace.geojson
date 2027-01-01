@@ -1,0 +1,41 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "palace",
+  "geometry": {"type": "Point", "coordinates": [-0.12476947, 51.49943895]},
+  "properties": {
+    "name": "Palace of Westminster",
+    "osm": "r1567699;w367642699;w367642700;w1144964408;w1144964448",
+    "wikidata": "Q62408",
+    "building": "government",
+    "architect": "Charles Barry, Augustus Pugin",
+    "ele": 4.3,
+    "how": "The [river front](commons-150464407) gives the spacing of the bays and the [view along the terrace](commons-175135731) shows the projecting ribs. The court plan follows [OpenStreetMap](openstreetmap) and the [aerial photograph](environment-agency-aerial-photo). The smaller roofs, carvings and court elevations are simplified.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["openstreetmap", "environment-agency-aerial-photo", "environment-agency-lidar"],
+        "note": "The ridges in the 2012 laser surface give the angles of St Stephen’s Hall and the north passage. Smaller court projections and the width of the terrace are approximate."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikipedia"],
+        "note": "Cross-sections of the survey give the flat tops and sloping sides of the chamber roofs, cross passages and river pavilions. Heights in one-metre rings around the lobby give the lower stages of the octagonal tower. The [91 m Central Tower](https://en.wikipedia.org/wiki/Palace_of_Westminster#Central_Tower) tapers above the last returns. The terrace edge and two awning heights follow the 2012 surface. The parapet and minor roof heights are estimates."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Bay widths follow the mapped projections. The awning stripes, dormers, mullions, carved panels, pinnacles and west entrance are reduced to simple shapes. Some court walls have no windows."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "group": "Buildings",
+    "description": "Two projecting pavilions frame the long river front. Behind them the octagonal Central Tower rises over the lobby between the two debating chambers. It was designed to ventilate the building.",
+    "photos": ["commons-150464407", "commons-175135731", "commons-52687480", "commons-35141393", "commons-173044049"],
+    "view": {"center": [-0.12457645, 51.49938777], "zoom": 16.9, "pitch": 65, "bearing": -88},
+    "listing": ["NHLE 1226284"]
+  },
+  "model": {"file": "palace.scad", "turn": -5.6}
+}

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import worker from './index.js';
+import { referred } from '../public/js/credits.js';
 import { prompt as givenToAgents } from './contribute.js';
 import { versioned } from './files.js';
 import { forget, lists } from './list.js';
@@ -437,11 +438,11 @@ test('each nation and organisation lists its places, and can be narrowed down by
   assert.match(wales, /<h1>Wales<\/h1>/);
   assert.match(wales, /\/place\/b-place/);
   assert.doesNotMatch(wales, /\/place\/a-place/);
-  assert.match(await text('/organisation/a-trust'), /<a href="https:\/\/www.a.example\/">a.example<\/a>/);
+  assert.match(await text('/organisation/a-trust'), /<a href="https:\/\/www.a.example\/\?ref=openheritage.uk">a.example<\/a>/);
   assert.match(await text('/organisation/a-trust'), /<h1>A Trust<\/h1>\s*<p>Looks after mills &#38; barns\.<\/p>/);
   assert.match(await text('/organisation/a-trust'), /name="description" content="Looks after mills &#38; barns\. 2 places looked after by A Trust/);
   // Each link has an icon: these two have no logo, so their websites have a globe.
-  assert.match(await text('/organisation/a-trust'), /<li><img class="site-icon" src="\/img\/sites\/website.svg" alt="" [^>]*><a href="https:\/\/www.a.example/);
+  assert.match(await text('/organisation/a-trust'), /<li><img class="site-icon" src="\/img\/sites\/website.svg" alt="" [^>]*><a href="https:\/\/www.a.example\/\?ref=openheritage.uk"/);
   assert.match(await text('/organisation/b-trust'), /sites\/opencharities.svg"[^>]*><a [^>]*>OpenCharities<[^]*sites\/opencompanies.svg"[^>]*><a [^>]*>OpenCompanies</);
   assert.equal((await (await ask('/organisation/a-trust.json', listed)).json()).description, 'Looks after mills & barns.');
   assert.doesNotMatch(await text('/organisation/b-trust'), /undefined/); // it has no description
@@ -743,9 +744,11 @@ test('a place links to its pages on official websites, with the icon of the orga
   const text = await (await ask('/place/c-place', known)).text();
   assert.match(
     text,
-    /<dt>Official website<\/dt><dd><img class="site-icon" src="\/img\/logos\/national-trust.svg"[^>]*><a href="https:\/\/b.example\/visit\/mill">b.example<\/a><br \/><a href="https:\/\/c.example\/mill">c.example<\/a><\/dd>/,
+    /<dt>Official website<\/dt><dd><img class="site-icon" src="\/img\/logos\/national-trust.svg"[^>]*><a href="https:\/\/b.example\/visit\/mill\?ref=openheritage.uk">b.example<\/a><br \/><a href="https:\/\/c.example\/mill\?ref=openheritage.uk">c.example<\/a><\/dd>/,
   );
   assert.match(text, /"sameAs":\["https:\/\/b.example\/visit\/mill"/);
+  assert.equal(referred('https://a.example/mill?id=2#top'), 'https://a.example/mill?id=2&ref=openheritage.uk#top');
+  assert.equal(referred('https://www.theforthbridges.org/forth-bridge/'), 'https://www.theforthbridges.org/forth-bridge/');
   assert.doesNotMatch(await (await ask('/place/b-place', listed)).text(), /Official website/);
 });
 
@@ -1214,6 +1217,7 @@ test('the sources have a page of their own', async () => {
   assert.match(text, /The code of this site is open too, under the <a href="[^"]*\/LICENSE">MIT Licence<\/a>/);
   assert.match(text, /<nav>the bar<\/nav>/);
   assert.match(text, /<a href="\/place\/a-place">A Place<\/a>/);
+  assert.match(text, /href="[^"]*\/openheritage\/tree\/main\/data\/models\/places\/a-place".*The files of this model, on GitHub/);
   assert.match(text, /<b>Shapes &#60;3<\/b><span><a href="https:\/\/a.example\/\?b&#38;c">A map<\/a>/);
   assert.match(text, /A barn<\/a><\/td><td>Unknown<\/td><td><a href="https:\/\/creativecommons.org\/licenses\/by-sa\/2.0\/">/);
   assert.match(text, /<div id="photos" data-from="https:\/\/files.openheritage.uk\/place\/a-place\/photo\/thumbs.json\?v=3">/);
