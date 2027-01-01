@@ -2,7 +2,7 @@
 import * as THREE from '../lib/three.js';
 import { F, json, file } from './frame.js';
 import { numbered } from './numbers.js';
-import { surfaces, repeats } from './paint.js';
+import { surfaces, stacked, repeats } from './paint.js';
 import { holds } from './mesh.js';
 import { clocksOf } from './clocks.js';
 import { elevFlat } from './terrain.js';
@@ -13,10 +13,10 @@ export let built;
 export const SHADE = `
 uniform highp sampler2DShadow uSh; uniform float uShOn; in vec3 vS;
 float shade(){ if(uShOn<.5) return 1.; vec3 q=vS; vec2 e=abs(q.xy-.5); float k=smoothstep(.5,.44,max(e.x,e.y)); if(k<=0.) return 1.; float s=0.,t=1./float(textureSize(uSh,0).x); for(int i=0;i<4;i++){ vec2 d=vec2(float(i&1)-.5,float(i>>1)-.5)*1.3*t; s+=texture(uSh,vec3(q.xy+d,q.z-.0006)); } return mix(1.,s*.25,k); }`;
-const VS = (mats) => `${AGE(mats)}
+const VS = (mats, far) => `${AGE(mats)}
 in vec2 aUv; out vec3 vP; out vec2 vUv; flat out float vMat; out vec3 vN; in vec4 aN; out vec3 vS; // aN has which way it faces and its material
 uniform float uLift; uniform mat4 uShM;
-void main(){ vP=position; vUv=aUv; vMat=aN.w; age(int(aN.w),position); vN=aN.xyz/32767.; vS=(uShM*vec4(position+vN*.09,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position.z-=uLift*gl_Position.w; }`;
+void main(){ vP=position; vUv=aUv; vMat=aN.w; age(int(aN.w),position); ${far ? 'vUp=9.;' : ''} vN=aN.xyz/32767.; vS=(uShM*vec4(position+vN*.09,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position.z-=uLift*gl_Position.w; }`;
 // Words in capitals such as GLASS are materials, listed in numbers.js.
 const FS = `precision highp float; precision highp sampler2DArray;
 ${GLSL}
@@ -217,14 +217,119 @@ async function bytes(name) {
   if (!r.ok) throw new Error(`${name} ${r.status}`);
   return r.arrayBuffer();
 }
-// Has a worker turn those into triangles, which takes seconds on a phone.
-function mesh(J, data, scale) {
+// Has a worker turn those into triangles, which takes seconds on a phone. For a place close by it has another `frame` than ours, and
+// paints the materials as well, in `size` pixels, because somebody may be moving the map by then.
+function mesh(J, data, scale, { frame = { ...F }, onto, size } = {}) {
   const worker = new Worker(new URL('./mesh-worker.js', import.meta.url), { type: 'module' });
   return new Promise((yes, no) => {
     worker.onmessage = ({ data: { answer, error } }) => (error ? no(new Error(error)) : yes(answer));
     worker.onerror = (e) => no(new Error(e.message || 'The mesh worker stopped')); // or it could not start
-    worker.postMessage({ frame: { ...F }, J, data, scale }, [data]);
+    worker.postMessage({ frame, J, data, scale, onto, size }, [data]);
   }).finally(() => worker.terminate());
+}
+// How far a face is along a ray, less than 0 if the ray meets its back, or infinity if it misses
+function strikes(p, index, t, o, d) {
+  const i = index[t * 3] * 3,
+    j = index[t * 3 + 1] * 3,
+    k = index[t * 3 + 2] * 3,
+    e1 = [p[j] - p[i], p[j + 1] - p[i + 1], p[j + 2] - p[i + 2]],
+    e2 = [p[k] - p[i], p[k + 1] - p[i + 1], p[k + 2] - p[i + 2]],
+    h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]],
+    A = e1[0] * h[0] + e1[1] * h[1] + e1[2] * h[2];
+  if (Math.abs(A) < 1e-9) return Infinity;
+  const s = [o[0] - p[i], o[1] - p[i + 1], o[2] - p[i + 2]],
+    u = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / A;
+  if (u < 0 || u > 1) return Infinity;
+  const Q = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]],
+    v = (d[0] * Q[0] + d[1] * Q[1] + d[2] * Q[2]) / A;
+  if (v < 0 || u + v > 1) return Infinity;
+  const T = (e2[0] * Q[0] + e2[1] * Q[1] + e2[2] * Q[2]) / A;
+  return T <= 0 ? Infinity : A < 0 ? -T : T;
+}
+// Where a ray enters the space that a feature takes, or null if it doesn't before `best`
+function crosses(q, o, d, best) {
+  let lo = 0,
+    hi = best;
+  for (let k = 0; k < 3; k++) {
+    const i = 1 / d[k],
+      a = (q[k] - 0.3 - o[k]) * i,
+      b = (q[k + 3] + 0.3 - o[k]) * i;
+    lo = Math.max(lo, Math.min(a, b));
+    hi = Math.min(hi, Math.max(a, b));
+  }
+  return lo > hi ? null : lo;
+}
+// The buildings of a place close by, as its neighbour's map shows them: only what stands there, with patterns of `size` pixels.
+export async function loadNear(J, url, leaveOut, size) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url} ${r.status}`);
+  const made = await mesh(J, await r.arrayBuffer(), repeats(J.mats), { frame: J.frame, onto: { ...F }, size }),
+    { index, pos, uv, look, feature, box, sets } = made,
+    seen = J.ids.map((id, f) => !leaveOut(id, f)),
+    group = new THREE.Group(),
+    map = stacked(made.painted, size),
+    aged = ageUniforms(1),
+    attributes = { position: [pos, 3], aUv: [uv, 2], aN: [look, 4] };
+  for (const name in attributes) attributes[name] = new THREE.BufferAttribute(...attributes[name]);
+  for (const [name, glass] of [
+    ['solid', false],
+    ['glass', true],
+  ]) {
+    const geometry = new THREE.BufferGeometry(),
+      own = sets[name].filter((_, i, all) => seen[feature[all[i - (i % 3)]]]);
+    for (const key in attributes) geometry.setAttribute(key, attributes[key]);
+    geometry.setIndex(new THREE.BufferAttribute(own, 1));
+    geometry.computeBoundingSphere();
+    const material = new THREE.ShaderMaterial({
+      glslVersion: THREE.GLSL3,
+      vertexShader: VS(J.mats, true),
+      fragmentShader: numbered(FS, J.mats),
+      side: THREE.DoubleSide, // walls that became thinner can be seen from behind
+      transparent: glass,
+      depthWrite: !glass,
+      uniforms: {
+        ...U,
+        ...SHADOW,
+        ...aged,
+        uMap: { value: map },
+        uHot: { value: 0 },
+        uInside: { value: 0 },
+        uLift: { value: 0 },
+      },
+    });
+    const one = new THREE.Mesh(geometry, material);
+    one.name = `near-${name}`;
+    one.renderOrder = glass ? 6 : 1;
+    group.add(one);
+  }
+  const drawn = J.ids.flatMap((_, f) => (seen[f] && box[f][0] < box[f][3] ? [box[f]] : []));
+  return {
+    group,
+    boxes: drawn,
+    drop() {
+      map.dispose();
+      aged.uGround.value.dispose();
+      for (const one of group.children) {
+        one.geometry.dispose();
+        one.material.dispose();
+      }
+    },
+    // How far along a ray its nearest building is, or infinity
+    pick(o, d, max) {
+      let best = Infinity;
+      for (const [f, q] of box.entries()) {
+        if (!seen[f]) continue;
+        const t = crosses(q, o, d, Math.min(best, max));
+        if (t === null) continue;
+        for (let k = made.first[f]; k < made.last[f]; k++) {
+          if (feature[index[k * 3]] !== f) continue;
+          const T = Math.abs(strikes(pos, index, k, o, d));
+          if (T < Math.min(best, max)) best = T;
+        }
+      }
+      return best;
+    },
+  };
 }
 export async function loadBuilt(size) {
   const [J, data] = await Promise.all([json('map-model.json'), bytes('map-model.bin')]),
@@ -309,26 +414,7 @@ export async function loadBuilt(size) {
   gone.visible = goneGlass.visible = false;
   const grounds = stood.map((f) => groundShadow(gone.geometry, f.box));
   for (const { mesh } of grounds) group.add(mesh);
-  // How far a face is along a ray, less than 0 if the ray meets its back, or infinity if it misses
-  const strike = (t, o, d) => {
-    const p = pos,
-      i = index[t * 3] * 3,
-      j = index[t * 3 + 1] * 3,
-      k = index[t * 3 + 2] * 3,
-      e1 = [p[j] - p[i], p[j + 1] - p[i + 1], p[j + 2] - p[i + 2]],
-      e2 = [p[k] - p[i], p[k + 1] - p[i + 1], p[k + 2] - p[i + 2]],
-      h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]],
-      A = e1[0] * h[0] + e1[1] * h[1] + e1[2] * h[2];
-    if (Math.abs(A) < 1e-9) return Infinity;
-    const s = [o[0] - p[i], o[1] - p[i + 1], o[2] - p[i + 2]],
-      u = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / A;
-    if (u < 0 || u > 1) return Infinity;
-    const Q = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]],
-      v = (d[0] * Q[0] + d[1] * Q[1] + d[2] * Q[2]) / A;
-    if (v < 0 || u + v > 1) return Infinity;
-    const T = (e2[0] * Q[0] + e2[1] * Q[1] + e2[2] * Q[2]) / A;
-    return T <= 0 ? Infinity : A < 0 ? -T : T;
-  };
+  const strike = (t, o, d) => strikes(pos, index, t, o, d);
   let shown = -1; // which of the features is the room that is open
   built = {
     group,
@@ -379,17 +465,7 @@ export async function loadBuilt(size) {
         hit = -1;
       for (let f = 0; f < J.ids.length; f++) {
         if (hidden(f)) continue;
-        const q = box[f];
-        let lo = 0,
-          hi = best;
-        for (let k = 0; k < 3; k++) {
-          const i = 1 / d[k],
-            a1 = (q[k] - 0.3 - o[k]) * i,
-            b1 = (q[k + 3] + 0.3 - o[k]) * i;
-          lo = Math.max(lo, Math.min(a1, b1));
-          hi = Math.min(hi, Math.max(a1, b1));
-        }
-        if (lo > hi) continue;
+        if (crosses(box[f], o, d, best) === null) continue;
         for (let t = first[f]; t < last[f]; t++) {
           if (of(t) !== f) continue;
           const T = Math.abs(strike(t, o, d));
