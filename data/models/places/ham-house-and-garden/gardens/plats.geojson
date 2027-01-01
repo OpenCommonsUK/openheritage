@@ -3,7 +3,7 @@
   "format": 1,
   "id": "plats",
   "drawn_as_in": "[2023..2025]",
-  "how": "The eight lawns and the gravel between them are traced from the brightness of the laser survey of 2023 and a photograph from straight above. Each year bulbs flower in the grass in patterns that change, and those are left out. The border below the terrace has lavender and herbs in photographs, and the rest of what grows there is a guess.",
+  "how": "The eight lawns and the gravel between them are traced from the brightness of the laser survey of 2023 and a photograph from straight above. Each year bulbs flower in the grass in patterns that change, and those are left out. The border below the terrace has lavender and herbs in photographs, and the one at the foot of the hedge has red, mauve and blue flowers. The rest of what grows there is a guess.",
   "keeps_trees": true,
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial"]},
@@ -253,6 +253,25 @@
           {"plant": "catmint", "share": 2},
           {"plant": "geranium", "share": 2},
           {"plant": "sage"},
+          {"plant": "ladys-mantle"}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 156}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "hedge-border",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.31363042, 51.44426318], [-0.31297516, 51.44443514], [-0.31298685, 51.44445255], [-0.31364212, 51.44428059], [-0.31363042, 51.44426318]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "salvia", "share": 3},
+          {"plant": "geranium", "share": 2},
+          {"plant": "catmint", "share": 2},
+          {"plant": "dahlia", "share": 2},
           {"plant": "ladys-mantle"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5, "front": 156}

@@ -210,10 +210,17 @@ module front_door() {
   // two columns of grey marble on carved pedestals carry an entablature over an arched door of 1610
   material("caen-stone") box([-1.75, -0.12, 0], [1.75, 0, 4.35]);
   material("marble") { slab(0.01, 0.2) difference() { translate([-1.3, 2.3]) square([2.6, 2.0]); arch("round", 1.6, 3.15); } }
-  material("blue-paint") for (s = [-1, 1]) box([s * 0.85 - 0.16, -0.25, 3.45], [s * 0.85 + 0.16, -0.2, 3.85]);
+  // the two coats of arms, one with a gold crown and one quartered, and the studs and scrolls carved round them
+  material("blue-paint") { box([-1.0, -0.25, 3.5], [-0.7, -0.2, 3.85]); for (q = [0, 1]) box([0.7 + q * 0.15, -0.25, 3.5 + q * 0.175], [0.85 + q * 0.15, -0.2, 3.675 + q * 0.175]); }
+  material("gold-paint") { box([-0.94, -0.27, 3.6], [-0.76, -0.24, 3.68]); for (x = [-0.92, -0.85, -0.78]) box([x - 0.02, -0.27, 3.68], [x + 0.02, -0.24, 3.76]); }
+  material("caen-stone") {
+    for (q = [0, 1]) box([0.7 + q * 0.15, -0.25, 3.675 - q * 0.175], [0.85 + q * 0.15, -0.2, 3.85 - q * 0.175]);
+    for (a = [0 : 15 : 180]) translate([0.93 * cos(a), -0.2, 2.35 + 0.93 * sin(a)]) rotate([90, 0, 0]) cylinder(r = 0.045, h = 0.05, $fn = 8);
+    for (s = [-1, 1], c = [[1.12, 3.6, 0.1], [1.12, 3.9, 0.1], [0.55, 3.8, 0.1], [0.5, 4.08, 0.08], [0.85, 4.1, 0.09], [1.1, 4.12, 0.07]]) translate([s * c[0], -0.2, c[1]]) rotate([90, 0, 0]) linear_extrude(0.04) difference() { circle(r = c[2], $fn = 12); circle(r = c[2] - 0.04, $fn = 12); }
+  }
   material("caen-stone") for (s = [-1, 1]) box([s * 0.95 - 0.15, -0.2, 0], [s * 0.95 + 0.15, 0, 2.3]);
-  translate([0, -0.13, 0]) material("dark-timber") slab(0.01, 0.02) arch("round", 1.62, 3.15);
-  material("brown-bronze") translate([0, -0.17, 0]) { for (x = [-0.4, 0.4], z = [0.55, 1.6]) translate([x, 0, z]) rotate([0, 45, 0]) cube([0.3, 0.05, 0.3], center = true); for (a = [0 : 15 : 180]) translate([0, 0, 2.36]) rotate([0, -a, 0]) box([0.15, -0.02, -0.02], [0.68, 0.02, 0.02]); }
+  translate([0, -0.13, 0]) material("brown-bronze") slab(0.01, 0.02) arch("round", 1.62, 3.15);
+  material("larch-boards") translate([0, -0.17, 0]) { for (x = [-0.4, 0.4], z = [0.55, 1.6]) for (s = [-1, 1]) { box([x + s * 0.33 - 0.025, -0.02, z - 0.45], [x + s * 0.33 + 0.025, 0.02, z + 0.45]); box([x - 0.33, -0.02, z + s * 0.45 - 0.025], [x + 0.33, 0.02, z + s * 0.45 + 0.025]); } for (x = [-0.4, 0.4], z = [0.55, 1.6]) translate([x, 0, z]) rotate([0, 45, 0]) cube([0.3, 0.05, 0.3], center = true); for (a = [0 : 15 : 180]) translate([0, 0, 2.36]) rotate([0, -a, 0]) box([0.15, -0.02, -0.02], [0.68, 0.02, 0.02]); }
   for (s = [-1, 1]) translate([s * 1.5, -0.75, 0]) {
     material("caen-stone") { box([-0.42, -0.42, 0], [0.42, 0.42, 0.25]); box([-0.34, -0.34, 0.25], [0.34, 0.34, 1.2]); box([-0.4, -0.4, 1.2], [0.4, 0.4, 1.32]); }
     material("granite") translate([0, 0, 1.32]) cylinder(r1 = 0.22, r2 = 0.19, h = 2.65, $fn = 16);

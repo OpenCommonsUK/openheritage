@@ -7,7 +7,7 @@ use <openheritage-1.scad>
 STEP = [7.8, 9.15];          // from the middle of one diamond to the edge of the next
 HALF = [6.35, 7.35];         // half of a diamond bed, across and along
 SIDES = [[-15.6, 15.55], [-18.35, 18.2]];  // the outside of the beds
-CONE = [1.25, 0.5];          // height and radius. The laser has 1.0 to 1.1 m, and seldom hits a tip
+CONE = [1.25, 0.56];          // height and radius. The laser has 1.0 to 1.1 m, and seldom hits a tip
 GROUND = 0.0;
 YEW = "yew-hedge";
 BEAM = "hedge";              // hornbeam is a fresher green than yew
@@ -23,13 +23,13 @@ BEDS = concat([for (d = DIAMONDS) diamond(d)], TOPS, ENDS);
 module box_edge(bed) {
   middle = [for (k = [0, 1]) (min([for (p = bed) p[k]]) + max([for (p = bed) p[k]])) / 2];
   module ring(w, grow = 0) difference() { offset(delta = grow) polygon(bed); offset(delta = -w) polygon(bed); }
-  material("box-hedge") translate([0, 0, GROUND - 0.25]) linear_extrude(0.53) ring(0.34);
-  material("clipped-top") translate([0, 0, GROUND + 0.27]) linear_extrude(0.03) ring(0.3, -0.03);
+  material("box-hedge") translate([0, 0, GROUND - 0.25]) linear_extrude(0.58) ring(0.36);
+  material("clipped-top") translate([0, 0, GROUND + 0.32]) linear_extrude(0.03) ring(0.3, -0.03);
 }
 module cones(bed) for (i = [0 : len(bed) - 1]) {
   a = bed[i];  b = bed[(i + 1) % len(bed)];
   c = [for (k = [0, 1]) let (s = [for (p = bed) p[k]]) (min(s) + max(s)) / 2];
-  for (p = [a + (c - a) * 0.055, (a + b) / 2]) translate([p[0], p[1], GROUND - 0.1]) clipped_cone(CONE[0] + 0.1, CONE[1], blunt = 0.1, plant = YEW, sides = 12);
+  for (p = [a + (c - a) * 0.055, (a + b) / 2]) translate([p[0], p[1], GROUND - 0.1]) clipped_cone(CONE[0] + 0.1, CONE[1], blunt = 0.1, plant = YEW, sides = 20);
 }
 
 part("parterre") for (b = BEDS) { box_edge(b); cones(b); }
