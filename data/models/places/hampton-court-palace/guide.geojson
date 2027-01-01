@@ -264,6 +264,70 @@
         "view": {"center": [-0.34024141, 51.40408305], "zoom": 18, "pitch": 65, "bearing": 120},
         "photos": ["commons-193323202", "commons-156912846"]
       }
+    },
+    {
+      "type": "Feature",
+      "id": "the-privy-garden",
+      "geometry": {"type": "Point", "coordinates": [-0.33735, 51.4016]},
+      "properties": {
+        "name": "The Privy Garden",
+        "group": "Viewpoints",
+        "photos": ["commons-98159698", "commons-126711071"],
+        "description": "King William III's palace looks out on its private garden, which was replanted in the 1990s to match how it looked in 1702. You need a ticket.",
+        "how": "The spot is close to where [the south front](commons-98159698) and [the garden's clipped trees](commons-126711071) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.33735, 51.4016], "to": [-0.3376, 51.403]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "across-the-round-pond",
+      "geometry": {"type": "Point", "coordinates": [-0.33405, 51.40288]},
+      "properties": {
+        "name": "Across the round pond",
+        "group": "Viewpoints",
+        "photos": ["commons-157067311"],
+        "description": "The long east front stands behind a round pond and rows of very old yews, cut into the shape of mushrooms.",
+        "how": "The spot is close to where [the east front](commons-157067311) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.33405, 51.40288], "to": [-0.3369, 51.4033]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-pond-gardens",
+      "geometry": {"type": "Point", "coordinates": [-0.33835, 51.40245]},
+      "properties": {
+        "name": "The Pond Gardens",
+        "group": "Viewpoints",
+        "description": "These sunken gardens began as ponds that kept fish for the king's kitchens. You need a ticket.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-0.33835, 51.40245], "to": [-0.3384, 51.4028]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-great-gatehouse",
+      "geometry": {"type": "Point", "coordinates": [-0.3402, 51.40365]},
+      "properties": {
+        "name": "The Great Gatehouse",
+        "group": "Viewpoints",
+        "photos": ["commons-156911890"],
+        "description": "This is how most visitors first see the palace. Cardinal Wolsey built the brick gatehouse, and King Henry VIII took the palace over from him.",
+        "how": "We chose the spot on the map, to give a view like the one in the photograph of [the west front from the grounds](commons-156911890).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.3402, 51.40365], "to": [-0.3385, 51.4035]}
+      }
     }
   ]
 }
