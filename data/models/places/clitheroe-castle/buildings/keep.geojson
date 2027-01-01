@@ -1,0 +1,60 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "keep",
+  "geometry": {"type": "Point", "coordinates": [-2.39317751, 53.87080591]},
+  "properties": {
+    "name": "The Keep",
+    "group": "Buildings",
+    "osm": "w53573360;w1429029981;w1429029985",
+    "listing": ["NHLE 1071553", "NHLE 1016196"],
+    "wikidata": "Q5134437",
+    "building": "yes",
+    "historic": "castle",
+    "start_date": "118X~",
+    "ele": 115.7,
+    "description": "A small square tower of limestone, about 11 m across and 13 m high, with a stair turret in its north corner. Its walls are 2.7 m thick at the foot, so there is little room inside. It is one of the smallest Norman keeps still standing in England. The big hole in one side is often blamed on Cromwell's guns, but it probably came from slow decay. The path along the top of the wall round it has views to Pendle Hill.",
+    "how": "The position, size and heights are from the [laser survey](environment-agency-lidar) of 2018, and the plan is from [a survey of 2008](oxford-archaeology-2008). The [hole and the lower door](commons-43682993), the [two barred openings](commons-43683066) and the [slits beside the turret](commons-157789570) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "oxford-archaeology-2008"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Which stones have fallen from the wall tops is made up. Photographs show the Union flag, the flag of England and a bare pole. No photograph from outside shows the north-east side close up"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"], "note": "Attributed to Robert de Lacy, who died in 1193"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "listing": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "events": [{"date": "1848", "what": "restored", "sources": ["wikipedia", "oxford-archaeology-2008"]}],
+    "photos": [
+      "commons-43682993",
+      "commons-152436156",
+      "commons-150138340",
+      "commons-116108514",
+      "commons-43683066",
+      "commons-126668623",
+      "commons-157789570",
+      "commons-104635960",
+      "commons-108057759",
+      "commons-11146487"
+    ],
+    "view": {"center": [-2.3931, 53.87078], "zoom": 19.3, "pitch": 68, "bearing": -25}
+  },
+  "model": {
+    "file": "keep.scad",
+    "turn": 45,
+    "parts": [
+      {"id": "keep", "name": "Keep"},
+      {"id": "flag", "name": "Flag", "evidence": {"heights": {"basis": "photographs", "sources": ["wikimedia-commons"]}}},
+      {
+        "id": "wall",
+        "name": "Wall round the keep",
+        "evidence": {"start_date": {"basis": "guess", "note": "It may be older than the keep. It was rebuilt in the middle of the 19th century"}}
+      },
+      {"id": "steps", "name": "Steps up the crag", "evidence": {"outline": {"basis": "measured", "sources": ["oxford-archaeology-2008"]}}}
+    ]
+  }
+}

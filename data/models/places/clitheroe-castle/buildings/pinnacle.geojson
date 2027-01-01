@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "pinnacle",
+  "geometry": {"type": "Point", "coordinates": [-2.39336535, 53.86967837]},
+  "properties": {
+    "name": "The Pinnacle",
+    "group": "Buildings",
+    "osm": "n13011682655",
+    "listing": ["NHLE 1071555"],
+    "historic": "monument",
+    "ele": 92.98,
+    "how": "The laser survey gives the place, the plinth and the height of the cornice. The carving, the crocketed roof and the height of its tip follow photographs from [the north](commons-142320555), [the south](commons-114097098) and [further off](commons-155490647).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {
+        "basis": "guess",
+        "note": "The very top, 6.6 metres, is scaled from [a photograph](commons-155490647) and could be 0.3 metres out. The plinth and the cornice are measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"]
+      },
+      "details": {
+        "basis": "photographs",
+        "note": "The four beasts are all drawn alike, and the crowned letters and badges are plain shields",
+        "sources": ["wikimedia-commons"]
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "description": "This carved turret was made for the Houses of Parliament when they were rebuilt in the middle of the 19th century. Sir William Brass, the town's MP, gave it to Clitheroe in 1937 to mark the coronation of George VI. Beasts with shields sit round its foot.",
+    "start_date": "18XX",
+    "events": [{"date": "1937", "what": "moved", "note": "From the Houses of Parliament in London", "sources": ["historic-england-list", "wikipedia"]}],
+    "photos": ["commons-142320555", "commons-114097098", "commons-155490647"],
+    "view": {"center": [-2.393365, 53.869678], "zoom": 20.7, "pitch": 70, "bearing": 45}
+  },
+  "model": {"file": "pinnacle.scad", "turn": 19}
+}
