@@ -31,6 +31,7 @@
     "canna-and-sanday": {"pull-204": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "cheddar-gorge": {"pull-375": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "clifton-suspension-bridge": {"pull-280": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 840000}}},
+    "clitheroe-castle": {"pull-436": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "cliveden": {
       "pull-199": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}]}},
       "pull-329": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
@@ -144,6 +145,7 @@
       "pull-106": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
       "rebuild-2026-12-29": {"hidden": true}
     },
+    "monmouth-castle": {"pull-437": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "muckle-flugga-lighthouse": {
       "pull-259": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}]}},
       "pull-283": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
@@ -167,6 +169,7 @@
     },
     "stirling-castle": {"pull-124": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 6410000}}},
     "stonehenge": {"pull-128": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "strawberry-hill-house": {"pull-460": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "the-mournes": {
       "pull-57": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Fable", "version": "5.2"}]}},
       "pull-66": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Fable", "version": "5.2"}]}},
@@ -174,7 +177,11 @@
       "pull-106": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
       "pull-116": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Fable", "version": "5.2"}]}}
     },
+    "tintern-abbey": {"pull-440": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "tower-of-london": {"pull-169": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "wellington-arch": {"pull-459": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "whalley-abbey-gatehouse": {"pull-439": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "whitby-abbey": {"pull-435": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
     "york-cold-war-bunker": {
       "pull-315": {
         "built_using": {
