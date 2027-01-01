@@ -121,6 +121,7 @@ def only(slug, *kinds):
         (f"{CAUSEWAY}/place.json", '"sea": ', '"sea": 5, "was": ', only("giants-causeway", "model", "landscape")),
         (f"{CAUSEWAY}/place.json", '"zoom": ', '"zoom": 1', only("giants-causeway", "model")),
         (f"{CAUSEWAY}/photos.csv", ",960,", ",961,", only("giants-causeway", "model", "photo")),
+        (f"{CLUMBER}/trees.csv", "", "id,species\n", only("clumber-park", "model", "landscape")),
         (f"{CAUSEWAY}/README.md", "", "words", only("giants-causeway")),
         # A place's line in the list
         ("data/places.geojson", '"name": "Clumber Park"', '"name": "Clumber"', only("clumber-park", "model", "landscape")),

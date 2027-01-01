@@ -19,6 +19,7 @@ from .osm import Osm
 
 RECORDED, WOOD, UNKNOWN, GUESSED = 0, 1, 2, 4
 SHORTEST, TALLEST = 2.2, 42  # metres. Anything taller is a bird, or a pylon
+PLAIN = ("broadleaf", "conifer")  # they say only whether a tree keeps its leaves
 OVER = 5  # metres that a crown can hang over a road from beside it
 CROWN = 6  # metres round a tree on OpenStreetMap that its crown is taken to reach at least
 SHRUB = 4  # metres. Shorter than this is a shrub
@@ -162,6 +163,8 @@ def run(job):
             continue
         shapes = [LineString(osm.line(way)).buffer(rule["within"]) if "within" in rule else osm.area(way) for way in rule["osm"]]
         chosen = (burn(shapes, box, 1)[row, column] > 0) & _tall(rule, height)
+        if rule["plant"] in PLAIN:
+            chosen &= ~_named(kind, known, number)
         name(rule["plant"], chosen, RECORDED, rule.get("every", False))
     stands_there = ~_mistaken(job.settings.get("no_tree", []), job.grid, trunks, len(x))
     x, y, height, spread, kind, known = (each[stands_there] for each in (x, y, height, spread, kind, known))
@@ -178,6 +181,11 @@ def run(job):
     spread[slim] = np.minimum(spread[slim], np.maximum(height[slim] * SLIM, 0.8))
     np.savez(job.work / "trees.npz", x=x, y=y, height=height, spread=spread, kind=kind, known=known, kinds=np.array(kinds))
     print(f"  {len(x):,} trees: " + ", ".join(f"{n:,} {kinds[k]}" for k, n in Counter(kind.tolist()).most_common(8)))
+
+
+def _named(kind, known, number):
+    """Which trees are recorded as one kind. A line that says only that everything here is broadleaved knows less about them."""
+    return (known == RECORDED) & ~np.isin(kind, [number[plant] for plant in PLAIN])
 
 
 def _tall(rule, height):
