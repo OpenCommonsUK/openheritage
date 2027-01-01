@@ -27,6 +27,7 @@ import { EVERY, addPlaces, allHere, follow as openPlace, showUpTo, loadPlaces, p
 import { licence, listing, referred } from './credits.js';
 import { enlarge } from './lightbox.js';
 import { sayView, readView } from './camera-link.js';
+import { lookUp, STEEPEST } from './look-up.js';
 import { addGrades, addresses, chosen, ending, howFar, inShort, isViewpoint, links, onMapOf, parts, tabbed } from './guide.js';
 
 const $ = (id) => document.getElementById(id),
@@ -135,7 +136,6 @@ async function start() {
 // The map itself, with the whole country on it. There is only one, and places come and go on it.
 let begun;
 const FURTHEST = 3,
-  STEEPEST = 84, // degrees. At 90 it would look level
   LEVEL = ((90 - STEEPEST) * Math.PI) / 180,
   CLOSEST = 23.9, // about 4 metres from the ground. Layers can only show below 24
   clamp = (n, least, most) => Math.min(most, Math.max(least, n));
@@ -247,6 +247,13 @@ async function makeMap() {
       },
     },
   });
+  looking = lookUp(map, {
+    metres: (zoom) => screens() / (512 * 2 ** zoom * F.scale),
+    zoomAt: (away) => Math.log2(screens() / (512 * F.scale * away)),
+    ready: () => measured && !S.all && !S.walking,
+    built: () => W?.built,
+    still: () => still.matches,
+  });
   // Before anything is drawn, or the map would jump aside for the panel later. A new map takes no padding itself.
   map.jumpTo(camera(D ? opening || linked(D.view) : linked({ ...country(map, pad), back: 0 })));
   map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'top-right');
@@ -256,6 +263,7 @@ async function makeMap() {
   map.getCanvas().setAttribute('aria-label', 'Map. Arrow keys move, plus and minus zoom, Shift with arrow keys turns and tilts.');
   window.addEventListener('resize', () => {
     fit();
+    looking.again();
     far();
   });
   box = el('div', { className: 'labels' });
@@ -321,7 +329,8 @@ async function bring(slug) {
   lay(slug);
   if (direct && !touched) {
     const to = camera(opening || linked(D.view)); // a viewpoint needs the heights to say where that is
-    map.jumpTo({ ...to, elevation: elevFlat(...lngLatToFlat(...to.center)) }); // as high as the ground there, which takes longer to load
+    looking.release({ pitch: to.pitch, jumps: true });
+    map.jumpTo({ elevation: elevFlat(...lngLatToFlat(...to.center)), ...to }); // as high as the ground there, which takes longer to load
   }
   names();
   upTo();
@@ -405,6 +414,7 @@ function clear() {
   if (S.past) showPast(false);
   if (map) {
     if (S.walking) stop();
+    looking.down();
     mark(null);
     walk(null);
     map.getSource('former').setData(BLANK);
@@ -680,23 +690,28 @@ function stand({ from, to, height = 1.6, ...v }) {
 const smaller = () => (small.matches ? 0.75 : $('stage').clientWidth < 1000 ? 0.35 : 0),
   camera = (view) => {
     const { own, back = smaller(), ...v } = stand(view);
-    return { ...v, zoom: v.zoom - back, padding: pad() };
+    return { ...looking.raised({ ...v, zoom: v.zoom - back }), padding: pad() };
   };
 // Move the camera to a view. If it is the visitor's `own`, and not that of what is open, the address says it.
 function go(v, ms = 3200) {
   if (!map) return void (opening = v);
   if (arriving && touched) return; // it stays where they put it
-  const to = camera(v),
-    why = v.own ? { own: true } : { going: true };
-  if (still.matches || arriving) map.jumpTo(to, why);
+  const why = v.own ? { own: true } : { going: true },
+    jumps = still.matches || arriving,
+    up = !jumps && v.pitch > STEEPEST,
+    to = camera(up ? { ...v, pitch: STEEPEST } : v);
+  const high = looking.release({ pitch: to.pitch, then: up && v.pitch, jumps, data: why });
+  if (jumps) map.jumpTo(to, why);
   else {
     const low = map.getCenterElevation();
     map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 }, why);
-    if (v.from && measured) landing = { low, high: elevFlat(...lngLatToFlat(...to.center)), start: performance.now(), ms };
+    if ((v.from && measured) || high)
+      landing = { low, high: measured && !S.all ? elevFlat(...lngLatToFlat(...to.center)) : 0, start: performance.now(), ms };
   }
 }
 // The map only knows how high the ground is where it has loaded it, and until then a flight ends as high as where it began. That is
-// nothing from far away, but a long drop for somebody standing there. So this says how high the ground is on the way to a viewpoint.
+// nothing from far away, but a long drop for somebody standing there. So this says how high the ground is on the way to a viewpoint,
+// and on the way from a view that looked up, whose middle was in the air.
 let landing = null;
 const lands = () => {
   if (!landing) return {};
@@ -705,24 +720,30 @@ const lands = () => {
 };
 // Once a visitor has moved the map, where the camera is stays in the address after the #, so that a link shows exactly the same.
 // The address of a view that comes with a place or a building needs nothing more. Moving isn't a step that Back undoes.
-let own = false, // whether the camera is where the visitor put it
+let looking = null, // what lets the camera look up
+  own = false, // whether the camera is where the visitor put it
   keeping;
 // The shorter side of the part of the map that the panel leaves free, in pixels. What fits in it here has to fit on other screens.
-const room = () => {
+// From a spot where it looks up, the camera can't stand further back on a smaller screen, so only the height of the window counts.
+const room = (pitch = 0) => {
+  if (pitch > STEEPEST) return Math.max(100, $('stage').clientHeight);
   const { left, bottom } = pad();
   return Math.max(100, Math.min($('stage').clientWidth - left, $('stage').clientHeight - bottom));
 };
-const viewHere = () => readView(location.hash, room()),
+const viewHere = () => readView(location.hash, room),
   linked = (v) => viewHere() || v, // what the address says goes before the view that something comes with
   hashHere = () => (viewHere() ? location.hash : ''); // and not that of the skip link
+function viewNow() {
+  const up = looking.said();
+  if (up) return { ...up, lng: up.center[0], lat: up.center[1] };
+  return { ...map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
+}
 function keepView() {
   clearTimeout(keeping);
   keeping = setTimeout(() => {
     // Browsers only allow so many changes to the address, so it waits until the map is still
     if (map.isMoving() || S.walking || (busy && !S.all)) return;
-    const hash = own
-      ? sayView({ ...map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() }, room())
-      : '';
+    const hash = own ? sayView(viewNow(), room(map.getPitch())) : '';
     if (hash !== hashHere()) history.replaceState(history.state, '', location.pathname + location.search + hash);
   }, 300);
 }
@@ -731,7 +752,7 @@ function keepView() {
 function outside({ center, zoom, pitch, bearing, elevation: loaded }) {
   const known = lands(),
     { elevation = loaded } = known;
-  if (!W || zoom < 15) return known;
+  if (!W || zoom < 15 || looking.keeps()) return known;
   const [tilt, turn] = [pitch, bearing].map((a) => (a * Math.PI) / 180),
     back = [-Math.sin(turn) * Math.sin(tilt), -Math.cos(turn) * Math.sin(tilt), Math.cos(tilt)], // from the ground to it
     away = screens() / (512 * 2 ** zoom * F.scale),
@@ -754,6 +775,7 @@ function outside({ center, zoom, pitch, bearing, elevation: loaded }) {
 function wheel(event) {
   const e = event.originalEvent;
   if (e.deltaY) own = touched = true; // MapLibre doesn't say that a move came from the wheel
+  if (looking.is()) event.preventDefault();
   if (!W || !view.ready || map.getZoom() < 15 || !e.deltaY || e.shiftKey) return;
   if (!aim || Math.hypot(e.clientX - aim.x, e.clientY - aim.y) > 10) {
     const box = map.getCanvas().getBoundingClientRect(),
@@ -769,7 +791,10 @@ function wheel(event) {
       goal: 0,
     };
   }
-  if (!aim) return;
+  if (!aim) {
+    if (looking.is()) looking.forward(-clamp(e.deltaY * (e.deltaMode === 1 ? 40 : 1), -200, 200) / 300, { own: true });
+    return;
+  }
   event.preventDefault();
   // As much for each turn of a wheel or slide on a trackpad as MapLibre does, which tells them apart like this too
   const delta = e.deltaY * (e.deltaMode === 1 ? 40 : 1),
@@ -793,8 +818,13 @@ function approach(to, before) {
       done = still.matches || Math.abs(left) < 0.003;
     const now = done ? to.goal : to.now + left * (1 - Math.exp(-Math.max(0, time - before) / 90)),
       far = to.far / 2 ** now,
-      eye = to.on.map((v, k) => v - to.way[k] * far),
-      [tilt, turn] = [map.getPitch(), map.getBearing()].map((a) => (a * Math.PI) / 180),
+      eye = to.on.map((v, k) => v - to.way[k] * far);
+    if (looking.is()) {
+      to.now = now;
+      looking.stand(eye, { aimed: true });
+      return void (done || approach(to, time));
+    }
+    const [tilt, turn] = [map.getPitch(), map.getBearing()].map((a) => (a * Math.PI) / 180),
       ahead = [Math.sin(turn) * Math.sin(tilt), Math.cos(turn) * Math.sin(tilt), -Math.cos(tilt)],
       ground = groundHit({ o: eye, d: ahead });
     // What is in the middle of the view has to be on the ground for the map, and no nearer than its closest zoom
@@ -818,7 +848,8 @@ function compass() {
       flat = Math.abs(now.bearing) < 0.5 && now.pitch < 0.5,
       to = before || (flat && D && !S.all ? { bearing: D.view.bearing, pitch: D.view.pitch } : { bearing: 0, pitch: 0 });
     before = before || flat ? null : now;
-    map.easeTo({ ...to, duration: 1000 }, { compass: true });
+    if (looking.is() || to.pitch > STEEPEST) looking.glideTo(to.pitch, to.bearing, 1000, { compass: true });
+    else map.easeTo({ ...to, duration: 1000 }, { compass: true });
   };
   const turned = (e) => {
     if (!e.compass) before = null;
@@ -827,6 +858,13 @@ function compass() {
   map.on('pitchstart', turned);
   const button = document.querySelector('.maplibregl-ctrl-compass');
   button.title = 'Face north, or turn back';
+  // MapLibre tilts the needle as much as the map, and so nothing of it shows when that is level
+  const needle = () => {
+    const tilt = Math.min(75, map.getPitch());
+    button.firstElementChild.style.transform = `scale(${1 / Math.cos((tilt * Math.PI) / 180) ** 0.5}) rotateX(${tilt}deg) rotateZ(${-map.getBearing()}deg)`;
+  };
+  map.on('pitch', needle);
+  map.on('rotate', needle);
   button.setAttribute('aria-label', button.title);
 }
 // Says how to turn the map, which nothing on the screen shows, on the first few visits or until somebody does it or closes this.
@@ -1724,7 +1762,7 @@ function open(q, move = true, replace = false) {
           textContent: 'Go closer',
           onclick: () => {
             const g = flatToLngLat(p.at[0], p.at[1]);
-            map.flyTo({ center: g, zoom: 19, pitch: 70, padding: pad(), duration: still.matches ? 0 : 2000 }, { own: true });
+            go({ center: g, zoom: 19, pitch: 70, back: 0, own: true }, 2000);
           },
         }),
       ),
