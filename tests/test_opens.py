@@ -8,7 +8,7 @@ import pytest
 
 from pipeline import opens
 
-FINE = {"stands": 3, "share": 0.2, "name": "cross"}
+FINE = {"stands": 3, "share": 0.2, "surface": 2.0, "name": "cross"}
 SHADER = """THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false
 
 Material Name:
@@ -32,6 +32,12 @@ def test_a_program_that_the_graphics_card_turned_down_is_a_fault_even_if_the_map
 
 def test_buildings_that_are_not_drawn_are_a_fault_even_if_nothing_is_said():
     assert opens.faults([], FINE | {"share": 0.0}) == ["The buildings aren't drawn. It looked at cross"]
+
+
+def test_a_place_with_only_a_long_hedge_is_judged_by_how_little_a_hedge_covers():
+    hedge = FINE | {"surface": 0.04, "share": 0.0018}  # as at Badbury Rings
+    assert opens.faults([], hedge) == []
+    assert opens.faults([], hedge | {"share": 0.0}) == ["The buildings aren't drawn. It looked at cross"]
 
 
 def test_a_map_that_never_opens_is_a_fault():

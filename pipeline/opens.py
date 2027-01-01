@@ -23,6 +23,7 @@ WINDOW = 900, 600
 WAIT = 600  # seconds for a place. A computer without a graphics card is slow
 AFTER = 45  # seconds that a map gets to finish after something in it went wrong
 DRAWN = 0.01  # how much of the picture has to be different without the buildings, when it looks at the largest
+THIN = 0.02  # less than that is enough for a long hedge or wall: this times its surface, as a share of a square as wide as it is long
 SAYS = """<script>
   // First on the page, so that nothing goes wrong before it listens
   const TELL = (what, about) => fetch(`/tell/${what}`, { method: 'POST', body: JSON.stringify(about) });
@@ -102,6 +103,7 @@ LOOKS = """<script type="module">
       stands: stands.size,
       name: built.ids[largest],
       share: different(withThem.data, without.data),
+      surface: stands.get(largest) / long(largest) ** 2,
     });
   }
 </script>
@@ -197,7 +199,7 @@ def faults(wrong, found):
     said = [_short(words) for words in dict.fromkeys(wrong)]
     if not found:
         said.append("The map didn't finish loading")
-    elif found["stands"] and found["share"] < DRAWN:
+    elif found["stands"] and found["share"] < min(DRAWN, THIN * found["surface"]):
         said.append(f"The buildings aren't drawn. It looked at {found['name']}")
     return said
 
