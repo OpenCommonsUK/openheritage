@@ -17,4 +17,4 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Statues on horseback | [statues-on-horseback](buildings/statues-on-horseback.geojson) | [w1395753985](https://www.openstreetmap.org/way/1395753985), [w1395753986](https://www.openstreetmap.org/way/1395753986), [n25507035](https://www.openstreetmap.org/node/25507035), [n587985997](https://www.openstreetmap.org/node/587985997) |
 | The Cenotaph | [the-cenotaph](buildings/the-cenotaph.geojson) | [w1222922473](https://www.openstreetmap.org/way/1222922473), [NHLE 1357354](https://historicengland.org.uk/listing/the-list/list-entry/1357354), [Q2896743](https://www.wikidata.org/wiki/Q2896743) |
 
-Another 204 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 150 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

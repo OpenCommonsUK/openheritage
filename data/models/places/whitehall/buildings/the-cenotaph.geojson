@@ -12,7 +12,8 @@
     "listing": ["NHLE 1357354"],
     "start_date": "1920",
     "architect": "Edwin Lutyens",
-    "description": "The nation's war memorial stands in the middle of the road, and its name means an empty tomb. Edwin Lutyens designed it in wood and plaster for the peace parade of 1919, and it was so loved that it was built again in Portland stone by November 1920. Hardly a line of it is straight: its sides would meet about 300 metres up.",
+    "artist_name": "Francis Derwent Wood",
+    "description": "The nation's war memorial stands in the middle of the road, and its name means an empty tomb. Edwin Lutyens designed it in wood and plaster for the peace parade of 1919, and it was so loved that it was built again in Portland stone by November 1920. Francis Derwent Wood carved its wreaths. Hardly a line of it is straight: its sides would meet about 300 metres up.",
     "how": "The steps, the shoulders and the top are from the [laser survey](environment-agency-lidar). The setbacks, the wreaths and the flags come from photographs of [the west side](commons-128795791), [the north end](commons-15903905) and [the east side at night](commons-131744856).",
     "photos": [
       "commons-32768399",
@@ -36,9 +37,10 @@
       },
       "description": {"basis": "recorded", "sources": ["english-heritage", "wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["english-heritage"]},
-      "architect": {"basis": "recorded", "sources": ["english-heritage"]}
+      "architect": {"basis": "recorded", "sources": ["english-heritage"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "view": {"center": [-0.126088, 51.502675], "zoom": 20, "pitch": 62, "bearing": -40}
+    "view": {"center": [-0.126087, 51.502697], "zoom": 19.9, "pitch": 60, "bearing": -16}
   },
   "model": {"file": "the-cenotaph.scad", "turn": 0, "parts": [{"id": "stone", "name": "The stone"}, {"id": "flags", "name": "Flags"}]}
 }

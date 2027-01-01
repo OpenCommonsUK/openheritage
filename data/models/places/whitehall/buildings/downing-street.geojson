@@ -38,7 +38,7 @@
       "description": {"basis": "recorded", "sources": ["gov-uk-downing-street"]},
       "start_date": {"basis": "recorded", "sources": ["gov-uk-downing-street"]}
     },
-    "view": {"center": [-0.12762, 51.503351], "zoom": 18.6, "pitch": 58, "bearing": 8}
+    "view": {"center": [-0.127693, 51.503335], "zoom": 20.3, "pitch": 72, "bearing": -62}
   },
   "model": {
     "file": "downing-street.scad",

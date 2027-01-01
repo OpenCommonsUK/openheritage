@@ -4,6 +4,8 @@ use <openheritage-1.scad>
 // lower beside the park. The outline is from OpenStreetMap, and the heights of the parapets and the towers from the laser
 // survey of 2020. The rows of windows are read from photographs.
 STONE = "portland-stone";
+$court = false; // whether a wall is in a court, where the windows are plainer
+$fn = 5; // sides of half an arch: there are about 900 windows
 TOP = 27.4; // parapet
 CORNICE = 26.1;
 BASE = -4.5;
@@ -35,23 +37,23 @@ COURTS = [
 PLAIN = [[0.7, 1.15, 1.9], [4.4, 1.4, 3.1], [10.3, 1.5, 4], [16.9, 1.25, 2.6], [21.6, 1.15, 1.6]];
 GRAND = [[1.5, 1.7, 3.9], [8.8, 1.8, 4.6], [17, 1.8, 4.8]];
 
-module bay(row, k) translate([0, 0, row[0]]) opening(row[2] > 1.7 ? "round" : "flat", row[1], row[2], depth = 0.45, fill = "window-glass", sides = STONE);
+module bay(row, k) translate([0, 0, row[0]]) opening(row[2] > 2.7 && !$court ? "round" : "flat", row[1], row[2], depth = 0.45, fill = "window-glass", sides = STONE);
 // What stands out round a window: its arch or its hood, its sill, and the bars of the sash
 module dress(row, grand) translate([0, 0, row[0]]) {
   material(STONE) {
-    translate([0, 0.01, 0]) rotate([90, 0, 0]) linear_extrude(0.13) difference() { arch(row[2] > 1.7 ? "round" : "flat", row[1] + 0.6, row[2] + 0.3); translate([0, -0.1]) arch(row[2] > 1.7 ? "round" : "flat", row[1], row[2] + 0.1); }
-    box([-row[1] / 2 - 0.4, -0.25, -0.25], [row[1] / 2 + 0.4, 0.05, 0]);
+    if (row[2] > 3.9) translate([0, 0.01, 0]) rotate([90, 0, 0]) linear_extrude(0.13) difference() { arch(row[2] > 2.7 ? "round" : "flat", row[1] + 0.6, row[2] + 0.3); translate([0, -0.1]) arch(row[2] > 2.7 ? "round" : "flat", row[1], row[2] + 0.1); }
+    if (row[0] > 1) box([-row[1] / 2 - 0.4, -0.25, -0.25], [row[1] / 2 + 0.4, 0.05, 0]);
     if (row[2] > 3.9 || row[0] == 4.4) box([-row[1] / 2 - 0.5, -0.4, row[2] + 0.35], [row[1] / 2 + 0.5, 0.05, row[2] + 0.55]);
   }
-  material("dark-timber") { box([-0.035, 0.34, 0], [0.035, 0.44, row[2] - 0.1]); box([-row[1] / 2, 0.34, row[2] * 0.55], [row[1] / 2, 0.44, row[2] * 0.55 + 0.07]); }
+  if (row[2] > 3.5) material("dark-timber") { box([-0.035, 0.34, 0], [0.035, 0.44, row[2] - 0.1]); box([-row[1] / 2, 0.34, row[2] * 0.55], [row[1] / 2, 0.44, row[2] * 0.55 + 0.07]); }
 }
 
 function long(a, b) = norm(b - a);
 function grand(a, b) = a[0] > 90 && b[0] > 90 && abs(a[1] - b[1]) > 8; // the front to Whitehall
 // How many windows fit a wall
-function bays(a, b) = floor(long(a, b) / 4.05);
+function bays(a, b) = floor(long(a, b) / ($court ? 6 : 4.3));
 
-module along(ring, courts = false) for (i = [0 : len(ring) - 1]) {
+module along(ring) for (i = [0 : len(ring) - 1]) {
   a = ring[i]; b = ring[(i + 1) % len(ring)];
   if (long(a, b) > 4.3) let ($grand = grand(a, b), $count = bays(a, b), $gap = long(a, b) / bays(a, b)) stand(a, b) children();
 }
@@ -67,12 +69,12 @@ part("main") {
   openings() {
     material(STONE) translate([0, 0, BASE]) wall();
     along(OUTLINE) { $k0 = 0.5; holes(); }
-    for (c = COURTS) along(c) { $k0 = 0.5; holes(); }
+    let ($court = true) for (c = COURTS) along(c) { $k0 = 0.5; holes(); }
   }
   along(OUTLINE) for (k = [0 : $count - 1]) translate([(k + 0.5) * $gap, 0, 0]) {
     for (row = $grand ? GRAND : PLAIN) dress(row, $grand);
     // columns between the upper windows on Whitehall
-    if ($grand) for (row = [[8, 5.6], [16.2, 6.2]]) translate([$gap / 2, 0, row[0]]) if (k < $count - 1) pilaster(0.7, row[1], "corinthian", STONE, 0.3);
+    if ($grand) for (row = [[8, 5.6], [16.2, 6.2]]) translate([$gap / 2, 0, row[0]]) if (k < $count - 1) pilaster(0.7, row[1], "doric", STONE, 0.3);
   }
   for (b = [[0.2, 0.35, 0.5], [7.4, 0.35, 0.5], [15.2, 0.45, 0.6], [CORNICE, 1, 1.1]]) cornice(OUTLINE, b[0], b[1], b[2], STONE, b[0] > 20 ? "brackets" : "moulded", closed = true);
   for (c = COURTS) cornice(c, CORNICE - 1.2, 0.6, 0.8, STONE, "moulded", closed = true);
@@ -81,14 +83,14 @@ part("main") {
     a = OUTLINE[i]; b = OUTLINE[(i + 1) % len(OUTLINE)];
     stand(a, b) {
       material("balustrade") box([0, 0.3, CORNICE], [long(a, b), 0.55, TOP - 0.15]);
-      material(STONE) { box([0, 0.2, TOP - 0.17], [long(a, b), 0.65, TOP]); for (k = [0 : max(1, floor(long(a, b) / 4.05))]) box([k * (long(a, b) - 0.9) / max(1, floor(long(a, b) / 4.05)), 0.15, CORNICE], [k * (long(a, b) - 0.9) / max(1, floor(long(a, b) / 4.05)) + 0.9, 0.7, TOP + 0.08]); }
+      material(STONE) { box([0, 0.2, TOP - 0.17], [long(a, b), 0.65, TOP]); for (k = [0 : max(1, floor(long(a, b) / 8))]) box([k * (long(a, b) - 0.9) / max(1, floor(long(a, b) / 8)), 0.15, CORNICE], [k * (long(a, b) - 0.9) / max(1, floor(long(a, b) / 8)) + 0.9, 0.7, TOP + 0.08]); }
     }
   }
   material("lead") translate([0, 0, TOP - 2.1]) linear_extrude(0.25) difference() { offset(delta = -0.7) polygon(OUTLINE); for (c = COURTS) offset(delta = 0.5) polygon(c); }
-  material("slate") translate([0, 0, TOP - 1.95]) for (k = [0 : 3]) translate([0, 0, k * 0.45]) linear_extrude(0.47) difference() { offset(delta = -1.6 - k * 0.5) polygon(OUTLINE); for (c = COURTS) offset(delta = 6 + k) polygon(c); }
+  material("slate") translate([0, 0, TOP - 1.95]) for (k = [0 : 3]) translate([0, 0, k * 0.45]) linear_extrude(0.47) difference() { offset(delta = -1.6 - k * 0.5) polygon(OUTLINE); for (c = COURTS) offset(delta = 6 + k) polygon(c); translate([-120, -60]) square([36, 60]); }
   // what is built over in the three small courts
   material("lead") { translate([0, 0, -1]) { linear_extrude(4.9) polygon(COURTS[1]); linear_extrude(10.7) polygon(COURTS[2]); linear_extrude(4.5) polygon(COURTS[3]); } }
-  for (c = CHIMNEYS) translate([c[0], c[1], TOP - 2]) rotate([0, 0, c[2] - 3.2]) chimney_stack([3.2, 1.1], 5.2, stone = STONE, cap = "moulded", pots = 6, pot_height = 0.5);
+  for (c = CHIMNEYS) translate([c[0], c[1], TOP - 2]) rotate([0, 0, c[2] - 3.2]) chimney_stack([3.2, 1.1], 5.2, stone = STONE, cap = "moulded", pots = 2, pot_height = 0.5);
 }
 CHIMNEYS = [[-69, 30, 90], [-69, 12, 90], [-88, -25, 90], [-64, -38, 0], [-33, -40, 0], [-12, -42, 0], [14, -43, 0], [36, -44, 0], [-10, 36, 0], [12, 35, 0], [34, 33.5, 0], [56, 8, 90], [55, -22, 90], [80, 30, 0], [90, 10, 90], [90, -20, 90], [70, -42, 0], [-36, 40, 0]];
 
@@ -109,7 +111,7 @@ module attic(at, size, low, high, windows = true) translate([at[0], at[1], 0]) r
 part("towers") {
   attic([-62.2, 50.6], [16.4, 16.6], 20, 32.4); // the corner by Downing Street
   attic([-84.2, 6.3], [12.9, 12.5], 20, 40.9); // the tower over the curve to the park
-  attic([-93, -26], [15, 26], 24, 31.2);
+  attic([-65, -23], [28, 11], 24, 30.5);
 }
 // The statues over the middle of the front to Whitehall
 part("statues") for (y = [-10, -6.5, -3, 0.5, 4]) translate([98.5 + y * -0.05, y, TOP]) material("carved-stone") {

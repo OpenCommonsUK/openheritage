@@ -4,6 +4,7 @@ use <openheritage-1.scad>
 // the level of the parade ground. The plan, the eaves and the roofs are from the laser survey of 2020 and OpenStreetMap.
 // The levels of the windows and bands are read from photographs, with the eaves as the ruler.
 STONE = "portland-stone";
+$fn = 8;
 BAND = 6.1; // top of the ground floor
 ATTIC = 14.1; // top of the main cornice
 EAVES = 17.7; // of the four square corner towers
@@ -20,18 +21,18 @@ module up(z) translate([0, 0, z]) children();
 
 // Windows. Each has what is cut from the wall, in cut_, and what is put on it
 module plain(z, high = 2.35, wide = 1.25, panes = [3, 2]) up(z) sash_window(wide, high, panes = panes, depth = 0.25, sides = STONE, ring = STONE, ring_width = 0.2, proud = 0.07, sill = STONE);
-module square(z) plain(z, 1.05, 1.2, [3, 1]);
+module square(z) plain(z, 1.05, 1.2, [2, 1]);
 module cut_arch(z = 0.9) up(z) opening("round", 2, 3.1, depth = 0.22, fill = STONE, sides = STONE);
-module arch_window(z = 0.9) up(z + 0.75) translate([0, 0.2, 0]) sash_window(1.3, 1.95, panes = [3, 2], kind = "round", fan = 4, ring = STONE, ring_width = 0.12, sill = STONE);
+module arch_window(z = 0.9) up(z + 0.75) translate([0, 0.2, 0]) sash_window(1.3, 1.95, panes = [3, 2], kind = "round", fan = 3, ring = STONE, ring_width = 0.12, sill = STONE);
 module hood(z, kind = "triangular") up(z) {
   material(STONE) box([-0.95, -0.25, 0], [0.95, 0.05, 0.22]);
   up(0.22) pediment(2.05, 0.55, kind, STONE, out = 0.3, deep = 0.05);
 }
-module rail(z, wide) up(z) balustrade([[-wide / 2, -0.1], [wide / 2, -0.1]], 0.8, STONE, 0.27, wide);
+module rail(z, wide) up(z) balustrade([[-wide / 2, -0.1], [wide / 2, -0.1]], 0.8, STONE, 0.5, wide);
 // A window of three lights under an arch, as Palladio drew them
 module cut_venetian(z, wide = 4, high = 5.7) up(z) opening("round", wide, high, depth = 0.3, fill = STONE, sides = STONE);
 module venetian(z) up(z) translate([0, 0.28, 0]) {
-  up(0.25) sash_window(1.45, 3.5, panes = [4, 3], kind = "round", fan = 6, ring = STONE, ring_width = 0.14, proud = 0.1);
+  up(0.25) sash_window(1.45, 3.5, panes = [4, 2], kind = "round", fan = 4, ring = STONE, ring_width = 0.14, proud = 0.1);
   for (side = [-1, 1]) {
     translate([side * 1.38, 0, 0.25]) sash_window(0.6, 2.45, panes = [1, 3]);
     for (at = [0.92, 1.8]) translate([side * at, 0, 0]) pilaster(0.24, 2.85, "ionic", STONE, 0.16);
@@ -54,8 +55,8 @@ module pyramid(low, high, z, top, roof = "slate") material(roof) hull() {
   box([low[0], low[1], z - 0.05], [high[0], high[1], z]);
   translate([(low[0] + high[0]) / 2, (low[1] + high[1]) / 2, top]) box([-0.3, -0.3, -0.02], [0.3, 0.3, 0]);
 }
-module around(low, high, top, out, high_, kind = "dentils") cornice([[low[0], low[1]], [high[0], low[1]], [high[0], high[1]], [low[0], high[1]]], top, out, high_, STONE, kind, closed = true);
-module stack(x, y, z, size = [1.1, 0.7], high = 3) translate([x, y, z]) chimney_stack(size, high, stone = STONE, cap = "slab", pots = 3, pot_height = 0.35);
+module around(low, high, top, out, high_, kind = "brackets") cornice([[low[0], low[1]], [high[0], low[1]], [high[0], high[1]], [low[0], high[1]]], top, out, high_, STONE, kind, closed = true);
+module stack(x, y, z, size = [1.1, 0.7], high = 3) translate([x, y, z]) chimney_stack(size, high, stone = STONE, cap = "slab", pots = 2, pot_height = 0.35);
 
 // ---- The middle, with its clock and its arches ----
 function corner(s) = [[-12.8, s > 0 ? 9.5 : -16.6], [-5.4, s > 0 ? 16.6 : -9.5]];
@@ -116,7 +117,7 @@ part("middle") {
     translate([0, 0, 0]) cornice([[-6.15, 0], [6.15, 0]], ATTIC - 0.3, 0.5, 0.5, STONE, "dentils");
     up(ATTIC - 0.3) pediment(13.1, 2.5, "triangular", STONE, out = 0.5, deep = 2.4);
     up(ATTIC - 0.1) material("carved-stone") {
-      translate([0, -0.1, 0.85]) scale([0.62, 0.3, 0.8]) sphere(r = 1, $fn = 14);
+      translate([0, -0.1, 0.85]) scale([0.62, 0.3, 0.8]) sphere(r = 1, $fn = 10);
       translate([0, -0.15, 1.72]) scale([0.34, 0.25, 0.3]) sphere(r = 1, $fn = 8);
       for (s = [-1, 1]) {
         hull() { translate([s * 0.95, -0.1, 0.85]) sphere(r = 0.24, $fn = 8); translate([s * 1.9, -0.1, 0.4]) sphere(r = 0.28, $fn = 8); }
@@ -139,8 +140,8 @@ part("middle") {
   }
   // parapets
   up(ATTIC) {
-    balustrade([[-10.45, 9.5], [-10.45, 5.25], [-11.2, 5.25], [-11.2, -5.25], [-10.45, -5.25], [-10.45, -9.5]], 1.15, STONE, 0.3, 3.4);
-    for (s = [-1, 1]) balustrade([[9.5, s * 9.4], [9.5, s * 6.3]], 1.15, STONE, 0.3, 3);
+    balustrade([[-10.45, 9.5], [-10.45, 5.25], [-11.2, 5.25], [-11.2, -5.25], [-10.45, -5.25], [-10.45, -9.5]], 1.15, STONE, 0.5, 3.4);
+    for (s = [-1, 1]) balustrade([[9.5, s * 9.4], [9.5, s * 6.3]], 1.15, STONE, 0.5, 3);
   }
   material("lead") hull() { box([-10, -9.3, ATTIC - 0.1], [9.2, 9.3, ATTIC + 0.15]); box([-6, -5, ATTIC], [7, 5, ATTIC + 1.2]); }
   for (s = [-1, 1]) material("lead") box([-5.3, min(s * 9.3, s * 15.2), ATTIC - 0.05], [9.3, max(s * 9.3, s * 15.2), ATTIC + 0.08]);
@@ -156,9 +157,9 @@ module octagon(half, wide, low, high, top = 1) translate([0, 0, low]) linear_ext
   polygon([[half, -wide], [half, wide], [wide, half], [-wide, half], [-half, wide], [-half, -wide], [-wide, -half], [wide, -half]]);
 DIAL = 21.05; // height of the middle of the clock
 module dial(face) translate([0, 0, DIAL]) {
-  material(STONE) rotate([90, 0, 0]) { cylinder(r = 1.32, h = 0.07, $fn = 40); cylinder(r = 0.78, h = 0.1, $fn = 32); }
+  material(STONE) rotate([90, 0, 0]) { cylinder(r = 1.32, h = 0.07, $fn = 20); cylinder(r = 0.78, h = 0.1, $fn = 32); }
   material(face) {
-    for (r = [1.27, 0.84]) rotate([90, 0, 0]) difference() { cylinder(r = r, h = 0.1, $fn = 40); translate([0, 0, -1]) cylinder(r = r - 0.05, h = 3, $fn = 40); }
+    for (r = [1.27, 0.84]) rotate([90, 0, 0]) difference() { cylinder(r = r, h = 0.1, $fn = 20); translate([0, 0, -1]) cylinder(r = r - 0.05, h = 3, $fn = 20); }
     for (n = [1 : 12]) rotate([0, n * 30, 0]) {
       many = [0, 1, 2, 3, 3, 2, 3, 4, 5, 3, 2, 3, 4][n];
       for (k = [0 : many - 1]) box([(k - (many - 1) / 2) * 0.085 - 0.02, -0.1, 0.9], [(k - (many - 1) / 2) * 0.085 + 0.02, -0.06, 1.18]);
@@ -248,7 +249,7 @@ module side(s) {
   material("slate") hull() { box([2.2, min(s * low, s * far), LINK], [16.2, max(s * low, s * far), LINK + 0.05]); box([6, min(s * low, s * far), LINK + 1], [12.5, max(s * low, s * far), LINK + 1.02]); }
   for (y = [20.5, 26.5]) stack(7.5, s * y, LINK, [0.8, 1.9], 3.1);
   cornice(s > 0 ? [[-9, far], [-9, 16.6]] : [[-9, -16.6], [-9, -far]], 5.6, 0.2, 0.35, STONE, "plain");
-  up(5.55) balustrade([[-8.8, s * 16.7], [-8.8, s * 33.8]], 0.95, STONE, 0.36, 4.2);
+  up(5.55) balustrade([[-8.8, s * 16.7], [-8.8, s * 33.8]], 0.95, STONE, 0.5, 4.2);
   material("lead") box([-8.7, min(s * 16.7, s * far), 5.5], [1.7, max(s * 16.7, s * far), 5.62]);
   // the wing beside Whitehall
   around([25.6, min(s * low, s * 41.5)], [37.6, max(s * low, s * 41.5)], WING, 0.5, 0.5);
@@ -301,9 +302,9 @@ part("gates") {
   for (s = [-1, 1]) {
     sentry_box(s);
     translate([37, s * 2.6, 0]) lamp_pier();
-    railings([[37, s * 3.1], [37, s * 5.3]], 2.7, gap = 0.16);
-    railings([[37, s * 10.15], [37, s * 15.3]], 2.7, gap = 0.16);
+    railings([[37, s * 3.1], [37, s * 5.3]], 2.7, gap = 0.3);
+    railings([[37, s * 10.15], [37, s * 15.3]], 2.7, gap = 0.3);
     // the gates stand open
-    railings([[36.6, s * 2.6], [34.3, s * 2.75]], 2.6, gap = 0.16);
+    railings([[36.6, s * 2.6], [34.3, s * 2.75]], 2.6, gap = 0.3);
   }
 }
