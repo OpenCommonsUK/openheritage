@@ -37,6 +37,9 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Draw a formal garden in the axes of its house.** At Ham House the laser points, the photograph from straight above and OpenStreetMap were all turned until the house stood square. Its parterre, lawns, clipped drums and hedges then had round numbers, and one `turn` served every file.
 - **Look at the laser points between 0.9 and 1.8 metres above the ground round them.** They showed every clipped hedge of the Wilderness at Ham House under its trees, where `compare` saw only leaves, and four huts as well. OpenStreetMap had the same hedges 2 to 5 metres away.
 - **`start` sets a `turn`. Set it to 0 if you type positions straight from the grid.** The piers of St Michael's Mount stood 71 degrees out, which the preview can't show. `compare` and one picture from straight above do.
+- **Rows of anything show their direction and spacing in the laser points.** At Painshill 258 points on the tops of vine posts were tried against every angle and gap. One pair, 13.2 degrees and 2.12 metres, stood out at once, and put 73 rows in their places.
+- **Look at when the survey flew before you take a water level from it.** The flight of 2023 caught the River Mole over its banks at Painshill, so the meadow by the waterwheel is flat water in the points.
+- **Cut a photographed skyline into the model along a line on the plan.** At Painshill's grotto the tall spikes that the laser had hit gave the scale of a photograph. Every other spike then went in at its own place and height the first time.
 
 ## Photographs and colours
 
@@ -60,6 +63,8 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Trace worn carving by hand, and don't make its depth from light and dark.** At Kilmodan, a surface worked out from the shading of each photograph came out as smears. Shapes traced over the squared-up photographs, and cut as raised areas with sloping edges, could be read from across the room and made a smaller file.
 - **Fit several photographs together to place small things.** With the stone as the ruler, six photographs gave the camera positions, and from them each post of its railing and its distance from the church, to about half a metre. The laser survey had missed the stone, and OpenStreetMap had it 2 metres out.
 - **Find the height of a statue on a roof from several cameras, not from one side view.** At Wellington Arch, heights read from a photograph of the side made the winged figure a metre too low, because she stands further back than the edge she was measured against. `stood` gave four camera positions from the corners of the arch, and lines from them to her head and wings crossed at the right height.
+- **The map draws an edge sharper than 50 degrees as a crease, and the preview doesn't.** The first rock of Painshill's grotto looked right in `preview` and like crumpled foil on the map. Rounder stones and fewer sharp edges cured it. Materials with a pattern, such as `grey-flint`, look like camouflage on a surface like that, and plain rock doesn't.
+- **A cave mouth needs black behind it, and the ground kept out.** At Painshill green turf filled the openings at first. `holds_ground`, with a lining of `shadow` about 2 metres behind the face, made them dark.
 
 ## Ground, trees and water
 
@@ -88,6 +93,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **The survey takes ruined walls for trees.** At Whitby Abbey, `basic` planted tall trees all over the church. Most go when the ruin is drawn and `landscape` runs again. Mark the rest on the photograph from straight above, and put those that are walls, gateposts or vehicles in `no_tree`.
 - **After you change `levels` in `place.json`, delete `build/downloads/<slug>/laser` and run `landscape` again.** Until then the ground keeps its old heights, and nothing says so.
 - **After you change `extent`, move the place's downloads out of `build/downloads/<slug>` and run `landscape` again**, or it goes on with those of the old area. This was needed at Horsey Windpump.
+- **Draw a tree that people come to see as a `.glb`.** The library's cedar is a neat tiered tree. At Painshill the trunks of the Great Cedar were traced from two photographs and its plates of leaves were hung on the laser points, in 37,000 triangles, and it is known at once. `no_tree` takes out the survey's own.
 
 ## Coasts and islands
 
@@ -134,6 +140,10 @@ Give a reader only pictures that were made after your last change. After about t
 - **`screenshots` takes only the direction from a building's `view`.** If a tree or a roof is in the way, turn the `view`.
 - **`compare` says little about paving and rock faces.** It sees the walls, trees and buildings that stand over them, so all three paved surfaces at Edinburgh Castle got a ✗. Compare the corners of the shape with the survey's ground instead: most were within 0.3 m of it.
 - **Run `check --online` before the end.** It found markers 35 to 276 metres out that `check` alone can't see. For a long wall or road, name only the OpenStreetMap ids near its zero point, or split it.
+- **`preview` hides what is below the building's `ele`**, such as the piers of a bridge or a hut's stilts. `preview.preview(place, building, seen_from=[...])` takes a picture from any spot, and a second camera at the water's height shows the rest.
+- **If `laser` stops with "CRS mismatch", look for a tile that has no grid written in it.** One of 69 finer tiles at Painshill had none. Giving it EPSG:27700, like its neighbours, with rasterio was enough.
+- **Name only the newest year in `flights` if it covers the whole place.** `basic` names every year, and reading three took several times as long.
+- **If Wikimedia's API refuses you, read the category's page.** It lists every file by name, and `from_commons` in `pipeline/landscape/photos.py` needs only the names.
 
 ## Websites
 
