@@ -47,7 +47,7 @@ translate([0,0,GALLERY]) {
   material(T) {
     // Two crossing sets of bars, each built of short chords.
     for (a = [0:22.5:359], s = [-1,1], i = [0:3]) hull()
-      for (j = [i,i+1]) rotate(a+s*11.25*j) translate([LANTERN,0,1.29+0.87*j]) sphere(r = 0.031,$fn = 5);
+      for (j = [i,i+1]) rotate(a+s*11.25*j) translate([LANTERN,0,1.29+0.87*j]) sphere(r = 0.042,$fn = 6);
     rim(LANTERN+0.24,4.68,0.16,0.35);
   }
   material(T) translate([0,0,4.74]) dome(2.45,2.12,32,9);
@@ -139,11 +139,23 @@ translate([-9.18,36.7,0]) rotate(27) {
 // Fractured ledge between the engine house and the hut. The plateau
 // drops about six metres between y = 28 and y = 34. Individual joints
 // and the division into blocks follow the profile in commons-141638611.
-for (i = [0:8]) {
-  x = -7.25+i*1.25;
-  top = -0.71-0.12*abs(i-5)-0.18*cos(i*173);
-  material(i%3 ? "bare-rock" : "dark-rock") translate([x,28.55+0.42*sin(i*94),-5.87])
-    rough_stone([2.67,4.56,5.87+top],347+i,taper = 0.18,slope = 0.26,sunk = 2.9);
+// Each row gives x, y, top, width, depth and direction. Heights are
+// from groups of points across the shelf at y = 24, 27, 30 and 33.
+ledge = [
+  [-7.4,28.1,-1.68,2.62,3.12,-19], [-5.28,28.81,-0.98,2.87,4.09,11],
+  [-3.65,29.14,-0.77,2.02,5.13,-21], [-1.67,28.75,-0.64,2.97,4.27,17],
+  [0.43,28.93,-0.75,1.95,4.18,-8], [1.96,28.05,-1.04,2.36,3.4,21],
+  [3.76,26.94,-1.61,2.15,3.59,36], [6.04,25.11,-1.71,3.61,3.19,17],
+  [7.48,23.04,-1.64,2.32,3.81,11], [8.95,21.64,-1.93,2.27,3.6,38],
+  [8.83,18.97,-1.67,3.71,3.49,13], [8.08,16.83,-1.21,2.72,3.62,-15],
+  [-4.79,31.61,-3.89,3.73,3.71,8], [-2.24,31.67,-3.93,3.46,3.43,19],
+  [0.59,31.44,-3.61,3.7,3.33,11], [2.75,30.49,-3.39,2.06,3.05,21],
+  [5.6,28.72,-4.08,3.61,3.77,26], [7.91,26.21,-3.68,4.05,3.06,1]
+];
+for (i = [0:len(ledge)-1]) {
+  r = ledge[i];
+  material(i%4 ? "bare-rock" : "dark-rock") translate([r[0],r[1],r[2]-4.72]) rotate(r[5])
+    rough_stone([r[3],r[4],4.72],347+i,taper = 0.16+0.08*cos(i*85),slope = 0.36*sin(i*57),sunk = 2.9);
 }
 // The curved ladder runs over the gallery and up to the cap.
 material("iron") rotate(38) {

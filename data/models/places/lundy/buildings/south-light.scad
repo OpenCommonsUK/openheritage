@@ -95,7 +95,7 @@ openings() {
   translate([-10.36,5.41,1.57]) rotate(90) opening("flat",1.16,2.49,fill = "blue-green-paint",sides = T);
 }
 station(-20.32,-1.94,-18.21,0.53,4.48,0);
-material("teal-paint") box([-10.37,-8.39,1.53],[-10.3,7.32,2.13]);
+material("turquoise-paint") box([-10.37,-8.39,1.53],[-10.3,7.32,2.13]);
 
 // The open rectangle in the survey has returns at about a metre round its edges.
 material("granite-rubble") {
@@ -116,7 +116,10 @@ translate([-14.61,-19.67,2.62]) rotate(61) {
   }
 }
 // Low flat roof on the higher side and a second open enclosure on the sea side.
-station(19.79,-2.12,24.29,4.43,7.45,1.62);
+// The flat top by the helipad is almost flush with the upper terrace.
+// The survey puts it at 7.47 m. The exposed edge is estimated.
+material("granite-rubble") box([19.79,-2.12,3.66],[24.29,4.43,7.42]);
+material("weathered-lead") box([19.71,-2.16,7.32],[24.36,4.48,7.55]);
 material("granite-rubble") {
   for (x = [1.21,5.59]) box([x,13.96,-1],[x+0.42,18.31,3.97]);
   box([1.21,13.89,-1],[5.97,14.31,3.89]);
@@ -125,7 +128,7 @@ material("granite-rubble") {
 material("shadow") for (y = [-3.34,-1.91,-0.48,0.95,2.38]) box([9.35,y,0.39],[9.39,y+0.77,0.96]);
 
 // Sills, plinth and drainpipes seen from the engine house.
-material("teal-paint") {
+material("turquoise-paint") {
   for (y = [-5.6,-2.73,2.24]) box([-10.4,y-0.47,2.56],[-10.18,y+0.47,2.73]);
   for (y = [-7.94,6.89]) translate([-10.2,y,1.41]) cylinder(h = 3.9,r = 0.066,$fn = 8);
 }
