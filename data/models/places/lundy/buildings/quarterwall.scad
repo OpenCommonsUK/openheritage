@@ -3,7 +3,7 @@ use <openheritage-1.scad>
 // The outer walls run about 30 m along the slope. The laser survey
 // gives two parallel ranges with a cross wall and gaps in the west side.
 // The 2024 flight fixes the gable peaks. Broken window heads are estimates from commons-117846718.
-ROCK = "granite-courses";
+ROCK = "granite-rubble";
 BASE = -2;
 module stretch(a,b,profile) material(ROCK) ruined_wall(a,b,0.62,profile,base = BASE) children();
 module gap(x,z = -0.21,w = 1.04) translate([x-w/2,z]) square([w,2.09-z]);
@@ -167,19 +167,25 @@ for (pt = [[2,2.32],[6.89,2.34],[8.21,2.35],[16.44,2.47],[22.23,1.89],[26.44,2.4
 // a narrow bevel at each joint. The wall face stays within 3 cm of the
 // 0.62 m wall thickness. The irregular bedding and colour are estimates.
 function joint(j,k,n) = k == 0 ? 0.96 : k == n ? 3.02 :
-  0.96+2.06*(k+0.285*sin(161*k+77*j))/n;
+  0.96+2.06*(k+0.34*sin(141*k+77*j))/n;
 module block(y0,y1,z0,z1,id) {
   v = rands(-1,1,12,id);
   x = -7.82+v[0]*0.015;
-  seam = 0.009;
-  face = [[y0,z0+0.054],[y0+0.04,z0],[y1-0.068,z0],[y1,z0+0.039],
-          [y1,z1-0.036],[y1-0.056,z1],[y0+0.025,z1],[y0,z1-0.042]];
+  // Short packing stones fit between the larger pale blocks.
+  // Keep the chamfer smaller than the thinnest piece of rubble.
+  seam = 0.006;
+  w = min(0.045,(y1-y0)*0.22);
+  h = min(0.042,(z1-z0)*0.24);
+  face = [[y0,z0+h],[y0+w,z0],[y1-w,z0],[y1,z0+0.82*h],
+          [y1,z1-h],[y1-0.8*w,z1],[y0+0.7*w,z1],[y0,z1-0.81*h]];
+  // The joints dip and then rise along the jamb in commons-117846688.
+  function bed(y,z) = z+0.029*sin(238*y+121*z)+0.014*sin(397*y-179*z);
   back = [for (p = face) [-7.2,p[0],p[1]]];
-  rim = [for (p = face) [x+0.025,p[0],p[1]]];
+  rim = [for (p = face) [x+0.017,p[0],bed(p[0],p[1])]];
   front = [for (i = [0:7]) let(p = face[i])
-    [x+0.006*v[i+1],p[0]+(p[0] < (y0+y1)/2 ? seam : -seam),p[1]+(i < 4 ? seam : -seam)]];
-  material(v[9] < -0.89 ? "lichened-stone" : v[9] > 0.83 ? "pale-granite" : ROCK)
-    polyhedron(points = concat(back,rim,front,[[x-0.004,(y0+y1)/2,(z0+z1)/2]]),
+    [x+0.006*v[i+1],p[0]+(p[0] < (y0+y1)/2 ? seam : -seam),bed(p[0],p[1])+(i < 4 ? seam : -seam)]];
+  material(v[9] < -0.72 ? "pale-granite" : v[9] > -0.14 ? "speckled-granite" : ROCK)
+    polyhedron(points = concat(back,rim,front,[[x-0.004,(y0+y1)/2,bed((y0+y1)/2,(z0+z1)/2)]]),
       faces = concat([[7,6,5,4,3,2,1,0]],
         [for (i = [0:7]) let(n = (i+1)%8) each
           [[i,n,n+8],[i,n+8,i+8],[i+8,n+8,n+16],[i+8,n+16,i+16],[i+16,n+16,24]]]));
@@ -190,11 +196,18 @@ for (side = [-1,1]) scale([1,side,1]) {
     [-0.28,0.09,0.35,0.59,0.89,1.08,1.34,1.58,1.81,2.09,2.29];
   material("granite") box([-7.736,0.99,-1.1],[-7.27,3.02,course[10]-0.07]);
   for (j = [0:9]) {
-    count = 5+((j+side+2)%3);
+    count = 6+((j*3+side+2)%5);
     key = 107+side*29+j;
     for (k = [0:count-1]) {
       extra = j == 9 ? 0.044*sin(k*77+side*58) : 0;
-      block(joint(key,k,count),joint(key,k+1,count),course[j],course[j+1]+extra,20*key+k);
+      y0 = joint(key,k,count);
+      y1 = joint(key,k+1,count);
+      id = 20*key+k;
+      if ((id%5 < 3 && j != 9) && course[j+1]-course[j] > 0.2) {
+        split = course[j]+(0.47+0.08*sin(73*id))*(course[j+1]-course[j]);
+        block(y0,y1,course[j],split,id);
+        block(y0,y1,split,course[j+1],id+4000);
+      } else block(y0,y1,course[j],course[j+1]+extra,id);
     }
   }
 }
