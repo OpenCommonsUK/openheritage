@@ -10,12 +10,12 @@ module stairs(origin,angle,run,levels) {
       b = levels[j+1];
       steps = max(1,round(run/0.38),round(abs(b-a)/0.21));
       material("granite") for (i = [0:steps-1]) {
-        h = a+(b-a)*(i+0.5)/steps+0.08;
+        h = a+(b-a)*(i+0.5)/steps+0.14;
         translate([run*(j+i/steps),-0.69,h-1.07]) cube([run/steps+0.014,1.38,1.07]);
       }
       material("white-paint") {
-        translate([run*j,0.67,a-0.55]) cylinder(h = 1.61,r = 0.057,$fn = 7);
-        hull() for (k = [j,j+1]) translate([run*k,0.67,levels[k]+1.03]) sphere(r = 0.065,$fn = 8);
+        if (angle < -45 || j < 24) translate([run*j,0.67,a-0.55]) cylinder(h = 1.66,r = 0.057,$fn = 7);
+        if (angle < -45 || j < 22) hull() for (k = [j,j+1]) translate([run*k,0.67,levels[k]+1.085]) sphere(r = 0.065,$fn = 8);
       }
     }
   }
@@ -65,3 +65,12 @@ material("granite") for (p = [
   [-21.01, 41.99, -17.25],
   [-19.27, 40.8, -16.82]
 ]) translate(p) rotate(56) translate([0,0,-0.12]) cube([0.27,0.32,0.94],center = true);
+
+// The rail has a short return round the boulder near the upper landing.
+// The elbows and the individual nosings are estimated from the photograph.
+rotate(-39.159) material("white-paint") {
+  bends = [[42.9,0.67,18.56],[44.85,0.69,20.1],[46.8,0.69,21.67],
+    [47.17,0.92,21.97],[47.41,1.02,22.14],[48.75,0.7,23.11],[50.7,0.67,24.43]];
+  for (i = [0:len(bends)-2]) hull() for (j = [i,i+1]) translate(bends[j]) sphere(r = 0.067,$fn = 9);
+  for (pt = [bends[5],bends[6]]) translate(pt) translate([0,0,-1.7]) cylinder(h = 1.7,r = 0.06,$fn = 9);
+}

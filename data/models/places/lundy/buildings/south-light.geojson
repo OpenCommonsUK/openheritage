@@ -11,7 +11,7 @@
     "wikidata": "Q15618804",
     "start_date": "1897",
     "description": "The South Light looks out from the cliffs near the landing place. Its tower stands between the engine house and the higher accommodation block.",
-    "how": "The [2024 view](commons-170504870) and [earlier photograph](commons-126672963) show the lattice glazing, railings and roof lights. The [view from the castle](commons-170505031) shows the light on the headland. Roof heights and tower diameter come from the [survey](environment-agency-lidar). The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1326625) describes the passage. The 2024 survey shows an open yard with walls about a metre high beside the tower and a panel on the grass, at the left of the photographs.",
+    "how": "The [2024 view](commons-170504870) and [earlier photograph](commons-126672963) show the lattice glazing, railings and roof lights. The earlier picture shows four horns alongside the ventilator. The [view from the castle](commons-170505031) shows the light on the headland. Roof heights and tower diameter come from the [survey](environment-agency-lidar). The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1326625) describes the passage. The 2024 survey shows an open yard with walls about a metre high beside the tower and a panel on the grass, at the left of the photographs.",
     "photos": ["commons-170504870", "commons-126672963", "commons-170505031"],
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -30,7 +30,7 @@
       }
     },
     "ele": 46.54,
-    "view": {"center": [-4.65586406, 51.16206673], "zoom": 17.9, "pitch": 58, "bearing": 45}
+    "view": {"center": [-4.65586406, 51.16206673], "zoom": 18, "pitch": 54, "bearing": -22}
   },
   "model": {"file": "south-light.scad", "turn": -35}
 }

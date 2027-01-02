@@ -31,7 +31,7 @@ part("tower") {
   // The hood and sill of the high west opening stand out further than the string.
   material(STONE) {
     turned([[2.7,15.49], [2.87,15.61], [2.9,15.8], [2.64,15.88]],48);
-    rotate(56) translate([0,2.19,15.43]) cylinder(h = 0.38, r = 2.38, $fn = 32);
+    rotate(56) translate([0,2.06,15.43]) cylinder(h = 0.34, r = 2.08, $fn = 32);
     rotate(-124) translate([0,-2.8,13.73]) cube([2.32,0.37,0.18],center = true);
   }
   material("white-paint") turned([[2.22,22.8], [2.22,24.02], [2.28,24.05], [2.28,24.17]],24);
@@ -117,4 +117,26 @@ part("house") translate([9.6,-24.4,0]) rotate(-31.8) {
     for (x = [0.26,2.2]) box([x,-0.08,0.48],[x+0.09,0.08,1.52]);
     translate([0.3,-0.05,0.63]) rotate([0,-24,0]) cube([2.13,0.08,0.095]);
   }
+}
+
+// A separate store beside the courtyard, OSM 233486722. The single pitch
+// falls towards the yard. A plane fitted to 352 returns from the 2024
+// flight gives z = 3.018 + 0.299y - 0.003x in this frame.
+// The tall blind wall and two end windows show in commons-165699201.
+// The other face, with a door and three windows, is in commons-170891361.
+part("store") translate([0,19.75,0]) rotate(57.5) {
+  openings() {
+    material("granite-rubble") hull() {
+      box([-7.69,-2.55,-1.82],[6.7,-2.51,2.19]);
+      box([-7.69,1.88,-1.82],[6.7,1.93,3.53]);
+    }
+    for (x = [-3.19,-0.41,4.78])
+      translate([x,-2.55,0.23]) sash_window(1.07,1.31,panes = [3,2],sides = TRIM,sill = TRIM,lintel = TRIM);
+    translate([2.42,-2.55,-0.51]) opening("flat",1.01,2.06,fill = "door",sides = TRIM,ring = TRIM);
+    for (y = [-1.41,0.63]) translate([6.7,y,0.32]) rotate(90)
+      sash_window(0.87,1.12,panes = [2,2],sides = TRIM,sill = TRIM,lintel = TRIM);
+  }
+  material("weathered-slate") translate([-7.79,-2.73,2.05]) rotate([16.63,0,0]) cube([14.62,4.97,0.16]);
+  material("granite-rubble") box([-7.79,1.57,-1.81],[6.82,2.11,3.56]);
+  material(TRIM) box([-7.83,1.52,3.51],[6.85,2.16,3.65]);
 }

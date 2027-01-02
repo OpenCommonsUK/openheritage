@@ -8,7 +8,7 @@
     "group": "Buildings",
     "osm": "w179990097",
     "description": "Roofless cottages stand on the east side of the island. From the moor you can see the sea through the gaps in the walls.",
-    "how": "The [laser survey](environment-agency-lidar) picks out the long side walls and the division between the buildings. The [gables](commons-117846718) and [openings](commons-117846688) are drawn from photographs.",
+    "how": "The [laser survey](environment-agency-lidar) picks out the long side walls and the division between the buildings. The [gables](commons-117846718) and the tall opening below the seaward gable are visible from the moor. The [openings](commons-117846688) are drawn from photographs.",
     "photos": ["commons-168421614", "commons-117846718", "commons-117846688", "commons-117846778", "commons-117846682"],
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},

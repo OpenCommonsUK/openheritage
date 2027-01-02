@@ -55,16 +55,22 @@ translate([0,0,GALLERY]) {
   }
   material(T) turned([[2.54,4.7],[2.54,4.97],[1.31,5.03],[1.31,7.24],[1.42,7.33],[1.42,7.48],[0.38,7.56]],32);
   rail(2.13,4.94);
-  // The visible vertical bank of horns at one side of the white ventilator.
-  material(T) for (side = [1]) {
-    for (x = [-0.79,0.79]) translate([x,side*1.34,4.89]) cylinder(r = 0.076,h = 2.48,$fn = 8);
-    for (z = [5.52,6.28,7.04]) {
-      translate([0,side*1.34,z]) cube([1.83,0.12,0.11],center = true);
-      translate([-0.24,side*1.34,z]) rotate([0,90,0]) cylinder(r1 = 0.14,r2 = 0.34,h = 1.29,$fn = 16);
+  // Four flared mouths sit to one side of the ventilator in the view
+  // from the engine house. The end of each cone is recessed behind its rim.
+  material(T) {
+    for (y = [1.03,1.67]) translate([0.6,y,4.94]) cylinder(r = 0.053,h = 2.45,$fn = 8);
+    for (z = [5.3,5.94,6.58,7.22]) {
+      translate([0.46,1.29,z]) cube([1.27,0.18,0.13],center = true);
+      translate([0.77,1.33,z]) rotate([0,89,-3]) difference() {
+        cylinder(r1 = 0.09,r2 = 0.307,h = 0.93,$fn = 18);
+        translate([0,0,0.19]) cylinder(r1 = 0.05,r2 = 0.265,h = 0.75,$fn = 18);
+      }
     }
+    for (x = [-0.66,0.71]) translate([x,-1.55,4.92]) cylinder(h = 2.41,r = 0.04,$fn = 7);
+    for (z = [5.55,6.39,7.23]) translate([0,-1.55,z]) cube([1.42,0.07,0.067],center = true);
   }
-  material("white-render") for (side = [1],z = [5.52,6.28,7.04])
-    translate([1.05,side*1.34,z]) rotate([0,90,0]) cylinder(r = 0.23,h = 0.017,$fn = 16);
+  material("shadow") for (z = [5.3,5.94,6.58,7.22])
+    translate([1.55,1.29,z+0.01]) rotate([0,89,-3]) cylinder(r = 0.209,h = 0.016,$fn = 18);
   material("gold-paint") {
     translate([0,0,7.48]) cylinder(h = 0.94,r = 0.045,$fn = 8);
     translate([0,0,8.29]) cube([1.3,0.08,0.14],center = true);
@@ -74,14 +80,22 @@ translate([0,0,GALLERY]) {
 // The engine house roof has two long skylights looking down on it from the east.
 station(2.23,-4.34,9.36,3.99,3.71);
 material("window-glass") for (y = [-1.96,1.68]) translate([5.7,y,3.74]) cube([1.57,2.74,0.22],center = true);
-station(-10.67,-1.26,-2.36,1.24,3.78);
+// The covered passage rises from the tower to the accommodation block.
+material(W) hull() {
+  box([-10.67,-1.26,-1.05],[-10.57,1.24,4.82]);
+  box([-2.51,-1.26,-1.05],[-2.36,1.24,3.73]);
+}
+material(T) hull() {
+  box([-10.53,-1.38,4.73],[-10.46,1.36,4.95]);
+  box([-2.48,-1.38,3.62],[-2.42,1.36,3.84]);
+}
 openings() {
-  station(-18.31,-8.37,-10.36,7.31,5.19,0.26);
+  station(-18.31,-8.37,-10.36,7.31,5.49,0.26);
   for (y = [-5.6,-2.73,2.24]) translate([-10.36,y,2.69]) rotate(90) sash();
-  translate([-10.36,5.41,1.51]) rotate(90) opening("flat",1,2.35,fill = "teal-paint",sides = T);
+  translate([-10.36,5.41,1.57]) rotate(90) opening("flat",1.16,2.49,fill = "blue-green-paint",sides = T);
 }
 station(-20.32,-1.94,-18.21,0.53,4.48,0);
-material("teal-paint") box([-10.37,-8.39,1.66],[-10.32,7.32,1.92]);
+material("teal-paint") box([-10.37,-8.39,1.53],[-10.3,7.32,2.13]);
 
 // The open rectangle in the survey has returns at about a metre round its edges.
 material("granite-rubble") {
@@ -109,3 +123,9 @@ material("granite-rubble") {
   box([1.21,17.99,-1],[5.98,18.38,2.14]);
 }
 material("shadow") for (y = [-3.34,-1.91,-0.48,0.95,2.38]) box([9.35,y,0.39],[9.39,y+0.77,0.96]);
+
+// Sills, plinth and drainpipes seen from the engine house.
+material("teal-paint") {
+  for (y = [-5.6,-2.73,2.24]) box([-10.4,y-0.47,2.56],[-10.18,y+0.47,2.73]);
+  for (y = [-7.94,6.89]) translate([-10.2,y,1.41]) cylinder(h = 3.9,r = 0.066,$fn = 8);
+}

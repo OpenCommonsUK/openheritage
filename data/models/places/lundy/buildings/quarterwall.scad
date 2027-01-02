@@ -3,7 +3,7 @@ use <openheritage-1.scad>
 // The outer walls run about 30 m along the slope. The laser survey
 // gives two parallel ranges with a cross wall and gaps in the west side.
 // Gable peaks and broken window heads are estimates from commons-117846718.
-ROCK = "rubble";
+ROCK = "granite-rubble";
 BASE = -2;
 module stretch(a,b,profile) material(ROCK) ruined_wall(a,b,0.62,profile,base = BASE) children();
 module gap(x,z = -0.21,w = 1.04) translate([x-w/2,z]) square([w,2.09-z]);
@@ -30,8 +30,13 @@ for (y = [-14.98,14.02]) {
   lower = [[10.21,2.98],[10.35,2.76],[11,2.61],[11.28,2.94],[12.45,3.58],[12.89,3.39],[13.02,2.53],
     [13.79,2.79],[14.6,2.62]];
   material(ROCK) ruined_wall([-7.7,y],[6.9,y],0.96,concat(crest,y < 0 ? lower : broken),base = BASE) {
-    gap(3.75,0.64,0.9);
-    gap(10.76,0.29,0.82);
+    if (y < 0) {
+      // The high narrow opening at the seaward corner has its lintel.
+      translate([12.83,-0.22]) square([1.12,2.52]);
+    } else {
+      gap(3.75,0.64,0.9);
+      gap(10.76,0.29,0.82);
+    }
   }
 }
 stretch([-1.1,3.24],[-1.1,14.77],[[0,0.86],[1,2.38],[1.28,3.15],[1.72,3.27],[2.05,2.41],[4,2.29],[5,1.61],[8,2.03],[10,2.24],[11.53,2.97]]) gap(5.24);
@@ -54,16 +59,30 @@ for (i = [0:134]) {
     translate([x,y,turf(x)-0.035]) rotate(37*i) rough_stone([length,0.4+0.12*sin(16*i),0.14+0.09*cos(i*43)],i+719,sunk = 0.14);
 }
 for (s = [-1,1], i = [0:53]) material(i%2 == 0 ? ROCK : "lichened-stone") {
-  y = i*0.51-13.62;
+  y = i*0.51-13.62+0.16*cos(127*i);
   if (abs(y) > 1.67)
-    translate([s*6.62,y,turf(s*6.62)]) rough_stone([0.86,0.66,0.17+0.08*cos(121*i)],i+245,sunk = 0.13);
+    translate([s*(6.43+0.27*sin(i*61)),y,turf(s*6.62)]) rough_stone([0.86,0.66,0.17+0.08*cos(121*i)],i+245,sunk = 0.13);
 }
 
 // The photograph through the west doorway shows scattered rubble across
 // the floor near the opposite openings. The line of the threshold stays open.
 for (i = [0:103]) {
-  x = 1.83+3.82*sin(i*81.19);
+  x = 1.83+3.92*sin(i*81.19+23*sin(i*47));
   y = 3.48*cos(i*134.73);
   material(i%4 ? "lichened-stone" : "pale-granite")
     translate([x,y,turf(x)-0.03]) rotate(137*i) rough_stone([0.5+0.2*sin(i*72.3),0.39,0.17+0.09*cos(i*29)],i+917,sunk = 0.12);
 }
+
+// Splayed jambs and a long granite lintel in commons-117846718.
+material("speckled-granite") {
+  box([4.86,-15.07,2.24],[6.54,-14.01,2.49]);
+  box([5.08,-15.06,-0.36],[6.31,-14.01,-0.11]);
+  for (j = [0:5], x = [5.04,6.34]) {
+    a = (j%2)*0.056;
+    translate([x,-14.91,0.066+j*0.397]) cube([0.24+a,0.32,0.38],center = true);
+  }
+}
+// Broken cap stones interrupt the silhouette of the long western wall.
+for (pt = [[2,2.32],[6.89,2.34],[8.21,2.35],[12.56,2.3],[16.44,2.47],[22.23,1.89],[26.44,2.45]])
+  material("speckled-granite") translate([-7.46,-14.4+pt[0],pt[1]-0.12])
+    rough_stone([0.74,0.84,0.25],floor(pt[0]*89),sunk = 0.15);

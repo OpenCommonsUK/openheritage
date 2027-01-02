@@ -40,7 +40,10 @@ openings() {
 rail(3.43,GALLERY);
 translate([0,0,GALLERY]) {
   material(T) turned([[LANTERN+0.17,-0.05],[LANTERN+0.17,1.12],[LANTERN+0.24,1.2],[LANTERN+0.24,1.33]],32);
-  material("window-glass") translate([0,0,1.31]) cylinder(r = LANTERN,h = 3.45,$fn = 32);
+  // Light passes through the lantern on the sea view.
+  material("glass") rim(LANTERN,1.31,3.45,0.035);
+  material("white-paint") translate([0,0,1.2]) cylinder(r = 0.28,h = 1.89,$fn = 16);
+  material("gold-paint") translate([0,0,2.9]) cylinder(r = 0.41,h = 0.64,$fn = 16);
   material(T) {
     // Two crossing sets of bars, each built of short chords.
     for (a = [0:22.5:359], s = [-1,1], i = [0:3]) hull()
@@ -119,4 +122,36 @@ material("teal-paint") {
 material("granite-rubble") {
   box([6.89,-21.93,1.21],[7.34,-10.1,3.69]);
   box([3.5,-10.56,0.87],[7.33,-10.1,3.69]);
+}
+
+// The flat roof at the edge of the promontory is 3.3 m below the tower
+// datum. The chimney reaches -2.23 m. The sea view shows a dark opening.
+translate([-9.18,36.7,0]) rotate(27) {
+  openings() {
+    material("granite") box([-1.71,-1.63,-8.28],[1.71,2.26,-3.5]);
+    translate([1.71,0.49,-6.58]) rotate(90) opening("flat",0.99,2.17,fill = "shadow",sides = "granite");
+    translate([-0.26,2.26,-5.59]) rotate(180) opening("flat",0.75,1.14,fill = "window-glass",sides = "granite");
+  }
+  material("lead") box([-1.93,-1.83,-3.55],[1.93,2.49,-3.33]);
+  material("granite") box([-0.67,-1.06,-3.49],[-0.04,-0.44,-2.24]);
+  material("pale-granite") box([-0.78,-1.16,-2.36],[0.05,-0.33,-2.21]);
+}
+// Fractured ledge between the engine house and the hut. The plateau
+// drops about six metres between y = 28 and y = 34. Individual joints
+// and the division into blocks follow the profile in commons-141638611.
+for (i = [0:8]) {
+  x = -7.25+i*1.25;
+  top = -0.71-0.12*abs(i-5)-0.18*cos(i*173);
+  material(i%3 ? "bare-rock" : "dark-rock") translate([x,28.55+0.42*sin(i*94),-5.87])
+    rough_stone([2.67,4.56,5.87+top],347+i,taper = 0.18,slope = 0.26,sunk = 2.9);
+}
+// The curved ladder runs over the gallery and up to the cap.
+material("iron") rotate(38) {
+  for (s = [-1,1]) {
+    translate([0.32*s,2.83,GALLERY+0.12]) cylinder(r = 0.044,h = 4.97,$fn = 7);
+    for (a = [0:12:72]) hull() for (v = [a,a+12])
+      translate([s*0.32,2.83*cos(v),GALLERY+5.09+2.18*sin(v)]) sphere(r = 0.044,$fn = 7);
+  }
+  for (z = [0.39:0.34:5.04]) translate([0,2.83,GALLERY+z]) cube([0.68,0.06,0.06],center = true);
+  for (a = [0:9:81]) translate([0,2.83*cos(a),GALLERY+5.09+2.18*sin(a)]) cube([0.68,0.06,0.06],center = true);
 }
