@@ -1,6 +1,6 @@
 # Conwy Castle
 
-Castle with eight huge round towers, built for Edward I in just four years, between 1283 and 1287.
+Castle with eight huge towers, built for Edward I in just four years, between 1283 and 1287.
 
 This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
 
