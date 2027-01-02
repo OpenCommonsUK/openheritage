@@ -1101,9 +1101,6 @@ dd {
 .lab.near:hover {
   text-decoration: underline;
 }
-.lab.near::before {
-  content: '→ ';
-}
 .lab .rays svg {
   width: 18px;
   filter: drop-shadow(0 0 2px #000);
