@@ -8,8 +8,8 @@
     "osm": "n3662862740",
     "ele": 111.24,
     "group": "Buildings",
-    "description": "A tall granite cross stands on a stepped plinth near the cliff edge.",
-    "how": "The [first photograph](commons-106333573) and [another view](commons-13722360) show the form and materials. The cross is estimated at 7.6 m from the nearby walker. Arm span, taper, base and bearing are estimates. The laser picks up the base but misses the head.",
+    "description": "The granite cross rises from three steps on a broad stone apron. A narrow edge runs up each side of the shaft.",
+    "how": "The [approach](commons-106333573) and [closer photograph](commons-94546542) show the stepped base. The [head](commons-94546537) shows the bevels and shorter arms. The [inscription](commons-94546532) is marked by a panel. Laser returns in 2019, 2023 and 2024 reach the plinth but miss the head. The height of about 7.6 m is estimated from the walker in the approach photograph.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {
@@ -25,12 +25,12 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The cross is estimated at 7.6 m from the nearby walker. Arm span, taper, base and bearing are estimates. The laser picks up the base but misses the head."
+        "note": "The arm span, bevels, shaft joints and individual step widths are estimated from photographs. The lettering is omitted."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
-    "photos": ["commons-106333573", "commons-13722360"],
-    "view": {"center": [-4.80315883, 50.21993423], "zoom": 20.55, "pitch": 69, "bearing": -132}
+    "photos": ["commons-106333573", "commons-94546542", "commons-129028428", "commons-94546533", "commons-94546537", "commons-94546532", "commons-13722360"],
+    "view": {"center": [-4.80315883, 50.21993423], "zoom": 20.1, "pitch": 64, "bearing": -132}
   },
   "model": {"file": "dodman-cross.glb", "turn": 132}
 }

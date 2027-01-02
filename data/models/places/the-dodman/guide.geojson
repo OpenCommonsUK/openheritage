@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "cross-approach",
+      "geometry": {"type": "Point", "coordinates": [-4.80293925, 50.2200151]},
+      "properties": {
+        "name": "Approach to the cross",
+        "group": "Landscape",
+        "osm": "w1135464066;w1099732987;w1056258368",
+        "description": "A track through the coastal scrub opens out onto bare earth at the steps of the cross.",
+        "how": "The [view along the path](commons-162692688) and [view by the cross](commons-94546541) show how the path opens out.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "photos": ["commons-162692688", "commons-94546541"],
+        "view": {"center": [-4.80303493, 50.21997321], "zoom": 19.81, "pitch": 65, "bearing": -124}
+      }
+    }
+  ]
+}

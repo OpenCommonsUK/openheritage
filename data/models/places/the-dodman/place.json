@@ -6,7 +6,7 @@
   "core": [199700, 38900, 200500, 39700],
   "laser": {"survey": 2022},
   "sea": -0.3,
-  "guide": ["dodman-cross"],
+  "guide": ["dodman-cross", "cross-approach"],
   "sentinel": {
     "spring": "S2B_30UUA_20260526_0_L2A",
     "summer": "S2C_30UUA_20260710_0_L2A",
