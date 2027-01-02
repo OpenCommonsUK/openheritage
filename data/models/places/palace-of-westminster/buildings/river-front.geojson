@@ -32,7 +32,7 @@
     "group": "Buildings",
     "description": "The front along the Thames is over 250 metres long, with two towers in the middle and a pavilion at each end. Members of both Houses use the terrace below it.",
     "photos": ["commons-150464407", "commons-173043974", "commons-175135740", "commons-175135731", "commons-173044049"],
-    "view": {"center": [-0.12393, 51.49938], "zoom": 17.5, "pitch": 72, "bearing": -62},
+    "view": {"center": [-0.124821, 51.499675], "zoom": 17.5, "pitch": 72, "bearing": -62},
     "listing": ["NHLE 1226284"]
   },
   "model": {"file": "river-front.scad", "turn": -5.6}
