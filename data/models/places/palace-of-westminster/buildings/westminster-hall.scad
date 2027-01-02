@@ -7,6 +7,7 @@ HALF = 12;
 EAVES = 10.9;
 RIDGE = 26.6;
 NORTH = 37.5;
+GABLE = 35.4;     // the survey puts the gable behind the fronts of the towers, over a porch 3 m deep
 SOUTH = -40;
 YARD = -3;       // the ground on the west is lower
 STONE = "pale-golden-stone";
@@ -47,7 +48,7 @@ module spirelet(r, h, sides = 4) material(TRIM) {
 
 // ---- The hall ----
 
-house([-HALF, SOUTH], [HALF, NORTH - 0.6], EAVES, RIDGE, STONE, "dark-slate", along = "y", base = YARD);
+house([-HALF, SOUTH], [HALF, GABLE - 0.6], EAVES, RIDGE, STONE, "dark-slate", along = "y", base = YARD);
 for (s = [-1, 1]) {
   // A parapet with small battlements, and windows high in the wall.
   material(TRIM) translate([s * (HALF + 0.05) - 0.3, SOUTH, EAVES - 0.5]) cube([0.6, 72.5, 0.9]);
@@ -62,7 +63,7 @@ translate([0, -20, 0]) {
 
 // ---- The north front ----
 
-translate([0, NORTH, 0]) rotate(180) {
+translate([0, GABLE, 0]) rotate(180) {
   gable = [[-7.6, -1], [7.6, -1], [7.6, 16.6], [0, 27.2], [-7.6, 16.6]];
   material(GLASS) plate(-0.3, -0.15) arch("pointed", 8.7, 18.6, 5.2, $fn = 16);
   material(STONE) plate(-0.9, 0.2) difference() {
@@ -91,22 +92,22 @@ translate([0, NORTH, 0]) rotate(180) {
     }
   }
   // The porch, with a row of panels over the arch.
-  material(STONE) plate(0, 2.1) difference() {
+  material(STONE) plate(0, 2.9) difference() {
     translate([-7.4, -1]) square([14.8, 7.3]);
     arch("pointed", 4.8, 5.3, 2.1, $fn = 12);
   }
   material(TRIM) {
-    plate(2, 2.35) difference() { arch("pointed", 5.9, 6, 2.6, $fn = 12); translate([0, -0.1]) arch("pointed", 4.8, 5.4, 2.1, $fn = 12); }
-    plate(1.9, 2.3) difference() {
+    plate(2.8, 3.15) difference() { arch("pointed", 5.9, 6, 2.6, $fn = 12); translate([0, -0.1]) arch("pointed", 4.8, 5.4, 2.1, $fn = 12); }
+    plate(2.7, 3.1) difference() {
       translate([-7.5, 5.5]) square([15, 1.6]);
       for (i = [-6.5 : 6.5]) translate([i * 1.05, 0]) light(0.6, 5.7, 1.15, 2);
     }
-    translate([-7.5, -2.4, 7.1]) cube([15, 2.5, 0.2]);
-    for (s = [-1, 1], x = [3.7, 5, 6.3]) translate([s * x, -2.1, 0]) plate(-0.1, 0.12) difference() { light(1.05, 1, 4.2); light(0.75, 1.1, 3.9); }
+    translate([-7.5, -3.2, 7.1]) cube([15, 3.3, 0.2]);
+    for (s = [-1, 1], x = [3.7, 5, 6.3]) translate([s * x, -2.9, 0]) plate(-0.1, 0.12) difference() { light(1.05, 1, 4.2); light(0.75, 1.1, 3.9); }
   }
   material("door") plate(-0.3, -0.1) arch("pointed", 4.7, 5.25, 2, $fn = 12);
   // The tall pinnacle on the gable, with a niche in each side.
-  translate([0, 0.3, 26.2]) {
+  translate([0, 0.9, 26.2]) {
     material(TRIM) {
       octagon(0.85, 5.4);
       for (z = [0.9, 5]) translate([0, 0, z]) octagon(1.05, 0.3);

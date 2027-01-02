@@ -63,12 +63,15 @@ module pierced(r, z, h) faces() material(TRIM) plate(r - 0.3, r) difference() {
 
 // The shoulders, which the survey shows over the lobby.
 material(STONE) octagon(10.25, 24);
-material("lead") translate([0, 0, 24]) octagon(10.25, 9, 6);
+material("lead") {
+  translate([0, 0, 23.9]) octagon(10.2, 0.4);
+  translate([0, 0, 24]) octagon(8.5, 9, 6);
+}
 material(TRIM) translate([0, 0, 23.7]) octagon(10.5, 0.5);
 faces() {
   // A small gabled light on each slope.
-  material(TRIM) plate(7.4, 8.9) polygon([[-0.9, 26], [0.9, 26], [0.9, 28.2], [0, 29.8], [-0.9, 28.2]]);
-  material("shadow") plate(8.8, 8.95) light(1, 26.3, 2.3);
+  material(TRIM) plate(6.2, 8.05) polygon([[-0.9, 26], [0.9, 26], [0.9, 28.2], [0, 29.8], [-0.9, 28.2]]);
+  material("shadow") plate(7.95, 8.1) light(1, 26.3, 2.3);
 }
 
 stage(WALL, 31, 49, 34.6, 47.6, 1.25, GLASS);

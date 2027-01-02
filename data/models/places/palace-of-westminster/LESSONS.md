@@ -4,3 +4,6 @@
 - **The fine laser survey is from 2012**, before the Weston Tower was built in 2018. `compare` fails the tower for that reason.
 - **The survey sees through the glass roof over Portcullis House's courtyard**, so `compare` says that the middle is too high.
 - **The Elizabeth Tower is just under the limit of 100,000 triangles.** To add a detail, take another away. Overlap pieces of different materials: a small gap between them adds the faces that they would otherwise hide.
+- The published 91 m for the Central Tower doesn't fit the 2012 survey, which has its parapet at about 49 m. Photographs scaled from that put the tip at about 80 m. `compare` still marks it ✗, because the survey catches only parts of its thin stonework and includes the roofs that meet it.
+- The palace, its river front and its Central Tower are three shape files on one plan, because one building can't have more than 100,000 triangles. `compare` measures each alone, so it reports the others as missing.
+- If map pictures "didn't finish loading", look for an empty `build/palace-of-westminster/landscape` folder, which `survey` and `compare` leave behind. Remove it with `rmdir`.
