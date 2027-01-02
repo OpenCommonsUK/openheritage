@@ -9,7 +9,7 @@
     "ele": 4.3,
     "group": "Buildings",
     "description": "Two arms of stone enclose the working harbour. The higher outer wall faces the Atlantic.",
-    "how": "The [first photograph](commons-13682653) and [another view](commons-135131467) show the form and materials. The [arch](commons-106171191), [quayside bollards](commons-169462287) and [steps and pole](commons-106170486) are placed by eye. Their dimensions and spacing are approximate. The opening is shown as a recess because the photographs do not show its depth. The [arch](commons-106171191), [quayside bollards](commons-169462287) and [steps and pole](commons-106170486) are placed by eye. Their dimensions and spacing are approximate. The opening is shown as a recess because the photographs do not show its depth.",
+    "how": "The [first photograph](commons-13682653) and [another view](commons-135131467) show the form and materials. The [arch](commons-106171191), [quayside bollards](commons-169462287) and [steps and pole](commons-106170486) are placed by eye. Their dimensions and spacing are approximate. The opening is shown as a recess because the photographs do not show its depth.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "outline": {
