@@ -30,7 +30,7 @@
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "photos": ["commons-167149937", "commons-167150079", "commons-148100203", "commons-12995806", "commons-153709021", "commons-160767366", "commons-160767326"],
-    "view": {"center": [-5.23186958, 50.30529603], "zoom": 20.3, "pitch": 60, "bearing": -64}
+    "view": {"center": [-5.23186958, 50.30529603], "zoom": 19.94, "pitch": 60, "bearing": -64}
   },
   "model": {"file": "upper-engine-house.glb", "turn": 103}
 }
