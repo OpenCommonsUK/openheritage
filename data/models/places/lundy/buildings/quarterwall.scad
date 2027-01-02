@@ -53,9 +53,9 @@ material(ROCK) ruined_wall([-1.44,14.28],[6.9,14.28],0.67,
    [3.52,2.47],[3.85,2.13],[4.24,1.94],[4.61,1.55],[4.84,0.86],[5.4,0.64],
    [6.82,0.4],[7.22,0.86],[7.37,2.61],[7.9,2.92],[8.34,2.44]],base = BASE);
 // The smaller southern gable still has a lintel above the window.
-material(JOINTS) ruined_wall([-1.44,-14.74],[6.9,-14.74],0.65,
+material("granite") ruined_wall([-1.44,-14.74],[6.9,-14.74],0.65,
   [[0,2.63],[0.34,2.64],[0.36,2.99],[0.63,3.17],[0.93,3.33],[1.44,3.66],
-   [1.84,3.76],[2.16,3.95],[2.18,4.09],[2.46,4.21],[2.59,4.18],[2.62,3.87],
+   [1.84,3.76],[2.14,3.93],[2.21,4.02],[2.46,4.21],[2.51,4.09],[2.62,3.87],
    [2.82,3.8],[2.88,3.56],[3.18,3.46],[3.21,3.22],[3.51,3.2],[3.56,2.99],
    [4.6,3.03],[4.75,2.8],[5.13,2.76],[5.44,3.21],[5.94,3.38],[6.44,3.58],
    [6.87,3.47],[7.03,3.26],[7.44,3.17],[7.69,2.6],[8.34,2.69]],base = BASE)
@@ -228,7 +228,7 @@ module masonry(pieces,stone) {
       let(k = i*8, v = k+1+j, u = k+1+(j+1)%6)
       each [[v,u,k],[u,v,k+7]]]);
 }
-module rubble(a,b,c,d,key,size = 0.21,light = false) {
+module rubble(a,b,c,d,key,size = 0.21,light = false,exposed = false) {
   rows = max(1,round((d-c)/size));
   pieces = [for (j = [0:rows-1])
     let(k = key+j, n = max(1,round((b-a)*(0.72+0.13*cos(k*89))/size)),
@@ -236,7 +236,7 @@ module rubble(a,b,c,d,key,size = 0.21,light = false) {
     for (i = [0:n-1]) each chips(joint(a,b,n,i,k),joint(a,b,n,i+1,k),low,high,97*k+i)];
   // Most of the joints lie almost flush with the wall. Speckled faces
   // are interspersed with weathered grey pieces and patches of lichen.
-  shades = light ? [PALE,ROCK] : [ROCK,"lichened-sarsen"];
+  shades = exposed ? ["granite","lichened-stone"] : light ? [PALE,ROCK] : [ROCK,"lichened-sarsen"];
   for (m = [0:1]) {
     group = [for (i = [0:len(pieces)-1]) let(v = sin(137*i+29*key))
       if ((v < 0.76 ? 0 : 1) == m) pieces[i]];
@@ -251,45 +251,73 @@ for (y = [-2.65,2.61]) {
   translate([6.28,y,0]) rotate(-90) rubble(-0.53,0.53,-0.39,0.28,681);
 }
 
-// View through the west entrance. The larger quoins return along the
-// sides, with thin, broken packing stones to either side of them.
+// Broken west entrance. On the north side the 2024 survey reaches
+// x = -6.93 at y = 1.42, well beyond the inside face of the long wall.
+// The photograph shows the width of the returns and missing stones at
+// the bottom. The southern reveal has a deep shadow under its head.
 for (s = [-1,1]) scale([1,s,1]) {
-  top = s < 0 ? 2.29 : 2.33;
-  material(ROCK) box([-7.82,0.96,-1.1],[-7.2,3.02,top]);
-  translate([-7.82,0,0]) rotate(-90) {
-    rubble(-3.02,-1.39,0.08,top,90+23*s,0.141,true);
-    for (j = [0:8]) {
-      z = top-j*0.25;
-      w = 0.346+0.065*sin(139*j+83*s);
-      u = -0.95-w;
-      // The corners are large dressed stones, chipped on the exposed edge.
-      material(ROCK) translate([u,-0.006,z-0.248]) cube([w+0.037,0.14,0.24]);
-      translate([0,-0.01,0]) masonry([chip(u,-0.91,z-0.25,z,187+j+31*s)],PALE);
-      if (w < 0.34) rubble(-1.39,u,z-0.25,z,37+3*j,0.133,true);
-    }
+  north = s > 0;
+  top = north ? 2.32 : 2.27;
+  outer = north ? 1.46 : 1.21;
+  inner = north ? 1.08 : 0.95;
+  core = outer+0.42;
+  material(ROCK) box([-7.82,core,-1.1],[-7.2,3.02,top]);
+  translate([-7.82,0,0]) rotate(-90) rubble(-3.02,-core,0.06,top,90+23*s,0.143,true);
+  // Longer and shorter quoins alternate. The front recedes where
+  // the corner stones have fallen out on either side of the opening.
+  levels = north ? [0.06,0.26,0.43,0.64,0.84,1.14,1.43,1.68,1.94,2.16,top] :
+    [0.05,0.24,0.49,0.67,0.84,0.99,1.18,1.4,1.69,2,top];
+  lost = north ? [0.08,0.13,0.21,0.11,0,0.04,0,0.03,0,0.065] :
+    [0.08,0.14,0.09,0.05,0.17,0.12,0.02,0,0.055,0.08];
+  material(north ? "lichened-sarsen" : "granite")
+    box([-7.56,outer+0.18,-0.52],[-7.19,core+0.15,top-0.05]);
+  for (j = [0:9]) {
+    a = levels[j];
+    b = levels[j+1];
+    edge = outer+lost[j];
+    face = -7.825+0.032*sin(131*j+s*44)+0.42*lost[j];
+    key = 233+37*j+13*s;
+    material(ROCK) translate([face,edge,a])
+      linear_extrude(b-a-0.007)
+        polygon([[0,0.034],[0.062,0],[0.49,0],[0.5,core-edge+0.06],[0.025,core-edge+0.03]]);
+    translate([face,0,0]) rotate(-90)
+      if (lost[j] < 0.07 && j%3 != 0)
+        masonry([chip(-core,-edge,a,b,key)],PALE);
+      else rubble(-core,-edge,a,b,key,0.126,true);
   }
-  material("granite") box([-7.62,0.838,0.03],[-7.19,1.01,top-0.08]);
-  translate([0,0.838,0]) rubble(-7.6,-7.19,0.06,top-0.09,421+38*s,0.16);
+  // Splayed stonework inside the doorway, set back from the outer jamb.
+  material(north ? "lichened-sarsen" : "granite") {
+    box([-7.36,inner,-0.31],[-6.72,1.99,top-0.04]);
+    box([-7.54,outer+0.02,-0.34],[-7.26,1.76,top-0.1]);
+  }
+  if (north)
+    translate([0,inner,0]) rubble(-7.36,-6.72,0.04,top-0.04,766,0.142);
+  else {
+    material("sooty-stone") box([-7.38,inner-0.017,0.07],[-6.94,inner+0.08,2.12]);
+    material("granite") box([-7.68,inner-0.034,1.29],[-6.76,outer+0.17,top-0.062]);
+  }
 }
-// Turf and scattered small stones soften the edges of the entrance.
-for (s = [-1,1], j = [0:22]) {
-  x = -7.93+0.23*cos(107*j);
-  y = s*(1.43+0.66*sin(127*j));
-  material(j%6 == 0 ? ROCK : "rough-turf")
-    translate([x,y,0.19+0.096*(abs(y)-1)]) rotate(41*j)
-      fallen([0.46,0.49,0.19+0.124*cos(71*j)],j+265,0.17);
+// Small remnants of the broken top in commons-117846688. The fragments
+// taper and overlap over the full wall thickness.
+material(JOINTS) ruined_wall([-7.22,-2.24],[-7.22,-1.34],0.6,
+  [[0,2.38],[0.018,2.72],[0.1,2.87],[0.24,2.84],[0.27,2.79],[0.42,2.74],
+   [0.48,2.65],[0.6,2.58],[0.65,2.47],[0.76,2.43],[0.86,2.29],[0.9,2.26]],base = 2.24);
+translate([-7.82,0,0]) rotate(-90) {
+  rubble(1.45,2.22,2.27,2.415,134,0.186,true);
+  rubble(1.62,2.22,2.415,2.55,72,0.189,true);
+  rubble(1.81,2.22,2.55,2.71,491,0.16,true);
+  rubble(1.99,2.16,2.71,2.822,81,0.155,true);
 }
-// Broken teeth on the right, supported by the full depth of the jamb.
-// The southern edge rises to a single stone, with four courses below.
-for (j = [0:3]) {
-  edge = 1.06+0.134*j;
-  z = 2.29+j*0.138;
-  material(ROCK) box([-7.82,-1.81,z-0.012],[-7.22,-edge,z+0.138]);
-  translate([-7.82,0,0]) rotate(-90) rubble(edge,1.81,z,z+0.138,71+j,0.173,true);
+material(ROCK) translate([-7.36,1.73,2.3]) fallen([0.64,0.4,0.165],125,0.075);
+for (s = [-1,1],j = [0:28]) {
+  x = -7.93+0.29*cos(107*j);
+  y = s*(1.89+0.68*sin(127*j));
+  material(j%7 == 2 ? "lichened-stone" : "rough-turf")
+    translate([x,y,0.20+0.09*(abs(y)-1)]) rotate(41*j)
+      fallen([0.44,0.36,0.16+0.134*cos(71*j)],j+265,0.21);
 }
-material(ROCK) box([-7.8,1.38,2.32],[-7.23,1.68,2.46]);
 
-// The two windows north of the entrance have different sills.
+// The north window in the west wall keeps its sill.
 translate([-7.82,0,0]) rotate(-90) {
   for (v = [[-14.65,-13.81,2.2],[-12.99,-10.92,2.16],[-9.88,-3.02,2.22],
             [3.02,3.72,2.18],[4.58,9.51,2.17],[10.62,13.24,2.12],[13.24,14.39,1.49]])
@@ -301,14 +329,15 @@ translate([-7.82,0,0]) rotate(-90) {
 // near the foot. The broken upper edges follow the flight points above.
 translate([0,-14.74,0]) {
   rubble(-7.69,-1.44,-0.71,2.42,207,0.302);
-  rubble(-1.44,4.92,-1.22,2.61,363,0.29);
+  // A broad dark face beneath the weathered gable is visible from the moor.
+  rubble(-1.44,4.92,-1.22,2.61,363,0.269,false,true);
   rubble(6.3,6.9,-1.34,2.61,393);
   rubble(4.92,6.3,-1.34,0.06,477);
-  rubble(-0.97,3.2,2.61,3,19);
-  rubble(-0.47,1.71,3,3.43,28);
-  rubble(0.4,1.21,3.43,3.9,62);
-  rubble(3.94,5.99,2.61,3.09,139);
-  rubble(4.63,5.49,3.09,3.42,178);
+  rubble(-0.97,3.2,2.61,3,19,0.21,false,true);
+  rubble(-0.47,1.71,3,3.43,28,0.21,false,true);
+  rubble(0.4,1.21,3.43,3.79,62,0.21,false,true);
+  rubble(3.94,5.99,2.61,3.09,139,0.21,false,true);
+  rubble(4.63,5.49,3.09,3.42,178,0.21,false,true);
 }
 // The two low sills frame the sea beyond the far doorway.
 translate([6.28,0,0]) rotate(-90) {
