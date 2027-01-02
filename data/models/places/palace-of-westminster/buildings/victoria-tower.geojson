@@ -28,7 +28,7 @@
     "group": "Buildings",
     "description": "The Sovereign enters the palace through the great arch at the foot of Victoria Tower. Its square roof carries a flagstaff high above the four corner turrets.",
     "photos": ["commons-170897759", "commons-201877867", "commons-112946281", "commons-150464407", "commons-131450750", "commons-72310352", "commons-173044049"],
-    "view": {"center": [-0.12535366, 51.49832465], "zoom": 18.05, "pitch": 54, "bearing": 57},
+    "view": {"center": [-0.122825, 51.499349], "zoom": 17.1, "pitch": 74, "bearing": 57},
     "listing": ["NHLE 1226284"]
   },
   "model": {"file": "victoria-tower.scad", "turn": -6}

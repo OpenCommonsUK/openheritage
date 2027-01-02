@@ -37,7 +37,7 @@
       "commons-47976490",
       "commons-45611550"
     ],
-    "view": {"center": [-0.12457674, 51.5007013], "zoom": 18.35, "pitch": 55, "bearing": 125},
+    "view": {"center": [-0.122117, 51.501417], "zoom": 17.25, "pitch": 74, "bearing": 65},
     "listing": ["NHLE 1226284"]
   },
   "model": {"file": "elizabeth-tower.scad", "turn": -4.9}

@@ -29,7 +29,7 @@
     "group": "Buildings",
     "description": "The octagonal tower stands over the Central Lobby, between the two debating chambers. It was designed to ventilate the building.",
     "photos": ["commons-114104406", "commons-35774975", "commons-150464407"],
-    "view": {"center": [-0.12472472, 51.49938657], "zoom": 17.9, "pitch": 66, "bearing": 60},
+    "view": {"center": [-0.123182, 51.499942], "zoom": 17.6, "pitch": 70, "bearing": 60},
     "listing": ["NHLE 1226284"]
   },
   "model": {"file": "central-tower.scad", "turn": -5.6}
