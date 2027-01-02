@@ -1,6 +1,6 @@
 # Buckingham Palace
 
-The King's official London home, with grand state rooms by John Nash that open to visitors, mainly in summer.
+The King's official London home, with state rooms by John Nash that open to visitors, mainly in summer.
 
 This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
 
