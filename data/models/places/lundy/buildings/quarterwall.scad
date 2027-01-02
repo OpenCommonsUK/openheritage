@@ -69,7 +69,13 @@ for (n = [-1,1]) translate([n < 0 ? 1.02 : 0.7,0,0]) scale([1,n,1]) {
   }
   material("speckled-granite") box([-0.75,13.9,0.65],[0.75,14.46,0.92]);
 }
-stretch([-1.1,3.24],[-1.1,14.77],[[0,0.86],[1,2.38],[1.28,3.15],[1.72,3.27],[2.05,2.41],[4,2.29],[5,1.61],[8,2.03],[10,2.24],[11.53,2.97]]) gap(5.24);
+// Above the left jamb in the view through the entrance, seven returns
+// by the junction of the north walls stand between 2.17 and 2.64 m.
+// The high point is west of the dividing wall at (-1.88,4.16).
+stretch([-1.1,3.24],[-1.1,14.77],[[0,0.86],[0.69,2.38],[0.92,2.45],
+  [1.41,2.35],[1.63,2.17],[1.8,2.27],[2.22,2.44],[2.6,2.45],[4,2.29],[5,1.61],[8,2.03],[10,2.24],[11.53,2.97]]) gap(5.24);
+material(JOINTS) ruined_wall([-1.65,3.93],[-1.65,5.46],0.34,
+  [[0,2.38],[0.19,2.51],[0.23,2.64],[0.72,2.59],[1.08,2.3],[1.53,2.44]],base = 1.58);
 stretch([-1.3,-14.54],[-1.3,-3.3],[[0,2.09],[1,1.56],[2,0.51],[4,0.33],[6,1.29],[7.8,1.72],[8.8,2.35],[10,2.5],[11.24,1.08]]);
 // Only the western ends of these two dividing walls are alike.
 // The 2024 returns show a broad low bank in the north rooms, falling
@@ -141,7 +147,7 @@ floors();
 // Its height here is an estimate between the room and the rising moor.
 for (s = [-1,1]) scale([1,s,1]) material("rough-turf")
   ruined_wall([-8.98,0],[-6.91,0],1.23,
-    [[0,0.3],[0.28,0.38],[0.81,0.27],[1.19,0.23],[1.89,0.14],[2.07,0.03]],base = -0.38);
+    [[0,0.24],[0.32,0.32],[0.76,0.23],[1.19,0.21],[1.89,0.14],[2.07,0.03]],base = -0.38);
 
 // Low slabs with broken corners. Many lie with one side below the grass.
 module fallen(size,seed,sunk) {
@@ -286,15 +292,32 @@ for (s = [-1,1]) scale([1,s,1]) {
       else rubble(-core,-edge,a,b,key,0.126,true);
   }
   // Splayed stonework inside the doorway, set back from the outer jamb.
-  material(north ? "lichened-sarsen" : "granite") {
-    box([-7.36,inner,-0.31],[-6.72,1.99,top-0.04]);
-    box([-7.54,outer+0.02,-0.34],[-7.26,1.76,top-0.1]);
-  }
-  if (north)
+  if (north) {
+    material("lichened-sarsen") {
+      box([-7.36,inner,-0.31],[-6.72,1.99,top-0.04]);
+      box([-7.54,outer+0.02,-0.34],[-7.26,1.76,top-0.1]);
+    }
     translate([0,inner,0]) rubble(-7.36,-6.72,0.04,top-0.04,766,0.142);
-  else {
-    material("sooty-stone") box([-7.38,inner-0.017,0.07],[-6.94,inner+0.08,2.12]);
-    material("granite") box([-7.68,inner-0.034,1.29],[-6.76,outer+0.17,top-0.062]);
+    translate([-7.36,0,0]) rotate(-90) rubble(-1.55,-inner,0.08,top-0.04,141,0.137);
+  } else {
+    // Shadowed return on the right in commons-117846688. The projecting
+    // head bridges two broken uprights. The depth of the recess is a guess.
+    material("granite") {
+      box([-7.36,inner,-0.31],[-6.72,1.99,0.99]);
+      box([-7.4,1.36,0.97],[-6.72,1.96,top-0.12]);
+      box([-7.3,0.95,0.91],[-6.72,1.065,1.55]);
+      box([-6.88,1.055,0.97],[-6.71,1.38,1.54]);
+      box([-7.48,1.03,1.53],[-6.78,1.55,top-0.09]);
+    }
+    material("lichened-stone") {
+      translate([-7.22,1.21,1.31]) rotate([0,2,-3])
+        fallen([0.94,0.77,0.32],135,0.092);
+      translate([-7.17,1.22,0.92]) fallen([0.67,0.61,0.1],132,0.08);
+      translate([-7.16,1.33,2.09]) fallen([0.78,0.68,0.147],111,0.08);
+    }
+    translate([-7.36,0,0]) rotate(-90) rubble(-1.53,-inner,0.06,0.97,618,0.156,false,true);
+    translate([-7.48,0,0]) rotate(-90) rubble(-1.48,-1.03,1.54,top-0.09,739,0.166,false,true);
+    translate([0,inner,0]) rubble(-7.36,-6.73,0.04,0.92,815,0.14,false,true);
   }
 }
 // Small remnants of the broken top in commons-117846688. The fragments
