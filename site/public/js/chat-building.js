@@ -70,6 +70,30 @@ async function build(file) {
   return group;
 }
 
+// Some of the corners of a model, from its middle, which are enough to see how big it is from any side.
+function corners(group, middle) {
+  const found = [];
+  for (const { geometry } of group.children) {
+    const { array, count } = geometry.attributes.position;
+    const step = Math.ceil(count / 3000);
+    for (let i = 0; i < count; i += step) if (array[i * 3 + 1] >= 0) found.push(new THREE.Vector3().fromArray(array, i * 3).sub(middle));
+  }
+  return found;
+}
+const USUAL = 30; // the bearing that the light suits best
+// Where to look from first: a little to one side of the long front, so that a bridge isn't seen from its end.
+function bestBearing(points) {
+  const wide = (bearing) => {
+    const [x, z] = [Math.cos(THREE.MathUtils.degToRad(bearing)), Math.sin(THREE.MathUtils.degToRad(bearing))];
+    const along = points.map((p) => p.x * x + p.z * z);
+    return along.reduce((most, n) => Math.max(most, n), -Infinity) - along.reduce((least, n) => Math.min(least, n), Infinity);
+  };
+  const widths = Array.from({ length: 18 }, (_, i) => ({ bearing: i * 10 - 90, width: wide(i * 10 - 90) }));
+  const long = widths.reduce((most, one) => (one.width > most.width ? one : most));
+  if (long.width < wide(long.bearing + 90) * 1.5) return USUAL;
+  return long.bearing + (long.bearing < USUAL ? 25 : -25);
+}
+
 function view(group) {
   const box = new THREE.Box3().setFromObject(group);
   box.min.y = Math.max(box.min.y, 0); // footings are out of sight
@@ -96,8 +120,9 @@ function view(group) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.shadowMap.enabled = true;
   const camera = new THREE.PerspectiveCamera(35, 1, reach / 100, reach * 40);
-  const start = { bearing: 30, pitch: 16, zoom: 1 };
-  const state = { ...start };
+  const points = corners(group, middle);
+  const state = { bearing: bestBearing(points), pitch: 16, zoom: 1 };
+  let fitted = false;
   let due = false;
   const draw = () => {
     due = false;
@@ -112,9 +137,18 @@ function view(group) {
     camera.updateProjectionMatrix();
     const up = THREE.MathUtils.degToRad(camera.fov / 2);
     const across = Math.atan(Math.tan(up) * camera.aspect);
-    const distance = (reach / Math.sin(Math.min(up, across))) * state.zoom; // all of it fits, whichever way it is turned
+    const furthest = reach / Math.sin(Math.min(up, across)); // all of it fits, whichever way it is turned
     const [turn, tilt] = [state.bearing, state.pitch].map(THREE.MathUtils.degToRad);
-    camera.position.copy(middle).add(new THREE.Vector3(-Math.sin(turn) * Math.cos(tilt), Math.sin(tilt), Math.cos(turn) * Math.cos(tilt)).multiplyScalar(distance));
+    const back = new THREE.Vector3(-Math.sin(turn) * Math.cos(tilt), Math.sin(tilt), Math.cos(turn) * Math.cos(tilt));
+    if (!fitted) {
+      // As close as it can be at first with all of it in sight, and a little room round it
+      const right = new THREE.Vector3(Math.cos(turn), 0, Math.sin(turn));
+      const over = new THREE.Vector3().crossVectors(back, right);
+      const needs = (p) => p.dot(back) + 1.12 * Math.max(Math.abs(p.dot(right)) / Math.tan(across), Math.abs(p.dot(over)) / Math.tan(up));
+      state.zoom = THREE.MathUtils.clamp(points.reduce((most, p) => Math.max(most, needs(p)), 0) / furthest, 0.15, 1);
+      fitted = true;
+    }
+    camera.position.copy(middle).add(back.multiplyScalar(furthest * state.zoom));
     camera.position.y = Math.max(camera.position.y, 0.3);
     camera.lookAt(middle);
     renderer.render(scene, camera);
