@@ -71,7 +71,7 @@ function face(i,j) = let(
   split = max(0,1-abs(z-20.62-0.53*(x-45.3)+0.087*cos(175*x))/0.18),
   joint = max(0,1-abs(x-44.73-0.25*(z-19.2))/0.15),
   lean = 0.65*pow(u,5)+0.29*pow(1-u,3),
-  y = 1.08+lean+0.12*sin(154*x+74*z)+0.093*cos(179*z-31*x)+0.075*r[2]+0.26*split+0.23*joint)
+  y = 1.08+lean+0.083*sin(154*x+74*z)+0.044*cos(179*z-31*x)+0.041*r[2]+0.138*split+0.164*joint)
   [x,y,z];
 function index(i,j) = j*(NX+1)+i;
 module crag() {
@@ -94,11 +94,11 @@ module crag() {
       [for (k = [0:len(outlines)-1]) let(a = outlines[k], b = outlines[(k+1)%len(outlines)])
         each [[a,b,n+b],[a,n+b,n+a]]]));
   // Small tufts on the break just above the rail. All clear of the treads.
-  for (i = [0:10]) {
-    x = 44.21+i*0.158;
+  for (i = [0:16]) {
+    x = 44.41+i*0.082;
     h = 20.62+0.53*(x-45.3)-0.087*cos(175*x);
     material(i%4 ? "rough-turf" : "lichened-sarsen")
-      translate([x,1.11,h-0.07]) rough_stone([0.26,0.3,0.15+0.065*sin(i*81)],176+i,sunk = 0.1);
+      translate([x,1.158+0.05*cos(62*i),h-0.03]) rough_stone([0.148,0.215,0.056+0.047*sin(i*81)],176+i,sunk = 0.055);
   }
   material("bare-rock") {
     translate([43.26,2.28,15.32]) rough_stone([1.89,2.24,2.79],46,taper = 0.26,slope = -0.82);
@@ -106,7 +106,7 @@ module crag() {
   }
 }
 
-// The ridge across the path rises at about 8 m to the left on the way
+// The crest of the ridge lies about 8 m to the left on the way
 // down. Median of five closest laser returns at 2 m intervals. Rows
 // start at [-28,-16] and end at [44,0], relative to the upper run.
 ridge = [
@@ -129,16 +129,17 @@ module outcrops() {
   for (i = [0:45], j = [0:6]) {
     key = 46*j+i+131;
     v = rands(-1,1,6,key);
-    x = -24.5+1.42*i+0.57*v[0];
-    y = -12.41+1.63*j+0.51*v[1];
+    x = -24.5+1.42*i+0.87*v[0];
+    y = -12.41+1.65*j+0.87*v[1];
     z = ridge_top(x,y);
-    crest = abs(y+8.1-0.15*x) < 1.63;
-    if (v[2] < (crest ? 0.49 : -0.34) && (x < 14 || x > 23 || j > 2)) {
+    crest = abs(y+8.1-0.15*x+1.37*sin(x*23)) < 1.32;
+    spread = 0.68+0.32*cos(x*33-y*27)+0.26*sin(y*91+x*17);
+    if (v[2] < (crest ? 0.71 : -0.41) && (x < 14 || x > 23 || j > 2)) {
       cut = min(0.76,max(-0.82,ridge_top(x-0.61,y)-ridge_top(x+0.61,y)));
       material(v[3] < -0.61 ? "lichened-sarsen" : "bare-rock")
-        translate([x,y,z-1.5]) rotate(44*v[4])
-          rough_stone([1.72+0.6*v[4],1.69+0.55*v[3],1.83+0.28*v[5]],key,
-            taper = 0.18,slope = cut+0.14*v[0],sunk = 1.7);
+        translate([x,y,z-1.5]) rotate(20+39*v[4])
+          rough_stone([0.65+1.82*spread+0.53*v[4],0.81+1.24*spread+0.49*v[3],1.48+0.31*spread+0.19*v[5]],key,
+            taper = 0.14+0.1*v[1],slope = 0.66*cut+0.14*v[0],sunk = 1.7);
     }
   }
 }
