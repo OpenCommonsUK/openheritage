@@ -7,11 +7,15 @@ ROCK = "granite-rubble";
 BASE = -2;
 module stretch(a,b,profile) material(ROCK) ruined_wall(a,b,0.62,profile,base = BASE) children();
 module gap(x,z = -0.21,w = 1.04) translate([x-w/2,z]) square([w,2.09-z]);
-stretch([-7.2,-14.4],[-7.2,14.7],[[0,1.4],[1,2.15],[2,2.31],[3.7,2.16],[4.1,1.68],[6,2.03],[7.2,2.37],
-  [9,2.32],[10,1.67],[10.7,1.25],[11.42,2.14],[11.43,-0.51],[17.37,-0.51],[17.38,2.26],
+stretch([-7.2,-14.4],[-7.2,14.7],[[0,1.4],[1,2.15],[2,2.31],[3.7,2.37],[4.1,2.31],[5,2.32],[6,2.03],[7.2,2.37],
+  [9,2.32],[10,2.29],[10.7,2.14],[11.42,2.41],[11.43,-0.51],[17.37,-0.51],[17.38,2.26],
   [18,2.25],[20,1.45],[22,1.81],[24,2.1],[26.2,2.47],
   [27,2.21],[29.1,1.46]]) {
-  for (x = [3.3,10.1,24.8]) gap(x,-0.45);
+  // Low returns near y = -10.1 and the narrow entrance in
+  // commons-117846718. The other opening has a raised sill.
+  gap(4.3,-0.26,0.91);
+  gap(10.25,1.03,0.86);
+  gap(24.8,-0.45);
   for (x = [6.14,20.2,27]) gap(x,0.81,0.82);
 }
 // Looking east through the west doorway in commons-117846688, the sea
@@ -149,7 +153,13 @@ for (i = [0:103]) {
 }
 
 // Splayed jambs and a long granite lintel in commons-117846718.
-material("warm-granite") {
+// The underside and inner faces are in deep shade in the photograph.
+material("darkened-stone") {
+  box([5.12,-14.745,-0.14],[5.17,-14.1,2.25]);
+  box([6.19,-14.745,-0.14],[6.25,-14.1,2.25]);
+  box([5.12,-14.745,2.19],[6.25,-14.09,2.26]);
+}
+material("pale-granite") {
   box([4.86,-14.83,2.24],[6.54,-14.01,2.49]);
   box([5.08,-14.83,-0.36],[6.31,-14.01,-0.11]);
   for (j = [0:5], x = [5.04,6.34]) {
@@ -184,7 +194,7 @@ module block(y0,y1,z0,z1,id) {
   rim = [for (p = face) [x+0.017,p[0],bed(p[0],p[1])]];
   front = [for (i = [0:7]) let(p = face[i])
     [x+0.006*v[i+1],p[0]+(p[0] < (y0+y1)/2 ? seam : -seam),bed(p[0],p[1])+(i < 4 ? seam : -seam)]];
-  material(v[9] < -0.72 ? "pale-granite" : v[9] > -0.14 ? "speckled-granite" : ROCK)
+  material(v[9] < -0.72 ? "pale-granite" : ROCK)
     polyhedron(points = concat(back,rim,front,[[x-0.004,(y0+y1)/2,bed((y0+y1)/2,(z0+z1)/2)]]),
       faces = concat([[7,6,5,4,3,2,1,0]],
         [for (i = [0:7]) let(n = (i+1)%8) each
