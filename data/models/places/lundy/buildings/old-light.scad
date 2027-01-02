@@ -157,7 +157,7 @@ part("store") translate([0,19.75,0]) rotate(57.5) {
 // The north window, coping and gutter are estimated from the photograph.
 part("cottage") translate([32.53,2.73,0]) rotate(-26.81) {
   openings() {
-    house([-2.12,-4.0],[2.12,4.0],2.36,3.82,"granite-rubble","weathered-slate",along = "y",overhang = 0.12,base = -0.86);
+    house([-2.12,-4.0],[2.12,4.0],2.36,3.82,"granite-rubble","slate",along = "y",overhang = 0.12,base = -0.86);
     translate([0,4.0,0.51]) rotate(180)
       sash_window(1.08,1.49,panes = [2,1],sides = TRIM,sill = TRIM,lintel = TRIM);
   }
@@ -167,4 +167,44 @@ part("cottage") translate([32.53,2.73,0]) rotate(-26.81) {
     material(TRIM) translate([0,-3.98,3.88]) rotate([0,s*34.55,0])
       translate([s*1.34,0,0]) cube([2.73,0.29,0.23],center = true);
   }
+}
+
+// Wall tops above the tower datum, following the high returns in strips
+// centred on the OSM walls. The joins and sizes of the coping are estimates.
+module yard_wall(stations) {
+  for (j = [0:len(stations)-2]) {
+    a = stations[j];
+    b = stations[j+1];
+    dx = b.x-a.x;
+    dy = b.y-a.y;
+    span = norm([dx,dy]);
+    count = round(span/0.51);
+    translate([a.x,a.y,a.z]) rotate(atan2(dy,dx)) {
+      material("granite-rubble") hull() {
+        box([-0.056,-0.26,-2.16],[0.03,0.26,-0.18]);
+        translate([span,0,b.z-a.z]) box([-0.03,-0.26,-2.16],[0.056,0.26,-0.18]);
+      }
+      for (i = [0:count-1]) {
+        k = i+37*j;
+        l = (i+(i ? 0.14*sin(k*77) : 0))*span/count;
+        r = (i+1+(i+1 < count ? 0.14*sin((k+1)*77) : 0))*span/count;
+        t = (l+r)/(2*span);
+        h = 0.035+0.083*sin(141*k)+0.047*cos(99*k);
+        material(k%5 == 1 ? "lichened-stone" : k%3 ? "pale-granite" : STONE)
+          translate([(l+r)/2,0,t*(b.z-a.z)]) rotate([6*sin(29*k),10*cos(107*k),4*sin(47*k)])
+            hull() {
+              translate([0,0,-0.28]) cube([r-l,0.57,0.12],center = true);
+              translate([0,0,-0.135]) cube([r-l-0.014,0.63+0.04*cos(35*k),0.125],center = true);
+              translate([0.04*sin(91*k),0,h]) cube([(r-l)*0.73,0.47,0.064],center = true);
+            }
+      }
+    }
+  }
+}
+part("yard") {
+  yard_wall([[-4.94,14.17,1.16],[-6.75,12.08,0.88],[-9.8,6.8,0.61],[-14,-0.47,0.6],
+    [-17.13,-5.89,0.47],[-16.29,-8.59,0.65],[-9.54,-12.75,0.94],[-6.08,-14.42,1.02],
+    [-2.51,-16.39,0.83],[0.52,-18.32,0.84],[3.2,-20.38,1.48],[5.57,-21.94,1.51],[9.64,-24.45,1.5]]);
+  yard_wall([[32.81,7.25,1.2],[26.68,10.55,1.16],[21.51,14.22,1.1],[16.3,17.15,1.37],
+    [10.98,20.78,1.18],[6.49,24.36,1.18]]);
 }
