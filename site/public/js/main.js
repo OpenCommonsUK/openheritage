@@ -7,6 +7,7 @@ import {
   setPlace,
   findLatest,
   hasHistory,
+  gridIn,
   insideOf,
   itselfAt,
   modelOf,
@@ -19,7 +20,7 @@ import {
 } from './frame.js';
 import { tagId, tagName } from './tags.js';
 import { elevFlat, elevGrid, knownTerrain } from './terrain.js';
-import { startNation, nationTile, startTiles, prepareTiles, groundTile, hillTile, COUNTRY, UNDER } from './tiles.js';
+import { startNation, nationTile, startTiles, prepareTiles, groundTile, hillTile, joinGround, leaveGround, besideTile, COUNTRY, UNDER } from './tiles.js';
 import { shade, whiten, DARK } from './streets.js';
 import { around as closeTo, loadBeside } from './beside.js';
 import { layer, addNear, forget, reframe, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade, snowFade, deepSnow } from './scene.js';
@@ -109,7 +110,7 @@ async function words() {
 function credit3D() {
   $('credits').href = `${HOME}/sources`;
   $('map').setAttribute('aria-label', `3D map of ${D.name}`);
-  $('ground-credit').textContent = [...new Set(D.sources.map((s) => s.on_map).filter(Boolean))]
+  $('ground-credit').textContent = [...new Set([...D.sources, ...THANKS].map((s) => s.on_map).filter(Boolean))]
     .map((name) => `, ${name}`)
     .join('');
 }
@@ -160,6 +161,10 @@ async function makeMap() {
   ml.addProtocol('ground', async (r, { signal }) => {
     const [, z, x, y, s] = part(r.url);
     return got((await groundTile(+z, +x, +y, s, signal)) ?? (await blank()));
+  });
+  ml.addProtocol('beside', async (r, { signal }) => {
+    const [id, z, x, y, s] = part(r.url);
+    return got((await besideTile(id, +z, +x, +y, s, signal)) ?? (await blank()));
   });
   ml.addProtocol('hills', async (r, { signal }) => {
     const [, z, x, y] = part(r.url);
@@ -394,9 +399,11 @@ let NEAR = [];
 async function beside(slug) {
   const here = placeOf(slug);
   try {
+    if (slug === PLACE) liftBeside(); // its own ground is there now
     if (!here || ALONE || slug !== PLACE) return;
     await loadBeside(closeTo(everyPlace(), here), D, W.built, phone, (near) => {
       if (!near) return map.getSource(hills).setTiles([`${hillsOf(slug)}?beside`]);
+      layBeside(near.id, near.ground);
       NEAR.push(near);
       addNear(near);
       nameNear(near);
@@ -404,6 +411,46 @@ async function beside(slug) {
   } finally {
     if (slug === PLACE) forget(); // what was left of the others
   }
+}
+// The ground of the places close by, over the blurred surroundings of the one that is open.
+let GROUNDS = [], // their ids
+  THANKS = []; // and the sources of what is shown of them
+const besideOf = (id) => `beside://${id}/{z}/{x}/{y}?${groundLook()}`;
+function layBeside(id, { credits, ...ground }) {
+  joinGround(id, ground, phone);
+  const { frame, extent } = ground,
+    at = extent.map((v, i) => v - frame.origin[i % 2]),
+    corners = [0, 2].flatMap((i) => [1, 3].map((k) => gridIn(frame, at[i], at[k]))),
+    [lngs, lats] = [0, 1].map((k) => corners.map((c) => c[k]));
+  map.addSource(`beside-${id}`, {
+    type: 'raster',
+    tiles: [besideOf(id)],
+    tileSize: phone ? 1024 : 512,
+    bounds: [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)],
+    minzoom: UNDER,
+    maxzoom: 19,
+  });
+  map.addLayer({ id: `beside-${id}`, type: 'raster', source: `beside-${id}`, paint: { 'raster-fade-duration': 0 } }, 'water');
+  GROUNDS.push(id);
+  fetch(credits)
+    .then((r) => r.json())
+    .then(({ sources }) => {
+      if (!GROUNDS.includes(id)) return;
+      THANKS.push(...sources);
+      if (D && !S.all) credit3D(); // there is none while another place is on its way
+    })
+    .catch((e) => console.log(e));
+}
+// Takes them off again, but for one that is being gone to, whose own ground takes a while.
+function liftBeside(but) {
+  for (const id of GROUNDS) {
+    if (id === but) continue;
+    map.removeLayer(`beside-${id}`);
+    map.removeSource(`beside-${id}`);
+    leaveGround(id);
+  }
+  GROUNDS = GROUNDS.filter((id) => id === but);
+  THANKS = [];
 }
 // The ground and hills of a place, which replace those of the place before.
 let hills;
@@ -421,6 +468,8 @@ function lay(slug) {
   map.addSource('ground', { ...picture, minzoom: phone ? COUNTRY : COUNTRY + 1, maxzoom: 19 });
   map.addLayer({ id: 'under', type: 'raster', source: 'under', paint }, 'water'); // seen until sharper ground is ready
   map.addLayer({ id: 'ground', type: 'raster', source: 'ground', paint }, 'water');
+  liftBeside(slug);
+  for (const id of GROUNDS) map.moveLayer(`beside-${id}`, 'water');
   const before = hills;
   hills = `hills-${slug}`;
   if (before !== hills) {
@@ -450,6 +499,7 @@ function clear(keep) {
   for (const l of L.splice(0)) l.n.remove();
   pin.uv = null;
   unloadScene(keep);
+  if (map && !keep) liftBeside();
   framed = measured = false;
   standing = null;
   NEAR = [];
@@ -2075,6 +2125,7 @@ function layGround() {
   if (tiles() === laid) return;
   laid = tiles();
   for (const source of ['ground', 'under']) map.getSource(source)?.setTiles([laid]);
+  for (const id of GROUNDS) map.getSource(`beside-${id}`).setTiles([besideOf(id)]);
 }
 // Which country it is in is on the list of places, which the page can do without until then.
 const whereItIs = () => snowing() && loadPlaces().catch((e) => console.log(e));

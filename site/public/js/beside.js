@@ -3,6 +3,7 @@
 import { F, PLACE, filesOf, lngLatToFlat } from './frame.js';
 import { loadNear } from './built.js';
 import { joinTerrain } from './tiles.js';
+import { waterOf } from './water.js';
 import { elevFlat } from './terrain.js';
 
 const CLOSE = 1000; // metres between the edges of two places
@@ -52,22 +53,35 @@ export async function loadBeside(places, place, built, phone, show) {
   if (gone()) return;
   show(null);
   const ours = known(built.ids, Object.values(built.info).map(({ osm }) => osm || '')),
-    areas = [place.extent];
+    areas = [place.extent],
+    standing = built.box.filter((_, f) => !/^(former|inside)-/.test(built.ids[f])); // where there is a building already
   for (const { it, J, file } of found) {
     const inside = (x, y) => areas.some(([w, s, e, n]) => x > w && x < e && y > s && y < n),
-      leaveOut = (id, f) => {
+      taken = (x, y) => standing.some((b) => x > b[0] && x < b[3] && y > b[1] && y < b[4]),
+      // The same building, or another drawing of it. One that only the neighbour has still shows, or there would be a hole.
+      leaveOut = (id, f, b) => {
         const [x, y] = J.frames[f];
-        return [...known([id], [J.osm[id] || ''])].some((one) => ours.has(one)) || inside(J.origin[0] + x, J.origin[1] + y);
+        if ([...known([id], [J.osm[id] || ''])].some((one) => ours.has(one))) return true;
+        return inside(J.origin[0] + x, J.origin[1] + y) && taken((b[0] + b[3]) / 2, (b[1] + b[4]) / 2);
       };
+    let drawn = [];
     try {
-      const near = await loadNear(J, file('near-model.bin'), leaveOut, phone ? 64 : 128);
+      const [near, water] = await Promise.all([
+        loadNear(J, file('near-model.bin'), leaveOut, phone ? 64 : 128),
+        waterOf(file('landscape/water.json'), J.frame, areas).catch((e) => console.log(e)),
+      ]);
+      drawn = near.boxes;
+      if (water) near.group.add(water);
       if (gone()) return near.drop();
-      show({ ...near, id: it.id, extent: J.extent, name: J.name, view: J.view, ...top(near.boxes, it.at) });
+      // Its streets and lawns. Where two places overlap, the ground is that of the one whose buildings show.
+      const ground = { frame: J.frame, extent: J.extent, folder: file('landscape/*'), around: [...areas], credits: file('credits.json') };
+      show({ ...near, id: it.id, extent: J.extent, ground, name: J.name, view: J.view, ...top(near.boxes, it.at) });
     } catch (e) {
       console.log(e);
     }
     for (const one of known(J.ids, Object.values(J.osm))) ours.add(one);
     areas.push(J.extent);
+    standing.push(...drawn);
   }
 }
 // Whether its grid is ours. Northern Ireland and the Channel Islands have others.
