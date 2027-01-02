@@ -48,6 +48,16 @@
         }
       }
     },
+    "other_pulls": {
+      "type": "object",
+      "description": "What pull requests without a place history were made with, by pull request number. Used on the contributors and agents pages.",
+      "propertyNames": {
+        "pattern": "^[1-9][0-9]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/built_using"
+      }
+    },
     "people": {
       "type": "object",
       "description": "How many tokens somebody used before pull requests began to say so, by their name on GitHub. The contributors page uses it in place of what those pull requests say.",

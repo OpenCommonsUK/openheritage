@@ -144,10 +144,12 @@ def _models(used):
 
 def _said():
     """What data/history.json says that pull requests were made with, by their numbers. It wins over what they say themselves."""
-    entries = [entry for place in read(HISTORY)["places"].values() for entry in place.items()]
-    return {
+    corrections = read(HISTORY)
+    other = {int(number): built for number, built in corrections.get("other_pulls", {}).items()}
+    return other | {
         int(name.removeprefix("pull-")): said["built_using"]
-        for name, said in entries
+        for place in corrections["places"].values()
+        for name, said in place.items()
         if name.startswith("pull-") and "built_using" in said
     }
 
