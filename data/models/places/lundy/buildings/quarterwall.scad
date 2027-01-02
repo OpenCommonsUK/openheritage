@@ -98,19 +98,19 @@ for (pt = [[2,2.32],[6.89,2.34],[8.21,2.35],[16.44,2.47],[22.23,1.89],[26.44,2.4
 // a narrow bevel at each joint. The wall face stays within 3 cm of the
 // 0.62 m wall thickness. The irregular bedding and colour are estimates.
 function joint(j,k,n) = k == 0 ? 0.96 : k == n ? 3.02 :
-  0.96+2.06*(k+0.24*sin(161*k+77*j))/n;
+  0.96+2.06*(k+0.285*sin(161*k+77*j))/n;
 module block(y0,y1,z0,z1,id) {
   v = rands(-1,1,12,id);
-  x = -7.82+v[0]*0.025;
-  seam = 0.019;
+  x = -7.82+v[0]*0.015;
+  seam = 0.012;
   face = [[y0,z0+0.054],[y0+0.04,z0],[y1-0.068,z0],[y1,z0+0.039],
           [y1,z1-0.036],[y1-0.056,z1],[y0+0.025,z1],[y0,z1-0.042]];
   back = [for (p = face) [-7.2,p[0],p[1]]];
-  rim = [for (p = face) [x+0.036,p[0],p[1]]];
+  rim = [for (p = face) [x+0.025,p[0],p[1]]];
   front = [for (i = [0:7]) let(p = face[i])
     [x+0.014*v[i+1],p[0]+(p[0] < (y0+y1)/2 ? seam : -seam),p[1]+(i < 4 ? seam : -seam)]];
-  material(v[9] < -0.79 ? "lichened-stone" : v[9] > 0.23 ? "speckled-granite" : ROCK)
-    polyhedron(points = concat(back,rim,front,[[x-0.022,(y0+y1)/2,(z0+z1)/2]]),
+  material(v[9] < -0.89 ? "lichened-stone" : v[9] > 0.83 ? "pale-granite" : ROCK)
+    polyhedron(points = concat(back,rim,front,[[x-0.011,(y0+y1)/2,(z0+z1)/2]]),
       faces = concat([[7,6,5,4,3,2,1,0]],
         [for (i = [0:7]) let(n = (i+1)%8) each
           [[i,n,n+8],[i,n+8,i+8],[i+8,n+8,n+16],[i+8,n+16,i+16],[i+16,n+16,24]]]));
@@ -121,7 +121,7 @@ for (side = [-1,1]) scale([1,side,1]) {
     [-0.28,0.09,0.35,0.59,0.89,1.08,1.34,1.58,1.81,2.09,2.29];
   material("granite") box([-7.736,0.99,-1.1],[-7.27,3.02,course[10]-0.07]);
   for (j = [0:9]) {
-    count = 4+((j+side+2)%3);
+    count = 5+((j+side+2)%3);
     key = 107+side*29+j;
     for (k = [0:count-1]) {
       extra = j == 9 ? 0.044*sin(k*77+side*58) : 0;

@@ -35,10 +35,10 @@ module sash() sash_window(0.79,1.26,panes = [2,2],sides = W,sill = T);
 openings() {
   material(W) turned([[3.34,-1.04],[3.34,0.57],[3.18,0.83],[2.84,GALLERY-1.24],
     [2.98,GALLERY-1.18],[2.98,GALLERY-1.02],[3.22,GALLERY-0.57],[3.58,GALLERY-0.29],[3.58,GALLERY]],40);
-  for (a = [49,131,226,314]) rotate(a) translate([0,-3.01,GALLERY-3.72]) sash_window(0.53,0.89,panes = [2,1],sides = W,lintel = T,sill = T);
+  for (a = [49,131,226,314]) rotate(a) translate([0,-3.045,GALLERY-3.19]) sash_window(0.59,0.89,panes = [2,1],sides = W,lintel = T,sill = T);
 }
 // Projecting white hoods, one to each side of the engine house.
-for (a = [49,131]) rotate(a) translate([0,-2.99,GALLERY-3.72]) material(T) {
+for (a = [49,131]) rotate(a) translate([0,-2.99,GALLERY-3.19]) material(T) {
   translate([0,-0.13,0.98]) cube([1.14,0.49,0.13],center = true);
   translate([0,-0.12,-0.05]) cube([0.96,0.35,0.12],center = true);
   for (s = [-1,1]) translate([s*0.39,-0.14,0.42]) cube([0.14,0.28,0.99],center = true);
@@ -119,7 +119,7 @@ translate([-17.39,-23.73,2.7]) rotate(-50) {
     translate([-0.52,y,-1.49]) cylinder(h = 2.15,r = 0.052,$fn = 8);
     translate([-0.53,y,-0.82]) rotate([0,88,0]) cylinder(h = 1.12,r = 0.04,$fn = 8);
   }
-  rotate([0,54,0]) {
+  rotate([0,49,0]) {
     material("aluminium") cube([2.15,6.57,0.096],center = true);
     material("dark-blue-paint") for (x = [-0.525,0.525],i = [-2.5:1:2.5])
       translate([x,1.08*i,0.052]) cube([1.012,1.036,0.04],center = true);

@@ -31,11 +31,11 @@ module station(x0,y0,x1,y1,h,base = -1.4) {
   }
   material("weathered-lead") box([x0+0.18,y0+0.18,h-0.1],[x1-0.18,y1-0.18,h]);
 }
-module sash() sash_window(0.87,1.32,panes = [2,2],sides = W,sill = T);
+module sash() sash_window(0.91,1.42,panes = [2,2],sides = W,sill = T,lintel = T);
 openings() {
   material(W) turned([[3.34,-1.04],[3.34,0.57],[3.18,0.83],[2.84,GALLERY-1.24],
     [2.98,GALLERY-1.18],[2.98,GALLERY-1.02],[3.22,GALLERY-0.57],[3.58,GALLERY-0.29],[3.58,GALLERY]],40);
-  for (a = [-90,90]) rotate(a) translate([0,-3.01,GALLERY-3.72]) sash_window(0.53,0.89,panes = [2,1],sides = W,lintel = T,sill = T);
+  for (a = [-90,90]) rotate(a) translate([0,-3.01,GALLERY-3.72]) sash_window(0.63,1.01,panes = [2,1],sides = W,lintel = T,sill = T);
 }
 rail(3.43,GALLERY);
 translate([0,0,GALLERY]) {
@@ -70,7 +70,7 @@ openings() {
     material(T) translate([-1.16,-11,6.24]) rotate([-13.5,0,0]) cube([2.48,8.79,0.21]);
   }
   for (y = [-9.65,-7.41,-5.15]) translate([1.19,y,2.39-y*0.23]) rotate(90)
-    sash_window(0.72,1.06,panes = [2,2],sides = W,sill = T);
+    sash_window(0.72,1.06,panes = [2,2],sides = W,sill = T,lintel = T);
 }
 station(-1.07,2.7,1.11,6.8,4.11);
 openings() {

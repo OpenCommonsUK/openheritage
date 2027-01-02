@@ -55,15 +55,90 @@ pipe([0.559,0.371,1.13],[0.423,0.519,1.13]);
 // At 44 to 49 m from the bend the 2024 flight sees granite about
 // 3 m above the treads to the right on the descent (commons-128795411).
 // Heights are relative to the bend. The breaks between rocks are estimates.
-rotate(-39.159) {
-  material("pale-granite") hull() {
-    for (r = [[44.45,1.96,21.37],[45.38,2.02,22.68],[46.72,2.12,23.69],[48.21,2.37,24.32]])
-      translate([r[0],r[1],r[2]-3.7]) rough_stone([1.86,2.52,3.7],floor(10*r[0]),taper = 0.12,slope = -0.25,sunk = 1.7);
+// A view down the stairs shows the joints close up. The face leans
+// away from the pipe at the foot and splits into three planes above it.
+// Fractures and recesses are inferred from commons-128795411. The
+// library calls a rough, pale block of uncut granite bare-sarsen.
+crests = [[42.74,17.68],[43.48,18.81],[44.15,20.86],[45,21.87],
+  [46,22.83],[46.71,23.89],[47.04,24.13],[48,24.39],[49.26,24.35]];
+NX = 33;
+NZ = 19;
+function face(i,j) = let(
+  r = rands(-1,1,3,1507+i+53*j),
+  x = 42.74+6.52*(i+(i == 0 || i == NX ? 0 : 0.29*r[0]))/NX,
+  u = (j+(j == 0 || j == NZ ? 0 : 0.26*r[1]))/NZ,
+  z = lookup(x,crests)-4.46*(1-u)+0.034*r[2],
+  split = max(0,1-abs(z-20.62-0.53*(x-45.3)+0.087*cos(175*x))/0.18),
+  joint = max(0,1-abs(x-44.73-0.25*(z-19.2))/0.15),
+  lean = 0.65*pow(u,5)+0.29*pow(1-u,3),
+  y = 1.08+lean+0.12*sin(154*x+74*z)+0.093*cos(179*z-31*x)+0.075*r[2]+0.26*split+0.23*joint)
+  [x,y,z];
+function index(i,j) = j*(NX+1)+i;
+module crag() {
+  front = [for (j = [0:NZ],i = [0:NX]) face(i,j)];
+  back = [for (pt = front) [pt[0],3.48+0.08*sin(pt[2]*94),pt[2]-0.43]];
+  outlines = concat([for (i = [0:NX-1]) index(i,0)], [for (j = [0:NZ-1]) index(NX,j)],
+    [for (i = [NX:-1:1]) index(i,NZ)], [for (j = [NZ:-1:1]) index(0,j)]);
+  n = len(front);
+  surface = [for (j = [0:NZ-1],i = [0:NX-1]) let(
+    a = index(i,j), b = index(i+1,j), c = index(i,j+1), d = index(i+1,j+1))
+    each ((i+j)%2 ? [[a,c,b],[b,c,d]] : [[a,c,d],[a,d,b]])];
+  material("bare-sarsen") polyhedron(points = concat(front,back),
+    faces = concat(surface,[for (t = surface) [n+t[2],n+t[1],n+t[0]]],
+      [for (k = [0:len(outlines)-1]) let(a = outlines[k], b = outlines[(k+1)%len(outlines)])
+        each [[a,b,n+b],[a,n+b,n+a]]]));
+  // Small tufts on the break just above the rail. All clear of the treads.
+  for (i = [0:10]) {
+    x = 44.21+i*0.158;
+    h = 20.62+0.53*(x-45.3)-0.087*cos(175*x);
+    material(i%4 ? "rough-turf" : "lichened-sarsen")
+      translate([x,1.11,h-0.07]) rough_stone([0.26,0.3,0.15+0.065*sin(i*81)],176+i,sunk = 0.1);
   }
-  material("pale-granite") {
-    translate([43.12,2.41,15.9]) rough_stone([2.54,2.85,3.27],46,taper = 0.29,slope = -0.9);
+  material("bare-rock") {
+    translate([43.12,2.63,15.42]) rough_stone([2.31,2.95,3.14],46,taper = 0.26,slope = -0.82);
     translate([47.36,3.82,17.85]) rough_stone([3.02,3.49,4.93],87,taper = 0.14,slope = -0.35);
   }
+}
+
+// The ridge across the path rises at about 8 m to the left on the way
+// down. Median of five closest laser returns at 2 m intervals. Rows
+// start at [-28,-16] and end at [44,0], relative to the upper run.
+ridge = [
+  [-4.0,-2.8,-1.5,-0.1,1.0,0.8,0.1,0.2,0.4,0.6,0.6,0.0,-0.2,-0.3,-0.4,-0.6,-0.7,-1.3,-1.6,-1.1,-1.0,-0.5,0.9,1.5,2.2,2.7,3.3,4.1,4.8,5.9,7.6,9.2,9.4,9.8,11.2,12.2,12.7],
+  [-1.4,-1.1,-0.5,0.8,1.4,1.5,0.6,0.7,1.2,1.8,1.8,1.3,1.1,1.0,0.7,0.3,0.4,-0.6,-1.0,-0.1,0.1,0.7,1.5,2.0,2.7,3.8,4.4,5.5,6.5,7.3,8.8,9.9,10.9,11.7,13.0,16.9,18.1],
+  [-0.1,-0.0,-0.1,1.2,2.6,1.9,1.3,1.9,2.1,3.3,3.0,2.7,2.5,2.1,1.7,1.2,0.9,0.2,0.5,0.6,1.1,1.5,2.3,2.8,3.8,4.5,5.4,6.4,7.6,9.3,10.4,11.1,12.6,14.1,16.1,18.3,20.2],
+  [-1.1,0.6,0.9,2.7,3.1,2.5,2.1,2.2,3.0,3.7,3.5,3.8,3.6,3.1,2.7,2.1,1.4,0.8,1.0,1.5,1.8,2.1,2.7,3.5,4.5,5.5,6.2,7.2,8.1,9.7,11.0,12.2,12.9,15.1,16.5,19.2,19.9],
+  [-0.1,0.5,1.1,2.7,2.2,2.2,2.1,1.9,2.6,3.0,3.6,4.0,4.3,4.0,3.9,3.5,2.3,1.0,1.8,2.0,2.3,3.1,3.6,4.5,5.4,6.2,7.5,8.3,9.7,10.9,12.1,13.0,14.5,16.2,18.5,19.4,20.7],
+  [-0.3,-0.1,0.3,1.3,1.8,1.2,0.9,1.1,1.4,2.0,2.6,3.2,3.5,3.8,3.6,3.3,2.4,2.3,2.2,2.6,2.9,3.5,4.6,5.2,6.0,7.4,8.0,9.5,10.1,11.2,12.7,14.3,15.4,17.1,18.4,21.3,23.3],
+  [-1.2,-0.9,-0.7,-0.3,0.0,0.0,0.1,0.4,0.9,1.2,1.6,2.2,2.3,2.8,2.8,2.5,2.1,1.9,2.1,2.6,3.1,3.8,4.4,5.4,6.6,7.7,9.0,10.2,11.0,12.0,12.8,13.9,15.1,15.9,17.2,20.3,22.3],
+  [-2.2,-2.2,-2.0,-0.8,-1.2,-1.3,-1.2,-0.8,-0.3,0.2,1.0,0.8,1.0,1.0,1.5,1.7,1.0,1.2,1.6,1.9,2.6,3.0,3.9,4.2,6.3,7.3,6.9,8.8,10.5,10.9,11.7,12.9,13.7,14.8,15.8,17.2,19.6],
+  [-3.5,-3.3,-2.8,-2.5,-2.2,-2.4,-2.4,-2.0,-1.5,-1.2,-0.4,-0.2,-0.1,-0.1,-0.2,0.0,0.2,0.8,1.4,1.8,2.1,2.6,3.2,4.1,5.2,5.7,6.4,6.9,8.1,9.4,10.6,11.6,13.5,14.4,15.6,17.1,18.4]
+];
+function ridge_top(x,y) = let(
+  u = (x+28)/2, v = (y+16)/2, i = floor(u), j = floor(v), a = u-i, b = v-j)
+  (1-b)*((1-a)*ridge[j][i]+a*ridge[j][i+1])+b*((1-a)*ridge[j+1][i]+a*ridge[j+1][i+1]);
+module outcrops() {
+  // Granite ribs and loose blocks along the skyline. The points give
+  // the heights. The sizes of the individual blocks are estimates.
+  for (i = [0:45], j = [0:6]) {
+    key = 46*j+i+131;
+    v = rands(-1,1,6,key);
+    x = -24.5+1.42*i+0.57*v[0];
+    y = -12.41+1.63*j+0.51*v[1];
+    z = ridge_top(x,y);
+    crest = abs(y+8.1-0.15*x) < 1.63;
+    if (v[2] < (crest ? 0.49 : -0.34) && (x < 14 || x > 23 || j > 2)) {
+      cut = min(0.76,max(-0.82,ridge_top(x-0.61,y)-ridge_top(x+0.61,y)));
+      material(v[3] < -0.61 ? "lichened-sarsen" : "bare-rock")
+        translate([x,y,z-1.5]) rotate(44*v[4])
+          rough_stone([1.72+0.6*v[4],1.69+0.55*v[3],1.83+0.28*v[5]],key,
+            taper = 0.18,slope = cut+0.14*v[0],sunk = 1.7);
+    }
+  }
+}
+rotate(-39.159) {
+  crag();
+  outcrops();
 }
 
 // Low stones along the path to the quarters in commons-126673232. The
