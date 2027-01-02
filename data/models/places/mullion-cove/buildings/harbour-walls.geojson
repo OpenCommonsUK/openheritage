@@ -5,11 +5,11 @@
   "geometry": {"type": "Point", "coordinates": [-5.25886376, 50.01512526]},
   "properties": {
     "name": "Mullion harbour walls",
-    "osm": "w680145704;w680145706;w805810765",
+    "osm": "w680145704;w680145706;w805810765;w805811435",
     "ele": 4.3,
     "group": "Buildings",
-    "description": "Two arms of stone enclose the working harbour. The higher outer wall faces the Atlantic.",
-    "how": "The [first photograph](commons-13682653) and [another view](commons-135131467) show the form and materials. The [arch](commons-106171191), [quayside bollards](commons-169462287) and [steps and pole](commons-106170486) are placed by eye. Their dimensions and spacing are approximate. The opening is shown as a recess because the photographs do not show its depth.",
+    "description": "The high outer harbour wall shelters a stone quay. Steps descend beside the harbour entrance. A low rail follows the smaller pier opposite.",
+    "how": "The [entrance](commons-106171191) and [view across the smaller pier](commons-106170486) show the arch, ladder and rails. The [quayside](commons-169462287) shows the row of bollards. The [2021 and 2024 laser points](environment-agency-lidar) put the outer parapet near 6.9 m above sea level. The 2024 flight traces the steps down from the entrance towards the inner harbour. The [small block supporting the pole](commons-106170486) reaches about 7.1 m above sea level.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "outline": {
@@ -25,7 +25,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The arch position and depth, number and spacing of steps and bollards, pole height, parapet profile and submerged faces are estimated."
+        "note": "The arch is a recess of estimated depth. The position and height of the rails, ladder, pole, details of the pier head, individual treads and bollards, the parapet profile and submerged faces are estimated."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
