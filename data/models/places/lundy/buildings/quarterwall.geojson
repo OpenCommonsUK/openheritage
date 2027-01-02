@@ -8,7 +8,7 @@
     "group": "Buildings",
     "osm": "w179990097",
     "description": "Roofless cottages stand on the east side of the island. From the moor you can see the sea through the gaps in the walls.",
-    "how": "The [laser survey](environment-agency-lidar) picks out the long side walls and the division between the buildings. The [gables](commons-117846718) and the tall opening below the seaward gable are visible from the moor. Through the west doorway a [photograph](commons-117846688) shows a second doorway between two low window sills. The survey records the lower floor between the two piers. The courses at the west doorway follow the same photograph. The 2024 points show different profiles at the two gables and a much lower bank of rubble east of the north dividing wall. The [inside of a gable](commons-117846682) shows a projecting fireplace.",
+    "how": "The [laser survey](environment-agency-lidar) picks out the long side walls and the division between the buildings. The [gables](commons-117846718) and the tall opening below the seaward gable are visible from the moor. Through the west doorway a [photograph](commons-117846688) shows a second doorway between two low window sills. The survey records the lower floor between the two piers. The large stones at the doorway and the smaller pieces between them follow the same photograph. The moor view shows a heavy lintel in the west wall and a projecting sill in the south wall. The 2024 points show different profiles at the two gables and a much lower bank of rubble east of the north dividing wall. The [inside of a gable](commons-117846682) shows a projecting fireplace.",
     "photos": ["commons-168421614", "commons-117846718", "commons-117846688", "commons-117846778", "commons-117846682"],
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -17,10 +17,13 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "Breaks in the masonry, doorway widths, remnants of internal walls and the jagged tops are approximate. The approximate thicknesses of the walls, shapes of the fireplaces and individual fallen stones are estimates. The grassy floor follows the median of seven nearby laser points in the rooms. The depth of grass in the west entrance is estimated at up to 15 cm."
+        "note": "Breaks in the masonry, doorway widths, remnants of internal walls and the jagged tops are approximate. The wall thicknesses, shapes of the fireplaces, lintels, depths of the window openings, colour and arrangement of the granite and individual fallen stones are estimates. The grassy floor follows the median of seven nearby laser points in the rooms. The depth of grass in the west entrance is estimated at up to 15 cm."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},
-      "view": {"basis": "guess", "note": "Camera positions for commons-117846688 and commons-117846718 are estimated from the visible walls and ground."}
+      "view": {
+        "basis": "guess",
+        "note": "The west doorway frames the view in commons-117846688. The position for commons-117846718 is estimated from the wall corners, gable peaks and window."
+      }
     },
     "ele": 124.6,
     "view": {"center": [-4.66504647, 51.17332475], "zoom": 18.1, "pitch": 57, "bearing": 79}

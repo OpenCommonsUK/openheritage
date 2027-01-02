@@ -3,29 +3,34 @@ use <openheritage-1.scad>
 // The outer walls run about 30 m along the slope. The laser survey
 // gives two parallel ranges with a cross wall and gaps in the west side.
 // The 2024 flight fixes the gable peaks. Broken window heads are estimates from commons-117846718.
-ROCK = "granite-rubble";
+ROCK = "speckled-granite";
+JOINTS = "granite";
 BASE = -2;
 module stretch(a,b,profile) material(ROCK) ruined_wall(a,b,0.62,profile,base = BASE) children();
 module gap(x,z = -0.21,w = 1.04) translate([x-w/2,z]) square([w,2.09-z]);
-stretch([-7.2,-14.4],[-7.2,14.7],[[0,1.4],[1,2.15],[2,2.31],[3.7,2.37],[4.1,2.31],[5,2.32],[6,2.03],[7.2,2.37],
+// West face from the moor. The deep lintel sits in a break in
+// the wall. The internal cross wall rises above the coping behind it.
+material(JOINTS) ruined_wall([-7.2,-14.4],[-7.2,14.7],0.62,
+  [[0,1.43],[0.36,1.58],[0.4,1.87],[0.92,2.04],[1.26,2.31],[2,2.41],[3.25,2.45],
+   [3.56,2.16],[3.74,1.99],[4.82,2.02],[5.13,2.21],[6,2.28],[7.2,2.37],
   [9,2.32],[10,2.29],[10.7,2.14],[11.42,2.41],[11.43,-0.51],[17.37,-0.51],[17.38,2.26],
-  [18,2.25],[20,1.45],[22,1.81],[24,2.1],[26.2,2.47],
-  [27,2.21],[29.1,1.46]]) {
+  [18,2.36],[20,2.32],[22,2.37],[24,2.32],[26.2,2.34],
+   [27,2.21],[29.1,2.25]],base = BASE) {
   // Low returns near y = -10.1 and the narrow entrance in
   // commons-117846718. The other opening has a raised sill.
-  gap(4.3,-0.26,0.91);
+  translate([3.78,-0.26]) square([1.11,2.01]);
   gap(10.25,1.03,0.86);
   gap(24.8,-0.45);
-  for (x = [6.14,20.2,27]) gap(x,0.81,0.82);
+  gap(27,0.81,0.82);
 }
 // Looking east through the west doorway in commons-117846688, the sea
 // shows through a doorway flanked by two low sills. In the 2024 points the
 // floor continues between the piers at y = -0.50 and y = 0.75.
-stretch([6.9,-14.4],[6.9,14.7],[[0,1.65],[3,1.92],[5,1.66],[8,1.88],[9,1.05],[10.1,1.66],
+material(JOINTS) ruined_wall([6.9,-14.4],[6.9,14.7],0.62,[[0,1.65],[3,1.92],[5,1.66],[8,1.88],[9,1.05],[10.1,1.66],
   [10.47,2.16],[10.88,2.17],[10.93,2.32],[11.53,2.29],[12.32,2.29],[12.79,2.25],[12.81,2.09],
   [13.18,2.03],[13.2,1.92],[13.57,1.89],[13.86,1.71],[15,1.71],[15.25,1.8],[15.28,1.95],
   [15.49,1.95],[15.5,2.11],[15.92,2.18],[15.96,2.33],[16.27,2.36],[16.32,2.22],
-  [17.97,2.24],[18.38,2.42],[18.76,2.33],[20,1.85],[23,1.56],[26,1.81],[29.1,1.72]]) {
+  [17.97,2.24],[18.38,2.42],[18.76,2.33],[20,1.85],[23,1.56],[26,1.81],[29.1,1.72]],base = BASE) {
   for (x = [2.8,7,22.2,26.7]) gap(x,-0.66,1.1);
   translate([13.86,-0.87]) square([1.16,3.64]);
   for (x = [11.22,16.48]) translate([x,0.12]) square([1.06,2.73]);
@@ -35,7 +40,7 @@ stretch([6.9,-14.4],[6.9,14.7],[[0,1.65],[3,1.92],[5,1.66],[8,1.88],[9,1.05],[10
 // The western lengths have tops about 0.6 m across. The returns
 // near the chimney breasts stand further into the rooms.
 for (north = [false,true]) {
-  material(ROCK) ruined_wall([-7.7,north ? 14.15 : -14.72],[-1.4,north ? 14.15 : -14.72],0.6,
+  material(north ? ROCK : JOINTS) ruined_wall([-7.7,north ? 14.15 : -14.72],[-1.4,north ? 14.15 : -14.72],0.6,
       [[0,2.19],[0.39,2.64],[2.26,2.59],[2.89,2.38],[3.32,2.45],[3.55,2.64],[5.73,2.62],[6.3,2.7]],base = BASE) {
     if (north) gap(3.75,0.64,0.9);
   }
@@ -47,12 +52,13 @@ material(ROCK) ruined_wall([-1.44,14.28],[6.9,14.28],0.67,
    [3.52,2.47],[3.85,2.13],[4.24,1.94],[4.61,1.55],[4.84,0.86],[5.4,0.64],
    [6.82,0.4],[7.22,0.86],[7.37,2.61],[7.9,2.92],[8.34,2.44]],base = BASE);
 // The smaller southern gable still has a lintel above the window.
-material(ROCK) ruined_wall([-1.44,-14.74],[6.9,-14.74],0.65,
+material(JOINTS) ruined_wall([-1.44,-14.74],[6.9,-14.74],0.65,
   [[0,2.63],[0.34,2.64],[0.36,2.99],[0.63,3.17],[0.93,3.33],[1.44,3.66],
-   [1.85,3.74],[2.26,3.96],[2.46,4.21],[2.67,4.1],[2.86,3.69],[3.23,3.44],
-   [3.92,3.03],[4.6,3.03],[4.91,2.98],[5.18,2.85],[5.44,3.21],[5.94,3.58],
-   [6.44,3.58],[6.94,3.47],[7.44,3.17],[7.69,2.6],[8.34,2.69]],base = BASE)
-    translate([6.57,-0.22]) square([1.12,2.52]);
+   [1.84,3.76],[2.16,3.95],[2.18,4.09],[2.46,4.21],[2.59,4.18],[2.62,3.87],
+   [2.82,3.8],[2.88,3.56],[3.18,3.46],[3.21,3.22],[3.51,3.2],[3.56,2.99],
+   [4.6,3.03],[4.75,2.8],[5.13,2.76],[5.44,3.21],[5.94,3.38],[6.44,3.58],
+   [6.87,3.47],[7.03,3.26],[7.44,3.17],[7.69,2.6],[8.34,2.69]],base = BASE)
+    translate([6.36,0.07]) square([1.38,2.28]);
 // Projecting chimney breasts and low stone lintels in commons-117846682.
 // The recesses and surviving stone courses are estimated.
 for (n = [-1,1]) translate([n < 0 ? 1.02 : 0.7,0,0]) scale([1,n,1]) {
@@ -134,7 +140,7 @@ for (i = [0:134]) {
   y = 13.31*cos(i*71.64+62);
   length = 0.56+0.24*cos(i*17);
   if (x > -3 || abs(y) > 1.7)
-  material(i%3 == 1 ? "lichened-stone" : "pale-granite")
+  material(i%3 == 1 ? "lichened-stone" : ROCK)
     translate([x,y,turf(x,y)-0.035]) rotate(37*i) rough_stone([length,0.4+0.12*sin(16*i),0.14+0.09*cos(i*43)],i+719,sunk = 0.14);
 }
 for (s = [-1,1], i = [0:53]) material(i%2 == 0 ? ROCK : "lichened-stone") {
@@ -148,84 +154,106 @@ for (s = [-1,1], i = [0:53]) material(i%2 == 0 ? ROCK : "lichened-stone") {
 for (i = [0:103]) {
   x = 1.83+3.92*sin(i*81.19+23*sin(i*47));
   y = 3.48*cos(i*134.73);
-  material(i%4 ? "lichened-stone" : "pale-granite")
-    translate([x,y,turf(x,y)-0.03]) rotate(137*i) rough_stone([0.5+0.2*sin(i*72.3),0.39,0.17+0.09*cos(i*29)],i+917,sunk = 0.12);
+  material(i%3 ? ROCK : "lichened-stone")
+    translate([x,y,turf(x,y)-0.03]) rotate(137*i) rough_stone([0.42+0.23*sin(i*72.3),0.34,0.13+0.08*cos(i*29)],i+917,sunk = 0.12);
 }
 
-// Splayed jambs and a long granite lintel in commons-117846718.
-// The underside and inner faces are in deep shade in the photograph.
-material("darkened-stone") {
-  box([5.12,-14.745,-0.14],[5.17,-14.1,2.25]);
-  box([6.19,-14.745,-0.14],[6.25,-14.1,2.25]);
-  box([5.12,-14.745,2.19],[6.25,-14.09,2.26]);
-}
-material("pale-granite") {
-  box([4.86,-14.83,2.24],[6.54,-14.01,2.49]);
-  box([5.08,-14.83,-0.36],[6.31,-14.01,-0.11]);
-  for (j = [0:5], x = [5.04,6.34]) {
-    a = (j%2)*0.056;
-    translate([x,-14.72,0.066+j*0.397]) cube([0.24+a,0.32,0.38],center = true);
+// The two openings on the right in commons-117846718 have different heads.
+// Keep the reveals open to the rooms. The granite ends inside the openings
+// are in deep shade. The lintels and projecting window sill catch the light.
+module surround(w, bottom, head, depth, lintel, sill) {
+  material("sooty-stone") {
+    for (a = [0,w-0.055]) box([a,-0.008,bottom],[a+0.055,depth,head]);
+    box([0,-0.008,head-0.06],[w,depth,head]);
   }
-}
-// Broken cap stones interrupt the silhouette of the long western wall.
-for (pt = [[2,2.32],[6.89,2.34],[8.21,2.35],[16.44,2.47],[22.23,1.89],[26.44,2.45]])
-  material("granite-rubble") translate([-7.46,-14.4+pt[0],pt[1]-0.12])
-    rough_stone([0.74,0.84,0.25],floor(pt[0]*89),sunk = 0.15);
-
-// Looking into the west doorway in commons-117846688, small and large
-// stones run right through the jambs. Build this stretch in courses, with
-// a narrow bevel at each joint. The wall face stays within 3 cm of the
-// 0.62 m wall thickness. The irregular bedding and colour are estimates.
-function joint(j,k,n) = k == 0 ? 0.96 : k == n ? 3.02 :
-  0.96+2.06*(k+0.34*sin(141*k+77*j))/n;
-module block(y0,y1,z0,z1,id) {
-  v = rands(-1,1,12,id);
-  x = -7.82+v[0]*0.015;
-  // Short packing stones fit between the larger pale blocks.
-  // Keep the chamfer smaller than the thinnest piece of rubble.
-  seam = 0.006;
-  w = min(0.045,(y1-y0)*0.22);
-  h = min(0.042,(z1-z0)*0.24);
-  face = [[y0,z0+h],[y0+w,z0],[y1-w,z0],[y1,z0+0.82*h],
-          [y1,z1-h],[y1-0.8*w,z1],[y0+0.7*w,z1],[y0,z1-0.81*h]];
-  // The joints dip and then rise along the jamb in commons-117846688.
-  function bed(y,z) = z+0.029*sin(238*y+121*z)+0.014*sin(397*y-179*z);
-  back = [for (p = face) [-7.2,p[0],p[1]]];
-  rim = [for (p = face) [x+0.017,p[0],bed(p[0],p[1])]];
-  front = [for (i = [0:7]) let(p = face[i])
-    [x+0.006*v[i+1],p[0]+(p[0] < (y0+y1)/2 ? seam : -seam),bed(p[0],p[1])+(i < 4 ? seam : -seam)]];
-  material(v[9] < -0.72 ? "pale-granite" : ROCK)
-    polyhedron(points = concat(back,rim,front,[[x-0.004,(y0+y1)/2,bed((y0+y1)/2,(z0+z1)/2)]]),
-      faces = concat([[7,6,5,4,3,2,1,0]],
-        [for (i = [0:7]) let(n = (i+1)%8) each
-          [[i,n,n+8],[i,n+8,i+8],[i+8,n+8,n+16],[i+8,n+16,i+16],[i+16,n+16,24]]]));
-}
-for (side = [-1,1]) scale([1,side,1]) {
-  // A recessed core fills the joints. The passage is clear across both faces.
-  course = side < 0 ? [-0.28,0.12,0.39,0.66,0.87,1.05,1.38,1.62,1.85,2.03,2.22] :
-    [-0.28,0.09,0.35,0.59,0.89,1.08,1.34,1.58,1.81,2.09,2.29];
-  material("granite") box([-7.736,0.99,-1.1],[-7.27,3.02,course[10]-0.07]);
-  for (j = [0:9]) {
-    count = 6+((j*3+side+2)%5);
-    key = 107+side*29+j;
-    for (k = [0:count-1]) {
-      extra = j == 9 ? 0.044*sin(k*77+side*58) : 0;
-      y0 = joint(key,k,count);
-      y1 = joint(key,k+1,count);
-      id = 20*key+k;
-      if ((id%5 < 3 && j != 9) && course[j+1]-course[j] > 0.2) {
-        split = course[j]+(0.47+0.08*sin(73*id))*(course[j+1]-course[j]);
-        block(y0,y1,course[j],split,id);
-        block(y0,y1,split,course[j+1],id+4000);
-      } else block(y0,y1,course[j],course[j+1]+extra,id);
+  material(ROCK) {
+    box([-0.34,-0.145,head],[w+0.32,depth+0.07,head+lintel]);
+    if (sill) box([-0.18,-0.19,bottom-0.19],[w+0.18,depth+0.06,bottom+0.03]);
+    for (j = [0:6], right = [false,true]) {
+      z = bottom+(head-bottom)*j/7;
+      len = 0.24+0.1*cos(147*j+(right ? 12 : 70));
+      translate([right ? w : -len,-0.094,z])
+        cube([len,0.22,(head-bottom)/7-0.012]);
     }
   }
 }
-// A small remnant of the wall rises above the right jamb.
-scale([1,-1,1]) {
-  block(1.04,1.67,2.18,2.41,2);
-  block(1.68,2.09,2.17,2.36,3);
-  block(1.06,1.46,2.4,2.59,4);
+translate([4.92,-14.74,0]) surround(1.38,0.07,2.35,0.65,0.24,true);
+translate([-7.82,-9.51,0]) rotate(-90) surround(1.11,-0.26,1.75,0.62,0.28,false);
+
+// Granite rubble in lime mortar. Each patch faces towards negative y.
+// Wider stones sit among small pieces packed two to a course. A shallow
+// ridge on each piece breaks up the light. The backing closes the joints.
+// Width, bedding and chips are estimated from commons-117846688.
+function joint(a,b,n,i,key) = i == 0 ? a : i == n ? b :
+  a+(b-a)*(i+0.24*sin(i*137+key*43))/n;
+function chip(a,b,c,d,key) =
+  let(v = rands(-1,1,10,key), w = b-a, h = d-c, q = min(w,h),
+      face = [[a,c+h*(0.43+0.28*v[0])],[a+w*(0.18+0.13*v[1]),c],
+              [b-q*(0.21+0.15*v[2]),c],[b,d-h*(0.38+0.29*v[3])],
+              [b-w*(0.19+0.14*v[4]),d],[a+q*(0.22+0.15*v[5]),d]],
+      x = (a+b)/2, z = (c+d)/2, y = -0.024-0.011*v[6])
+  concat([[x,0.16,z]],
+         [for (i = [0:5]) let(p = face[i])
+           [p.x+0.006*(x-p.x)/w,y+0.009*v[i],
+            p.y+0.021*sin(273*p.x+137*p.y)+0.011*cos(488*p.x-105*p.y)+0.006*(z-p.y)/h]],
+         [[x+0.12*w*v[7],y-0.01+0.006*v[8],z+0.09*h*v[9]]]);
+function chips(a,b,c,d,key) =
+  let(m = c+(d-c)*(0.48+0.08*cos(63*key)))
+  d-c > 0.161 && key%7 < 4 ?
+    [chip(a,b,c,m,key),chip(a,b,m,d,key+312)] : [chip(a,b,c,d,key)];
+module rubble(a,b,c,d,key,size = 0.21) {
+  rows = max(1,round((d-c)/size));
+  pieces = [for (j = [0:rows-1])
+    let(k = key+j, n = max(1,round((b-a)*(0.72+0.13*cos(k*89))/size)),
+        low = joint(c,d,rows,j,key), high = joint(c,d,rows,j+1,key))
+    for (i = [0:n-1]) each chips(joint(a,b,n,i,k),joint(a,b,n,i+1,k),low,high,97*k+i)];
+  material(ROCK) polyhedron(points = [for (p = pieces) each p],
+    faces = [for (i = [0:len(pieces)-1], j = [0:5])
+      let(k = i*8, v = k+1+j, u = k+1+(j+1)%6)
+      each [[v,u,k],[u,v,k+7]]]);
 }
+// West doorway. Small packing stones run back along both jambs. A few
+// larger blocks survive in a step above the southern end.
+for (s = [-1,1]) scale([1,s,1]) {
+  top = s < 0 ? 2.29 : 2.33;
+  material(JOINTS) box([-7.82,0.96,-1.1],[-7.2,3.02,top]);
+  translate([-7.82,0,0]) rotate(-90) rubble(-3.02,-0.96,-0.24,top,90+23*s,0.168);
+  translate([0,0.96,0]) rubble(-7.82,-7.2,-0.24,top,421+38*s,0.163);
+  material(ROCK) for (i = [0:8]) {
+    z = top-i*0.26;
+    w = 0.36+0.12*sin(139*i+83*s);
+    translate([-7.855,0.92+0.022*cos(i*64),z-0.26]) cube([0.23,w,0.245]);
+  }
+}
+material(ROCK) for (i = [0:3])
+  translate([-7.77,-2.03+i*0.16,2.25+0.131*i]) rotate([0,0,3*sin(62*i)])
+    rough_stone([0.48,0.45,0.205],216+i,sunk = 0.06);
 for (y = [-2.65,2.61])
-  material("granite-courses") translate([6.58,y,0.05]) cube([0.74,1.21,0.17],center = true);
+  material(ROCK) translate([6.58,y,0.05]) cube([0.74,1.21,0.17],center = true);
+
+// On the long west side most of the openings are broken through at the top.
+translate([-7.82,0,0]) rotate(-90) {
+  for (v = [[-14.65,-13.81,2.2],[-12.99,-10.92,2.16],[-9.88,-3.02,2.22],
+            [3.02,3.72,2.18],[4.58,9.51,2.17],[10.62,13.24,2.12],[13.24,14.39,1.49]])
+    rubble(v.x,v.y,-0.08,v.z,580+round(17*v.x),0.306);
+  rubble(3.72,4.58,-0.08,1.03,325);
+  rubble(-13.81,-12.99,-0.08,0.81,281);
+}
+// The short end of the cottages faces south. The larger stones are down
+// near the foot. The broken upper edges follow the flight points above.
+translate([0,-14.74,0]) {
+  rubble(-7.69,-1.44,-0.13,2.42,207,0.302);
+  rubble(-1.44,4.92,-0.19,2.61,363,0.29);
+  rubble(6.3,6.9,-0.63,2.61,393);
+  rubble(4.92,6.3,-0.55,0.06,477);
+  rubble(-0.97,3.2,2.61,3,19);
+  rubble(-0.47,1.71,3,3.43,28);
+  rubble(0.4,1.21,3.43,3.9,62);
+  rubble(3.94,5.99,2.61,3.09,139);
+  rubble(4.63,5.49,3.09,3.42,178);
+}
+// The two low sills frame the sea beyond the far doorway.
+translate([6.28,0,0]) rotate(-90) {
+  for (v = [[-4.1,-3.14,2.21],[-2.08,-0.62,1.79],[0.54,2.12,1.8],[3.18,3.86,2.13]])
+    rubble(v.x,v.y,-0.54,v.z,210+round(91*v.y),0.235);
+}
