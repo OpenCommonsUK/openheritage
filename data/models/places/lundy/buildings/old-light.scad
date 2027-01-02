@@ -150,3 +150,21 @@ part("store") translate([0,19.75,0]) rotate(57.5) {
   material("granite-rubble") box([-7.79,1.57,-1.81],[6.82,2.11,3.56]);
   material(TRIM) box([-7.83,1.52,3.51],[6.85,2.16,3.65]);
 }
+
+// Old Light Cottage is the small gable on the left in commons-165699201.
+// The 2024 points put the ridge 3.94 m above the tower datum. Its line
+// differs by about two degrees from the axis of the mapped rectangle.
+// The north window, coping and gutter are estimated from the photograph.
+part("cottage") translate([32.53,2.73,0]) rotate(-26.81) {
+  openings() {
+    house([-2.12,-4.0],[2.12,4.0],2.36,3.82,"granite-rubble","weathered-slate",along = "y",overhang = 0.12,base = -0.86);
+    translate([0,4.0,0.51]) rotate(180)
+      sash_window(1.08,1.49,panes = [2,1],sides = TRIM,sill = TRIM,lintel = TRIM);
+  }
+  for (s = [-1,1]) {
+    material("weathered-lead") translate([s*2.24,-4.11,2.32]) rotate([-90,0,0])
+      cylinder(r = 0.081,h = 8.22,$fn = 9);
+    material(TRIM) translate([0,-3.98,3.88]) rotate([0,s*34.55,0])
+      translate([s*1.34,0,0]) cube([2.73,0.29,0.23],center = true);
+  }
+}

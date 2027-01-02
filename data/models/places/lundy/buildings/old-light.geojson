@@ -12,7 +12,7 @@
     "start_date": "1819",
     "architect": "Daniel Asher Alexander",
     "description": "Lundy’s first lighthouse stands on Beacon Hill. Fog often hid its lantern, so a second light was added at the foot of the tower in 1829. The North and South Lights took over in 1897.",
-    "how": "Circles fitted to the [laser points](environment-agency-lidar) give the taper of the shaft. The [south side](commons-170505134) shows the gallery and the porch, the [north side](commons-165699201) the projecting bay of the keeper’s house and the blank wall of the outbuilding. Its single roof slope falls towards the [courtyard](commons-170891361). The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1326646) describes the covered passage.",
+    "how": "Circles fitted to the [laser points](environment-agency-lidar) give the taper of the shaft. The [south side](commons-170505134) shows the gallery and the porch, the [north side](commons-165699201) the projecting bay of the keeper’s house and the blank wall of the outbuilding. Its single roof slope falls towards the [courtyard](commons-170891361). Old Light Cottage is the smaller building to the left in the north view. Its ridge follows the two roof slopes measured in the laser points. The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1326646) describes the covered passage.",
     "photos": ["commons-170505134", "commons-165699201", "commons-11123597", "commons-124908631", "commons-168412595", "commons-170891361", "commons-119899299"],
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -21,7 +21,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The sizes and spacing of the small windows, the eaves, ironwork and remains of the lower lantern are estimates. The width and bars of the timber gate are approximate. The outbuilding stands clear of the tower. Its roof slope is measured. The openings and the finish of the roof are estimates."
+        "note": "The sizes and spacing of the small windows, the eaves, ironwork and remains of the lower lantern are estimates. The width and bars of the timber gate are approximate. The outbuilding stands clear of the tower. Its roof slope is measured. The openings and the finish of the roof are estimates. The dimensions and panes of the north window at Old Light Cottage, the gutter and the south coping are estimated from commons-165699201. The unseen faces are plain."
       },
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
@@ -49,7 +49,8 @@
           "outline": {"basis": "guess", "note": "The curve of the roofless annexe is estimated from the south view."}
         }
       },
-      {"id": "store", "name": "Courtyard outbuilding", "osm": "w233486722"}
+      {"id": "store", "name": "Courtyard outbuilding", "osm": "w233486722"},
+      {"id": "cottage", "name": "Old Light Cottage", "osm": "w34185092"}
     ]
   }
 }
