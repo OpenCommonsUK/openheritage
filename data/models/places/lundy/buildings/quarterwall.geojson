@@ -17,12 +17,12 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "Breaks in the masonry, doorway widths, remnants of internal walls and the jagged tops are approximate. The wall thicknesses, shapes of the fireplaces, lintels, depths of the window openings, colour and arrangement of the granite and individual fallen stones are estimates. The grassy floor follows the median of seven nearby laser points in the rooms. The depth of grass in the west entrance is estimated at up to 15 cm."
+        "note": "Breaks in the masonry, doorway widths, remnants of internal walls and the jagged tops are approximate. The wall thicknesses, shapes of the fireplaces, lintels, depths of the window openings, colour and arrangement of the granite and individual fallen stones are estimates. The grassy floor follows the median of seven nearby laser points in the rooms. The grass across the threshold and at the foot of the south wall is approximate."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "view": {
         "basis": "guess",
-        "note": "The west doorway frames the view in commons-117846688. The position for commons-117846718 is estimated from the wall corners, gable peaks and window."
+        "note": "The near jambs and the three gaps on the far side give an approximate viewpoint for commons-117846688. The position for commons-117846718 is estimated from the wall corners, gable peaks and window."
       }
     },
     "ele": 124.6,
