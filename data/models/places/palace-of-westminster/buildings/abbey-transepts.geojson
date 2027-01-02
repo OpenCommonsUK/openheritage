@@ -25,7 +25,7 @@
       "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
     },
     "group": "Buildings",
-    "description": "The north transept was the grand way in from the Palace, under a great rose window. The front seen today is mostly Victorian, by George Gilbert Scott and John Loughborough Pearson. Poets' Corner is in the south transept.",
+    "description": "The north transept was the way in from the Palace, under a great rose window. The front seen today is mostly Victorian, by George Gilbert Scott and John Loughborough Pearson. Poets' Corner is in the south transept.",
     "photos": ["commons-109245232", "commons-8644899", "commons-82626220", "commons-165622109", "commons-156471431"],
     "view": {"center": [-0.12728368, 51.49961401], "zoom": 18.1, "pitch": 62, "bearing": 176},
     "listing": ["NHLE 1291494"]
