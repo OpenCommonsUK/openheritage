@@ -5,6 +5,7 @@ use <openheritage-1.scad>
 // The 2024 flight fixes the gable peaks. Broken window heads are estimates from commons-117846718.
 ROCK = "bare-sarsen";
 JOINTS = "granite-courses";
+PALE = "speckled-granite";
 BASE = -2;
 module stretch(a,b,profile) material(ROCK) ruined_wall(a,b,0.62,profile,base = BASE) children();
 module gap(x,z = -0.21,w = 1.04) translate([x-w/2,z]) square([w,2.09-z]);
@@ -139,7 +140,7 @@ floors();
 // Continue the turf across the doorway to the edge of the worn path.
 // Its height here is an estimate between the room and the rising moor.
 for (s = [-1,1]) scale([1,s,1]) material("rough-turf")
-  ruined_wall([-8.98,0],[-6.91,0],1.12,
+  ruined_wall([-8.98,0],[-6.91,0],1.23,
     [[0,0.3],[0.28,0.38],[0.81,0.27],[1.19,0.23],[1.89,0.14],[2.07,0.03]],base = -0.38);
 
 // Low slabs with broken corners. Many lie with one side below the grass.
@@ -221,7 +222,13 @@ function chips(a,b,c,d,key) =
   let(m = c+(d-c)*(0.48+0.08*cos(63*key)))
   d-c > 0.161 && key%7 < 4 ?
     [chip(a,b,c,m,key),chip(a,b,m,d,key+312)] : [chip(a,b,c,d,key)];
-module rubble(a,b,c,d,key,size = 0.21) {
+module masonry(pieces,stone) {
+  material(stone) polyhedron(points = [for (p = pieces) each p],
+    faces = [for (i = [0:len(pieces)-1], j = [0:5])
+      let(k = i*8, v = k+1+j, u = k+1+(j+1)%6)
+      each [[v,u,k],[u,v,k+7]]]);
+}
+module rubble(a,b,c,d,key,size = 0.21,light = false) {
   rows = max(1,round((d-c)/size));
   pieces = [for (j = [0:rows-1])
     let(k = key+j, n = max(1,round((b-a)*(0.72+0.13*cos(k*89))/size)),
@@ -229,21 +236,18 @@ module rubble(a,b,c,d,key,size = 0.21) {
     for (i = [0:n-1]) each chips(joint(a,b,n,i,k),joint(a,b,n,i+1,k),low,high,97*k+i)];
   // Most of the joints lie almost flush with the wall. Speckled faces
   // are interspersed with weathered grey pieces and patches of lichen.
-  shades = [ROCK,JOINTS,"speckled-granite","lichened-sarsen"];
-  for (m = [0:3]) {
+  shades = light ? [PALE,ROCK] : [ROCK,"lichened-sarsen"];
+  for (m = [0:1]) {
     group = [for (i = [0:len(pieces)-1]) let(v = sin(137*i+29*key))
-      if ((v < -0.32 ? 0 : v < 0.66 ? 1 : v < 0.93 ? 2 : 3) == m) pieces[i]];
-    if (len(group) > 0) material(shades[m]) polyhedron(points = [for (p = group) each p],
-      faces = [for (i = [0:len(group)-1], j = [0:5])
-        let(k = i*8, v = k+1+j, u = k+1+(j+1)%6)
-        each [[v,u,k],[u,v,k+7]]]);
+      if ((v < 0.76 ? 0 : 1) == m) pieces[i]];
+    if (len(group) > 0) masonry(group,shades[m]);
   }
 }
 
 // A pair of low sills with slightly projecting stones below the two
 // outer openings in commons-117846688. The door between them stays clear.
 for (y = [-2.65,2.61]) {
-  material(ROCK) box([6.18,y-0.57,0.28],[6.95,y+0.57,0.47]);
+  material(PALE) box([6.18,y-0.57,0.28],[6.95,y+0.57,0.47]);
   translate([6.28,y,0]) rotate(-90) rubble(-0.53,0.53,-0.39,0.28,681);
 }
 
@@ -251,31 +255,41 @@ for (y = [-2.65,2.61]) {
 // sides, with thin, broken packing stones to either side of them.
 for (s = [-1,1]) scale([1,s,1]) {
   top = s < 0 ? 2.29 : 2.33;
-  material(JOINTS) box([-7.82,0.96,-1.1],[-7.2,3.02,top]);
+  material(ROCK) box([-7.82,0.96,-1.1],[-7.2,3.02,top]);
   translate([-7.82,0,0]) rotate(-90) {
-    rubble(-3.02,-1.39,0.08,top,90+23*s,0.15);
+    rubble(-3.02,-1.39,0.08,top,90+23*s,0.141,true);
     for (j = [0:8]) {
       z = top-j*0.25;
-      w = 0.335+0.066*sin(139*j+83*s);
-      material(j%4 == 1 ? ROCK : JOINTS)
-        translate([-0.96-w,-0.014,z-0.246]) cube([w+0.06,0.16,0.234]);
-      if (w < 0.36) rubble(-1.39,-0.96-w,z-0.25,z,37+3*j,0.133);
+      w = 0.346+0.065*sin(139*j+83*s);
+      u = -0.95-w;
+      // The corners are large dressed stones, chipped on the exposed edge.
+      material(ROCK) translate([u,-0.006,z-0.248]) cube([w+0.037,0.14,0.24]);
+      translate([0,-0.01,0]) masonry([chip(u,-0.91,z-0.25,z,187+j+31*s)],PALE);
+      if (w < 0.34) rubble(-1.39,u,z-0.25,z,37+3*j,0.133,true);
     }
   }
   material("granite") box([-7.62,0.838,0.03],[-7.19,1.01,top-0.08]);
   translate([0,0.838,0]) rubble(-7.6,-7.19,0.06,top-0.09,421+38*s,0.16);
+}
+// Turf and scattered small stones soften the edges of the entrance.
+for (s = [-1,1], j = [0:22]) {
+  x = -7.93+0.23*cos(107*j);
+  y = s*(1.43+0.66*sin(127*j));
+  material(j%6 == 0 ? ROCK : "rough-turf")
+    translate([x,y,0.19+0.096*(abs(y)-1)]) rotate(41*j)
+      fallen([0.46,0.49,0.19+0.124*cos(71*j)],j+265,0.17);
 }
 // Broken teeth on the right, supported by the full depth of the jamb.
 // The southern edge rises to a single stone, with four courses below.
 for (j = [0:3]) {
   edge = 1.06+0.134*j;
   z = 2.29+j*0.138;
-  material(JOINTS) box([-7.82,-1.81,z-0.012],[-7.22,-edge,z+0.138]);
-  translate([-7.82,0,0]) rotate(-90) rubble(edge,1.81,z,z+0.138,71+j,0.173);
+  material(ROCK) box([-7.82,-1.81,z-0.012],[-7.22,-edge,z+0.138]);
+  translate([-7.82,0,0]) rotate(-90) rubble(edge,1.81,z,z+0.138,71+j,0.173,true);
 }
 material(ROCK) box([-7.8,1.38,2.32],[-7.23,1.68,2.46]);
 
-// On the long west side most of the openings are broken through at the top.
+// The two windows north of the entrance have different sills.
 translate([-7.82,0,0]) rotate(-90) {
   for (v = [[-14.65,-13.81,2.2],[-12.99,-10.92,2.16],[-9.88,-3.02,2.22],
             [3.02,3.72,2.18],[4.58,9.51,2.17],[10.62,13.24,2.12],[13.24,14.39,1.49]])
@@ -308,7 +322,7 @@ translate([6.28,0,0]) rotate(-90) {
 for (j = [0:41]) {
   x = -7.64+0.37*j;
   z = lookup(x,[[-7.8,-0.17],[-6,-0.26],[-3,-0.51],[1,-0.83],[5,-1.2],[7,-1.35]]);
-  translate([x,-14.98+0.14*sin(j*163),z-0.075]) rotate(17*j)
+  translate([x,-14.98+0.29*sin(j*163),z-0.075]) rotate(17*j)
     material(j > 27 && j%3 ? "lichened-stone" : "rough-turf")
-      fallen([0.7+0.36*sin(j*91),0.86,0.27+0.14*sin(j*121)],j+407,0.17);
+      fallen([0.7+0.36*sin(j*91),0.86,0.196+0.105*sin(j*121)],j+407,0.17);
 }
