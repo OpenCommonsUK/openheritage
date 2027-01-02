@@ -59,7 +59,7 @@ pipe([0.559,0.371,1.13],[0.423,0.519,1.13]);
 // away from the pipe at the foot and splits into three planes above it.
 // Fractures and recesses are inferred from commons-128795411. The
 // library calls a rough, pale block of uncut granite bare-sarsen.
-crests = [[42.74,17.68],[43.48,18.81],[44.15,20.86],[45,21.87],
+crests = [[42.74,17.68],[43.48,18.69],[44,19.61],[44.34,20.88],[45,21.87],
   [46,22.83],[46.71,23.89],[47.04,24.13],[48,24.39],[49.26,24.35]];
 NX = 33;
 NZ = 19;
@@ -76,7 +76,13 @@ function face(i,j) = let(
 function index(i,j) = j*(NX+1)+i;
 module crag() {
   front = [for (j = [0:NZ],i = [0:NX]) face(i,j)];
-  back = [for (pt = front) [pt[0],3.48+0.08*sin(pt[2]*94),pt[2]-0.43]];
+  // The flight returns drop steeply behind the crest, particularly
+  // near the cleft at 46 m. Narrow the crown and flare the foot.
+  back = [for (pt = front) let(
+    dx = pt[0], down = max(0,lookup(dx,crests)-pt[2]),
+    crown = 2.32+0.11*sin(145*dx)+0.16*cos(80*dx),
+    drop = dx < 46.8 ? 0.36 : 0.69)
+    [dx,crown+min(1.18,down*drop),pt[2]-0.19]];
   outlines = concat([for (i = [0:NX-1]) index(i,0)], [for (j = [0:NZ-1]) index(NX,j)],
     [for (i = [NX:-1:1]) index(i,NZ)], [for (j = [NZ:-1:1]) index(0,j)]);
   n = len(front);
@@ -95,8 +101,8 @@ module crag() {
       translate([x,1.11,h-0.07]) rough_stone([0.26,0.3,0.15+0.065*sin(i*81)],176+i,sunk = 0.1);
   }
   material("bare-rock") {
-    translate([43.12,2.63,15.42]) rough_stone([2.31,2.95,3.14],46,taper = 0.26,slope = -0.82);
-    translate([47.36,3.82,17.85]) rough_stone([3.02,3.49,4.93],87,taper = 0.14,slope = -0.35);
+    translate([43.26,2.28,15.32]) rough_stone([1.89,2.24,2.79],46,taper = 0.26,slope = -0.82);
+    translate([47.87,4.03,17.68]) rough_stone([2.44,2.69,4.78],87,taper = 0.14,slope = -0.35);
   }
 }
 
