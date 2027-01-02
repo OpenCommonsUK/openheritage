@@ -8,8 +8,8 @@
     "osm": "w274838755;n7237341341;w274838756",
     "ele": 57.9,
     "group": "Buildings",
-    "description": "The roofless stone engine house has three openings in the gable and a tall tapering chimney at one corner.",
-    "how": "The [first photograph](commons-160768076) and [another view](commons-13002574) show the form and materials. The three arch spans, stone courses and start of the brickwork are estimates. The chimney stands at the east end of the south gable. The coping on the low stone terrace in front is estimated.",
+    "description": "Three arched openings line up in the gable of the roofless engine house. Two square sockets sit below the highest arch. The chimney changes from stone to brick above the corner.",
+    "how": "The [south gable](commons-160768076), [low view](commons-52268196) and [arch detail](commons-52268199) show the sockets, brick rings and quoins. The [opposite end](commons-170017711) and [cliff path](commons-81883998) show a tall opening and the lower wall. The [uphill side](commons-165713254) has smaller openings. The [laser points](environment-agency-lidar) place the gable near 73 m and the chimney rim near 80 m above sea level.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "outline": {
@@ -25,12 +25,23 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The three arch spans, stone courses and start of the brickwork are estimates. The chimney stands at the east end of the south gable. The coping on the low stone terrace in front is estimated."
+        "note": "The brickwork, side openings, small sockets, height of the rear arch, approach steps, terrace and coping are estimated. The chimney profile follows the two survey flights."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
-    "photos": ["commons-160768076", "commons-13002574", "commons-160767776", "commons-62440090"],
-    "view": {"center": [-5.23310538, 50.30502054], "zoom": 19.1, "pitch": 60, "bearing": 12}
+    "photos": [
+      "commons-160768076",
+      "commons-52268196",
+      "commons-52268199",
+      "commons-170017711",
+      "commons-145333731",
+      "commons-165713254",
+      "commons-81883998",
+      "commons-13002574",
+      "commons-160767776",
+      "commons-62440090"
+    ],
+    "view": {"center": [-5.23310538, 50.30502054], "zoom": 19.77, "pitch": 68, "bearing": 14}
   },
   "model": {"file": "towanroath.glb", "turn": -5}
 }
