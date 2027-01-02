@@ -109,10 +109,13 @@ floor_levels = [
   [0.15,0.15,0.17,-0.18,-0.21,-0.21,-0.3,-0.31,-0.31,-0.23,-0.25,-0.32,-0.43,-0.4,-0.4],
   [0.12,0.12,0.13,0,-0.1,-0.16,-0.29,-0.25,-0.2,-0.12,-0.02,-0.18,-0.21,-0.23,-0.4]
 ];
+// Grass in the west entrance in commons-117846688. Allow for the
+// tufted surface above the sampled floor, tapering to zero by the walls.
+function sod(x,y) = 0.15*max(0,min(1,3-abs(y),(x+7)/1.5,(-x-0.5)/1.5));
 function turf(x,y) = let(u = x+7,v = y+14,i = min(13,floor(u)),j = min(27,floor(v)),a = u-i,b = v-j)
-  (1-b)*((1-a)*floor_levels[j][i]+a*floor_levels[j][i+1])+b*((1-a)*floor_levels[j+1][i]+a*floor_levels[j+1][i+1]);
+  sod(x,y)+(1-b)*((1-a)*floor_levels[j][i]+a*floor_levels[j][i+1])+b*((1-a)*floor_levels[j+1][i]+a*floor_levels[j+1][i+1]);
 module floors() {
-  top = [for (j = [0:28],i = [0:14]) [i-7,j-14,floor_levels[j][i]]];
+  top = [for (j = [0:28],i = [0:14]) [i-7,j-14,turf(i-7,j-14)]];
   path = concat([for (i = [0:13]) i], [for (j = [1:28]) 15*j-1],
     [for (i = [0:13]) 434-i], [for (j = [28:-1:1]) 15*j]);
   material("rough-turf") polyhedron(points = concat(top,[for (p = top) [p.x,p.y,BASE]]),
@@ -146,7 +149,7 @@ for (i = [0:103]) {
 }
 
 // Splayed jambs and a long granite lintel in commons-117846718.
-material("speckled-granite") {
+material("warm-granite") {
   box([4.86,-14.83,2.24],[6.54,-14.01,2.49]);
   box([5.08,-14.83,-0.36],[6.31,-14.01,-0.11]);
   for (j = [0:5], x = [5.04,6.34]) {
@@ -168,15 +171,15 @@ function joint(j,k,n) = k == 0 ? 0.96 : k == n ? 3.02 :
 module block(y0,y1,z0,z1,id) {
   v = rands(-1,1,12,id);
   x = -7.82+v[0]*0.015;
-  seam = 0.012;
+  seam = 0.009;
   face = [[y0,z0+0.054],[y0+0.04,z0],[y1-0.068,z0],[y1,z0+0.039],
           [y1,z1-0.036],[y1-0.056,z1],[y0+0.025,z1],[y0,z1-0.042]];
   back = [for (p = face) [-7.2,p[0],p[1]]];
   rim = [for (p = face) [x+0.025,p[0],p[1]]];
   front = [for (i = [0:7]) let(p = face[i])
-    [x+0.014*v[i+1],p[0]+(p[0] < (y0+y1)/2 ? seam : -seam),p[1]+(i < 4 ? seam : -seam)]];
+    [x+0.006*v[i+1],p[0]+(p[0] < (y0+y1)/2 ? seam : -seam),p[1]+(i < 4 ? seam : -seam)]];
   material(v[9] < -0.89 ? "lichened-stone" : v[9] > 0.83 ? "pale-granite" : ROCK)
-    polyhedron(points = concat(back,rim,front,[[x-0.011,(y0+y1)/2,(z0+z1)/2]]),
+    polyhedron(points = concat(back,rim,front,[[x-0.004,(y0+y1)/2,(z0+z1)/2]]),
       faces = concat([[7,6,5,4,3,2,1,0]],
         [for (i = [0:7]) let(n = (i+1)%8) each
           [[i,n,n+8],[i,n+8,i+8],[i+8,n+8,n+16],[i+8,n+16,i+16],[i+16,n+16,24]]]));
