@@ -265,7 +265,7 @@ export async function loadNear(J, url, leaveOut, size) {
   if (!r.ok) throw new Error(`${url} ${r.status}`);
   const made = await mesh(J, await r.arrayBuffer(), repeats(J.mats), { frame: J.frame, onto: { ...F }, size }),
     { index, pos, uv, look, feature, box, sets } = made,
-    seen = J.ids.map((id, f) => !leaveOut(id, f)),
+    seen = J.ids.map((id, f) => !leaveOut(id, f, box[f])),
     group = new THREE.Group(),
     map = stacked(made.painted, size),
     aged = ageUniforms(1),

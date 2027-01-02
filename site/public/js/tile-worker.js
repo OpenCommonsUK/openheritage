@@ -5,9 +5,9 @@ import { readTerrain, setTerrain, addTerrain, demTile } from './terrain.js';
 
 let begun;
 const start = {
-  async ground({ frame, extent, folder, packs }) {
+  async ground({ frame, extent, folder, packs, around }) {
     setFrame(frame);
-    await loadGround(extent, (name) => folder.replace('*', name), packs);
+    await loadGround(extent, (name) => folder.replace('*', name), packs, around);
     return { tell: null };
   },
   // The page needs the same heights, but not the nation's, which are only for the map's hills.

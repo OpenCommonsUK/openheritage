@@ -86,6 +86,20 @@ const painter = (x, y) => painters[((x >> 1) + (y >> 1)) % painters.length];
 export const groundTile = (z, x, y, season, signal) => painter(x, y).ask({ tile: [z, x, y, season] }, signal);
 export const hillTile = (z, x, y, signal) => surveyor.ask({ tile: [z, x, y] }, signal);
 
+// The ground of places close by, each made by a worker of its own, which starts when some of it comes into view.
+const besides = new Map();
+export function joinGround(id, { frame, extent, folder, around }, phone) {
+  leaveGround(id);
+  let worker;
+  const setup = { frame, extent, folder, around, packs: phone ? 2 : 4 };
+  besides.set(id, { ask: (...job) => (worker ||= hire('ground', setup)).ask(...job), quit: () => worker?.quit() });
+}
+export function leaveGround(id) {
+  besides.get(id)?.quit();
+  besides.delete(id);
+}
+export const besideTile = async (id, z, x, y, season, signal) => besides.get(id)?.ask({ tile: [z, x, y, season] }, signal);
+
 // Has the hills follow the ground of places close by, each an extent and the address of its heights. The map has to ask for them again.
 export async function joinTerrain(beside) {
   const asked = surveyor,
