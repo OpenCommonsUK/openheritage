@@ -20,7 +20,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The width of the splays, position of the gate, top of the pot and height of the wall are estimated."
+        "note": "The width of the splays, position of the gate, top of the pot, individual coping stones and height of the wall are estimated."
       },
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},

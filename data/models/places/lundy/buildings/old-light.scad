@@ -98,6 +98,16 @@ part("house") {
       translate([-4,-1]) square([8,4.74]);
     }
   }
+  // Continuous shadow below the eaves and a pale fascia above the
+  // brackets in commons-165699201. The lengths follow the stepped plan.
+  for (side = [-1,1]) {
+    for (span = [[6.75,12.86,4.81,5.74],[12.77,21.25,4.18,6.05]]) {
+      material("weathered-lead") translate([span[0],span[2]*side,span[3]]) rotate([0,90,0])
+        cylinder(r = 0.077,h = span[1]-span[0],$fn = 9);
+      material(TRIM) translate([span[0],span[2]*side-0.071,span[3]-0.129])
+        cube([span[1]-span[0],0.148,0.117]);
+    }
+  }
   translate([16.12,0,7.15]) chimney_stack([1.53,1.12],4.02,stone = STONE,trim = TRIM,pots = 3,pot_height = 0.19);
   openings() {
     house([2.52,-1.99],[7.2,1.99],2.67,3.62,STONE,"lead",overhang = 0.06);

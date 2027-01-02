@@ -79,7 +79,12 @@ translate([0,0,GALLERY]) {
 
 // The engine house roof has two long skylights looking down on it from the east.
 station(2.23,-4.34,9.36,3.99,3.71);
-material("window-glass") for (y = [-1.96,1.68]) translate([5.7,y,3.74]) cube([1.57,2.74,0.22],center = true);
+for (y = [-1.96,1.68]) translate([5.7,y,3.74]) {
+  material("aluminium") cube([1.64,2.82,0.17],center = true);
+  material("window-glass") cube([1.54,2.71,0.22],center = true);
+  material("weathered-lead") for (i = [-1,1]) translate([0,i*0.45,0.108])
+    cube([1.53,0.029,0.019],center = true);
+}
 // The covered passage rises from the tower to the accommodation block.
 material(W) hull() {
   box([-10.67,-1.26,-1.05],[-10.57,1.24,4.82]);
@@ -106,13 +111,30 @@ material("granite-rubble") {
   box([-8.47,-25.71,-1.23],[-8.08,-1.26,1.26]);
   box([-8.47,1.25,-1.23],[-8.08,19.21,1.26]);
 }
-// On the higher terrace the panel slopes towards the south.
-translate([-14.61,-19.67,2.62]) rotate(61) {
-  material("aluminium") for (y = [-1.64,1.64]) translate([0,y,-1.46]) cylinder(h = 2.01,r = 0.076,$fn = 8);
-  rotate([0,47,0]) {
-    material("aluminium") cube([2.48,4.5,0.12],center = true);
-    material("dark-blue-paint") for (x = [-0.6,0.6],i = [-1.5:1:1.5])
-      translate([x,1.09*i,0.072]) cube([1.14,1.04,0.06],center = true);
+// The high edge runs from about [-20,-25] to [-15,-21] at z = 3.5
+// in the 2024 flight. It faces south over the cliff. The paired rows
+// and light metal frame are visible in commons-126672963.
+translate([-17.39,-23.73,2.7]) rotate(-50) {
+  material("aluminium") for (y = [-2.46,0,2.46]) {
+    translate([-0.52,y,-1.49]) cylinder(h = 2.15,r = 0.052,$fn = 8);
+    translate([-0.53,y,-0.82]) rotate([0,88,0]) cylinder(h = 1.12,r = 0.04,$fn = 8);
+  }
+  rotate([0,54,0]) {
+    material("aluminium") cube([2.15,6.57,0.096],center = true);
+    material("dark-blue-paint") for (x = [-0.525,0.525],i = [-2.5:1:2.5])
+      translate([x,1.08*i,0.052]) cube([1.012,1.036,0.04],center = true);
+  }
+}
+// Stock fence flanking the panel. Returns near x = -18 and -14 reach
+// about 2.8 m, 1.2 m above the turf. Spacing and wires are estimated.
+for (path = [[[-18.39,-21.65],[-18.18,-16.07]],[[-14.78,-20.57],[-14.1,-17.55]],
+             [[-14.76,-20.56],[-12.8,-25.2]]]) {
+  stand(path[0],path[1]) {
+    run = norm(path[1]-path[0]);
+    posts = ceil(run/2.15);
+    material("timber") for (i = [0:posts]) translate([run*i/posts,0,2.01])
+      cube([0.102,0.098,1.67],center = true);
+    material("iron") for (z = [1.92,2.27,2.68]) translate([0,0,z]) cube([run,0.015,0.016]);
   }
 }
 // Low flat roof on the higher side and a second open enclosure on the sea side.

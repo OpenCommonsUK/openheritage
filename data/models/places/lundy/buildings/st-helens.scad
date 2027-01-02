@@ -82,7 +82,7 @@ translate([-4.64,7.54,0]) {
     }
   }
   for (a = [0:90:270]) rotate(a) {
-    material("slate") for (s = [-1,1],z = [12.98:0.68:16.41])
+    material("slate") for (s = [-1,1],z = [12.88:0.63:16.2])
       translate([s*0.69,-3.17,z]) rotate([27,0,0]) cube([1.07,0.55,0.11],center = true);
     material(T) {
       for (i = [-2:2]) translate([0.85*i,-3.19,17.95]) cube([0.4,0.19,0.28],center = true);
@@ -90,6 +90,14 @@ translate([-4.64,7.54,0]) {
     }
   }
   translate([0,3.18,9.8]) rotate(180) {
+    // The dial is set in a projecting stone ring below the belfry.
+    // See commons-107127762 and commons-117846938.
+    material("granite") rotate([90,0,0])
+      turned([[1.01,-0.046],[1.01,0.01],[0.93,0.065],[0.92,0.083]],40);
+    material("speckled-granite") rotate([90,0,0]) difference() {
+      cylinder(h = 0.114,r = 0.879,$fn = 40);
+      translate([0,0,-0.01]) cylinder(h = 0.14,r = 0.772,$fn = 40);
+    }
     material("black-clock-dial") rotate([90,0,0]) cylinder(h = 0.14,r = 0.78,$fn = 40);
     translate([0,-0.16,0]) clock_hands() {
       material("white-paint") clock_hand(0.43,0.066);
@@ -112,4 +120,21 @@ material("blackened-stone") {
   box([-8.125,-0.116,8.68],[-7.92,0.116,10.96]);
   box([-8.125,-1.12,9.66],[-7.92,1.12,9.87]);
   box([-8.125,-2.04,8.64],[-7.92,2.04,8.81]);
+}
+
+
+// Projecting mouldings on the west lancets and the two stages of the
+// rose window are visible in commons-171255196.
+translate([-8.036,0,0]) rotate(-90) material(T) {
+  for (s = [-1,1]) {
+    translate([s*0.83,-0.02,2.69]) slab(0.12,0.079) difference() {
+      arch("pointed",1.47,3.85);
+      translate([0,-0.02]) arch("pointed",1.26,3.73);
+    }
+  }
+  translate([0,0,7.58]) rotate([90,0,0]) difference() {
+    cylinder(h = 0.11,r = 1.04,$fn = 32);
+    translate([0,0,-0.02]) cylinder(h = 0.2,r = 0.905,$fn = 32);
+  }
+  translate([0,-0.03,2.56]) cube([3.41,0.27,0.19],center = true);
 }

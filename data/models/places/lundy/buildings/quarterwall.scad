@@ -3,14 +3,13 @@ use <openheritage-1.scad>
 // The outer walls run about 30 m along the slope. The laser survey
 // gives two parallel ranges with a cross wall and gaps in the west side.
 // Gable peaks and broken window heads are estimates from commons-117846718.
-ROCK = "granite-rubble";
+ROCK = "granite-courses";
 BASE = -2;
 module stretch(a,b,profile) material(ROCK) ruined_wall(a,b,0.62,profile,base = BASE) children();
 module gap(x,z = -0.21,w = 1.04) translate([x-w/2,z]) square([w,2.09-z]);
 stretch([-7.2,-14.4],[-7.2,14.7],[[0,1.4],[1,2.15],[2,2.31],[3.7,2.16],[4.1,1.68],[6,2.03],[7.2,2.37],
-  [9,2.32],[10,1.67],[10.7,1.25],[11.7,2.24],[12.23,2.2],[12.67,2.27],[12.68,2.43],[12.95,2.48],
-  [13.06,2.58],[13.26,2.62],[13.28,2.26],[13.44,2.24],[13.46,-0.45],[15.36,-0.45],
-  [15.38,2.21],[16.05,2.32],[16.24,2.21],[17.3,2.31],[18,2.25],[20,1.45],[22,1.81],[24,2.1],[26.2,2.47],
+  [9,2.32],[10,1.67],[10.7,1.25],[11.42,2.14],[11.43,-0.51],[17.37,-0.51],[17.38,2.26],
+  [18,2.25],[20,1.45],[22,1.81],[24,2.1],[26.2,2.47],
   [27,2.21],[29.1,1.46]]) {
   for (x = [3.3,10.1,24.8]) gap(x,-0.45);
   for (x = [6.14,20.2,27]) gap(x,0.81,0.82);
@@ -94,22 +93,47 @@ for (pt = [[2,2.32],[6.89,2.34],[8.21,2.35],[16.44,2.47],[22.23,1.89],[26.44,2.4
   material("granite-rubble") translate([-7.46,-14.4+pt[0],pt[1]-0.12])
     rough_stone([0.74,0.84,0.25],floor(pt[0]*89),sunk = 0.15);
 
-// Large granite blocks laid across the jambs. Keep the irregular edges
-// of the opening clear of the doorway, particularly at the threshold.
-for (side = [-1,1], i = [0:9]) {
-  t = i*83+side*24;
-  width = 0.45+0.11*sin(t);
-  x = -7.54+0.047*cos(t);
-  y = side*(0.96+width/2)+0.03*cos(t);
-  material(i%3 == 1 ? "lichened-stone" : "pale-granite")
-    translate([x,y,0.08+i*0.213]) rotate(5*sin(t))
-      rough_stone([0.77,width,0.217],i+side*11+40,taper = 0.08,slope = 0.038*sin(t),sunk = 0.032);
+// Looking into the west doorway in commons-117846688, small and large
+// stones run right through the jambs. Build this stretch in courses, with
+// a narrow bevel at each joint. The wall face stays within 3 cm of the
+// 0.62 m wall thickness. The irregular bedding and colour are estimates.
+function joint(j,k,n) = k == 0 ? 0.96 : k == n ? 3.02 :
+  0.96+2.06*(k+0.24*sin(161*k+77*j))/n;
+module block(y0,y1,z0,z1,id) {
+  v = rands(-1,1,12,id);
+  x = -7.82+v[0]*0.025;
+  seam = 0.019;
+  face = [[y0,z0+0.054],[y0+0.04,z0],[y1-0.068,z0],[y1,z0+0.039],
+          [y1,z1-0.036],[y1-0.056,z1],[y0+0.025,z1],[y0,z1-0.042]];
+  back = [for (p = face) [-7.2,p[0],p[1]]];
+  rim = [for (p = face) [x+0.036,p[0],p[1]]];
+  front = [for (i = [0:7]) let(p = face[i])
+    [x+0.014*v[i+1],p[0]+(p[0] < (y0+y1)/2 ? seam : -seam),p[1]+(i < 4 ? seam : -seam)]];
+  material(v[9] < -0.79 ? "lichened-stone" : v[9] > 0.23 ? "speckled-granite" : ROCK)
+    polyhedron(points = concat(back,rim,front,[[x-0.022,(y0+y1)/2,(z0+z1)/2]]),
+      faces = concat([[7,6,5,4,3,2,1,0]],
+        [for (i = [0:7]) let(n = (i+1)%8) each
+          [[i,n,n+8],[i,n+8,i+8],[i+8,n+8,n+16],[i+8,n+16,i+16],[i+16,n+16,24]]]));
 }
-for (p = [[11.22,0.12],[16.48,0.12]]) {
-  material("granite-courses") translate([6.58,p[0]-13.87,p[1]-0.072])
-    cube([0.74,1.21,0.17],center = true);
+for (side = [-1,1]) scale([1,side,1]) {
+  // A recessed core fills the joints. The passage is clear across both faces.
+  course = side < 0 ? [-0.28,0.12,0.39,0.66,0.87,1.05,1.38,1.62,1.85,2.03,2.22] :
+    [-0.28,0.09,0.35,0.59,0.89,1.08,1.34,1.58,1.81,2.09,2.29];
+  material("granite") box([-7.736,0.99,-1.1],[-7.27,3.02,course[10]-0.07]);
+  for (j = [0:9]) {
+    count = 4+((j+side+2)%3);
+    key = 107+side*29+j;
+    for (k = [0:count-1]) {
+      extra = j == 9 ? 0.044*sin(k*77+side*58) : 0;
+      block(joint(key,k,count),joint(key,k+1,count),course[j],course[j+1]+extra,20*key+k);
+    }
+  }
 }
-// Fractured top of the nearer wall to the right of the opening.
-for (r = [[-1.98,2.17,0.43],[-1.57,2.25,0.38],[-1.24,2.24,0.32],[-1.35,2.44,0.31]])
-  material("pale-granite") translate([-7.55,r[0],r[1]])
-    rough_stone([0.73,r[2],0.2],round(100*r[2]),taper = 0.09,slope = 0.034,sunk = 0.07);
+// A small remnant of the wall rises above the right jamb.
+scale([1,-1,1]) {
+  block(1.04,1.67,2.18,2.41,2);
+  block(1.68,2.09,2.17,2.36,3);
+  block(1.06,1.46,2.4,2.59,4);
+}
+for (y = [-2.65,2.61])
+  material("granite-courses") translate([6.58,y,0.05]) cube([0.74,1.21,0.17],center = true);

@@ -33,7 +33,18 @@ openings() {
 translate([-0.22,1.09,3.28]) chimney_stack([0.87,0.81],1.94,stone = W,trim = T,cap = "slab",bands = [1.41],pots = 1,pot_height = 0.92);
 translate([0,0.63,0]) rotate(30) {
   material("granite-rubble") rotate_extrude(angle = 352,$fn = 72) translate([YARD-0.45,-1.2]) square([0.45,2.22]);
-  material("pale-granite") rotate_extrude(angle = 352,$fn = 72) translate([YARD-0.49,1]) square([0.54,0.1]);
+  // Low, nearly level coping in commons-53506899. Each stone bridges
+  // the wall. Courses break irregularly and stop either side of the gate.
+  count = 127;
+  for (i = [0:count-1]) {
+    a = 352*(i+0.17*sin(i*97))/count;
+    b = 352*(i+1+0.17*sin((i+1)*97))/count;
+    lip = 0.043+0.023*sin(i*81);
+    material(i%7 == 0 ? "lichened-stone" : i%3 ? "pale-granite" : "granite-courses")
+      rotate(a) rotate_extrude(angle = b-a-0.042,$fn = 24)
+        translate([YARD-0.49,0.982]) polygon([[0,0],[0.49+lip,0],[0.48+lip,0.084],
+          [0.45+lip,0.127+0.029*sin(63*i)],[0.053,0.122+0.028*cos(111*i)],[0,0.079]]);
+  }
 }
 
 // The pale projecting lintels are distinct from the narrow window frames.

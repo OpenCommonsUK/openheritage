@@ -11,7 +11,7 @@
     "wikidata": "Q15618802",
     "start_date": "1897",
     "description": "One of the two lights built in 1897 to replace the Old Light. A passage leads up the slope from the tower to the accommodation block.",
-    "how": "The [steps down the headland](commons-128795411) give a view over the roofs. The [view from the path](commons-170505508) shows the green doors and the low wall on the slope. The [view from the sea](commons-141638611) shows the lantern lattice, the glazed end of the engine house and the hut beyond the ledge. Heights come from [laser points](environment-agency-lidar), with the layout checked against the [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1277976).",
+    "how": "The [steps down the headland](commons-128795411) give a view over the roofs. The [view from the path](commons-170505508) shows the green doors and the low wall on the slope. The [view from the sea](commons-141638611) shows the lantern lattice, the glazed end of the engine house and the hut beyond the ledge. The [laser points](environment-agency-lidar) give the heights of the buildings and the slope below them, with the layout checked against the [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1277976).",
     "photos": [
       "commons-141638611",
       "commons-128795411",
@@ -27,8 +27,8 @@
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {
         "basis": "guess",
-        "sources": ["wikimedia-commons"],
-        "note": "The positions of windows and doors, low wall, guardrail, equipment over the glazed end and details of the passage are estimated. The hut openings, chimney profile, ladder and joints in the rock are approximate."
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "The positions of windows and doors, low wall, guardrail, equipment over the glazed end and details of the passage are estimated. The hut openings, chimney profile and ladder are approximate. The outlines of individual slabs on the shelf, the fractures and the grass between them are estimates."
       },
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
