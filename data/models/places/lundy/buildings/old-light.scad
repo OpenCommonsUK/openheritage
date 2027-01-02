@@ -20,13 +20,18 @@ module ring(r, thick, z, h, n = 40) {
 
 part("tower") {
   openings() {
-    material(STONE) turned([[3.78,-0.8], [3.78,1.9], [3.91,2.03], [3.91,2.27], [3.48,2.48],
-      [3.48,3.62], [3.62,3.65], [3.62,3.81], [3.16,4.02], [radius(21),21],
+    // Shallow recessed joints interrupt the face of the tapered
+    // shaft. The course heights are estimated from commons-170505134.
+    beds = [for (j = [1:52]) let(h = 4.02+(21-4.02)*(j+0.065*sin(j*113))/53)
+      each [[radius(h-0.018),h-0.018],[radius(h)-0.014,h-0.004],
+            [radius(h)-0.014,h+0.004],[radius(h+0.018),h+0.018]]];
+    material("speckled-granite") turned(concat([[3.78,-0.8], [3.78,1.9], [3.91,2.03], [3.91,2.27], [3.48,2.48],
+      [3.48,3.62], [3.62,3.65], [3.62,3.81], [3.16,4.02]],beds,[[radius(21),21],
       [2.6,21.06], [2.6,21.24], [2.51,21.28], [2.65,21.69], [2.9,21.99],
-      [3.12,22.14], [3.12,22.32], [3.31,22.4], [3.31,22.62], [3.23,22.66], [3.23,GALLERY]], 48);
+      [3.12,22.14], [3.12,22.32], [3.31,22.4], [3.31,22.62], [3.23,22.66], [3.23,GALLERY]]), 48);
     for (w = [[-76,4.28], [4,6.78], [-76,9.02], [144,10.93], [-125,13.94], [144,16.76]])
       rotate(w[0]) translate([0,-radius(w[1]),w[1]])
-        opening("flat", 0.69, 1.03, depth = 0.35, fill = "window-glass", sides = STONE, sill = TRIM);
+        sash_window(0.69,1.03,panes = [3,2],depth = 0.21,frame = "weathered-lead",sides = STONE,sill = TRIM);
   }
   // The hood and sill of the high west opening stand out further than the string.
   material(STONE) {
@@ -111,6 +116,20 @@ part("house") {
       translate([0,-0.1]) arch("round",6.42,7.94);
       translate([-4,-1]) square([8,4.74]);
     }
+  }
+  // Pale verges of the gable and the small step in the roof above
+  // the bay. The rake follows the slate and returns at the corners.
+  material("speckled-granite") {
+    for (s = [-1,1]) scale([1,s,1]) {
+      hull() {
+        box([6.68,-0.02,8.62],[7.31,0.04,8.97]);
+        box([6.68,4.74,5.57],[7.31,4.84,5.88]);
+      }
+      box([6.67,4.68,5.64],[12.86,4.88,5.84]);
+      box([12.69,4.04,5.98],[21.34,4.26,6.19]);
+      box([12.65,4.14,5.66],[12.93,4.8,5.86]);
+    }
+    box([6.69,-0.09,8.78],[17.47,0.09,8.94]);
   }
   // Continuous shadow below the eaves and a pale fascia above the
   // brackets in commons-165699201. The lengths follow the stepped plan.
@@ -199,7 +218,7 @@ module yard_wall(stations) {
     dx = b.x-a.x;
     dy = b.y-a.y;
     span = norm([dx,dy]);
-    count = round(span/0.398);
+    count = round(span/0.332);
     translate([a.x,a.y,a.z]) rotate(atan2(dy,dx)) {
       material("granite-rubble") hull() {
         box([-0.056,-0.26,-2.16],[0.03,0.26,-0.18]);
@@ -207,16 +226,16 @@ module yard_wall(stations) {
       }
       for (i = [0:count-1]) {
         k = i+37*j;
-        l = (i+(i ? 0.14*sin(k*77) : 0))*span/count;
-        r = (i+1+(i+1 < count ? 0.14*sin((k+1)*77) : 0))*span/count;
+        l = (i+(i ? 0.22*sin(k*77) : 0))*span/count;
+        r = (i+1+(i+1 < count ? 0.22*sin((k+1)*77) : 0))*span/count;
         t = (l+r)/(2*span);
-        h = 0.01+0.061*sin(141*k)+0.035*cos(99*k);
+        h = 0.055*sin(141*k)+0.032*cos(99*k);
         material(k%5 == 1 ? "lichened-stone" : k%3 ? "pale-granite" : STONE)
           translate([(l+r)/2,0,t*(b.z-a.z)]) rotate([6*sin(29*k),10*cos(107*k),4*sin(47*k)])
             hull() {
-              translate([0,0,-0.28]) cube([r-l,0.57,0.12],center = true);
-              translate([0,0,-0.135]) cube([r-l-0.014,0.63+0.04*cos(35*k),0.125],center = true);
-              translate([0.04*sin(91*k),0,h]) cube([(r-l)*0.73,0.47,0.064],center = true);
+              translate([0,0,-0.28]) cube([r-l,0.535,0.12],center = true);
+              translate([0,0,-0.135]) cube([r-l-0.014,0.53+0.028*cos(35*k),0.125],center = true);
+              translate([0.04*sin(91*k),0,h]) cube([(r-l)*0.77,0.397,0.055],center = true);
             }
       }
     }
@@ -239,4 +258,16 @@ part("yard") {
       for (z = [-0.07,0.22]) translate([0,0,z]) cube([1.13,0.19,0.09],center = true);
     }
   }
+}
+
+// The default outline of way 233486721 has an assumed timber roof.
+// The north photograph shows a low stone structure. Sixteen 2024
+// returns on the flat top give a median height of 139.52 m ODN.
+part("platform") translate([4.94,59.51,-3.52]) rotate(-5) {
+  material("granite-rubble") box([-1.34,-1.22,-1.16],[1.34,1.22,-0.13]);
+  material("granite-courses") box([-1.36,-1.24,-0.17],[1.36,1.24,0]);
+  for (s = [-1,1], i = [0:5])
+    material(i%3 == 1 ? "pale-granite" : "lichened-stone")
+      translate([-1.1+i*0.44,s*1.18,-0.15]) rotate(7*sin(i*63))
+        rough_stone([0.51,0.33,0.13+0.04*cos(i*89)],91+i,sunk = 0.25);
 }
