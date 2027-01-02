@@ -8,29 +8,40 @@
     "osm": "n3662862740",
     "ele": 111.24,
     "group": "Buildings",
-    "description": "The granite cross rises from three steps on a broad stone apron. A narrow edge runs up each side of the shaft.",
-    "how": "The [approach](commons-106333573) and [closer photograph](commons-94546542) show the stepped base. The [head](commons-94546537) shows the bevels and shorter arms. The [inscription](commons-94546532) is marked by a panel. Laser returns in 2019, 2023 and 2024 reach the plinth but miss the head. The height of about 7.6 m is estimated from the walker in the approach photograph.",
+    "description": "A granite cross stands on three steps. The middle step carries four lines of lettering ending with the year 1896. Two joints divide the tapering shaft.",
+    "how": "The [lettering](commons-94546536) gives the date. The [steps](commons-94546542), [back](commons-94546538) and [head](commons-94546537) show the masonry joints, chamfers and metalwork. The 2019, 2023 and 2024 [laser returns](environment-agency-lidar) on the steps help set the bearing. None reaches the head. The [walker on the approach](commons-106333573) gives a rough height of 7.6 m.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {
         "basis": "guess",
-        "sources": ["wikimedia-commons"],
-        "note": "The cross is estimated at 7.6 m from the nearby walker. Arm span, taper, base and bearing are estimates. The laser picks up the base but misses the head."
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The measured steps suggest a smaller plinth than the full stone apron. The three flights give different bearings. The shaft faces along the approach in the photographs."
       },
       "heights": {
         "basis": "guess",
-        "sources": ["wikimedia-commons"],
-        "note": "The cross is estimated at 7.6 m from the nearby walker. Arm span, taper, base and bearing are estimates. The laser picks up the base but misses the head."
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The surveyed top step is around 112 m above sea level. The arms and height of the head are estimated from the photographs."
       },
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The arm span, bevels, shaft joints and individual step widths are estimated from photographs. The lettering is omitted."
+        "note": "The lettering is redrawn from the photograph. The letterforms, joints, bevels, taper, metal strip and rod are estimates."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
-    "photos": ["commons-106333573", "commons-94546542", "commons-129028428", "commons-94546533", "commons-94546537", "commons-94546532", "commons-13722360"],
-    "view": {"center": [-4.80315883, 50.21993423], "zoom": 20.1, "pitch": 64, "bearing": -132}
+    "photos": [
+      "commons-129028412",
+      "commons-106333573",
+      "commons-94546542",
+      "commons-94546536",
+      "commons-94546537",
+      "commons-94546538",
+      "commons-94546540",
+      "commons-129028428",
+      "commons-94546533",
+      "commons-94546541"
+    ],
+    "view": {"center": [-4.80315883, 50.21993423], "zoom": 20.46, "pitch": 68, "bearing": -109}
   },
-  "model": {"file": "dodman-cross.glb", "turn": 132}
+  "model": {"file": "dodman-cross.glb", "turn": 109}
 }
