@@ -1,6 +1,6 @@
 # Ham House and Garden
 
-Remarkably complete 17th-century house beside the Thames, with formal gardens.
+Largely unaltered 17th-century house beside the Thames, with formal gardens.
 
 This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
 
