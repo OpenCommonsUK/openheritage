@@ -8,8 +8,8 @@
     "osm": "w511123637",
     "ele": 94.3,
     "group": "Buildings",
-    "description": "The upper engine house stands above the coastal pumping house. Its side walls are open to the sky.",
-    "how": "The [first photograph](commons-12995806) and [another view](commons-148100203) show the form and materials. The broken upper edges, jambs and rear opening are estimates. The front wall follows the ridge of high returns across the footprint.",
+    "description": "A round stone stack rises from the corner of the roofless engine house. Three arched openings and a pair of square sockets face uphill.",
+    "how": "The [east front](commons-167149937) and [south wall](commons-167150079) show the arches and sockets. The [other side](commons-148100203) and [rear](commons-12995806) show the broken skyline. The top of the gable is about 107.6 m above sea level. The rear parapet and attached stack are lower, around 102.8 m and 106.6 m. These heights follow the 2020 and 2023 [laser returns](environment-agency-lidar).",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "outline": {
@@ -25,12 +25,12 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The broken upper edges, jambs and rear opening are estimates. The front wall follows the ridge of high returns across the footprint."
+        "note": "Arch spans, jambs, brick surrounds, socket depths and the broken upper edges are estimated from photographs."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
-    "photos": ["commons-12995806", "commons-148100203", "commons-141014169"],
-    "view": {"center": [-5.23186958, 50.30529603], "zoom": 20, "pitch": 56, "bearing": -25}
+    "photos": ["commons-167149937", "commons-167150079", "commons-148100203", "commons-12995806", "commons-153709021", "commons-160767366", "commons-160767326"],
+    "view": {"center": [-5.23186958, 50.30529603], "zoom": 20.3, "pitch": 60, "bearing": -64}
   },
   "model": {"file": "upper-engine-house.glb", "turn": 103}
 }
