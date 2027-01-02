@@ -31,7 +31,7 @@ part("tower") {
   // The hood and sill of the high west opening stand out further than the string.
   material(STONE) {
     turned([[2.7,15.49], [2.87,15.61], [2.9,15.8], [2.64,15.88]],48);
-    rotate(56) translate([0,2.06,15.43]) cylinder(h = 0.34, r = 2.08, $fn = 32);
+    rotate(56) translate([0,2.06,15.43]) cylinder(h = 0.244, r = 1.94, $fn = 32);
     rotate(-124) translate([0,-2.8,13.73]) cube([2.32,0.37,0.18],center = true);
   }
   material("white-paint") turned([[2.22,22.8], [2.22,24.02], [2.28,24.05], [2.28,24.17]],24);
@@ -86,10 +86,24 @@ part("house") {
       for (x = [7.55:0.84:20.66]) translate([x,s*(x < 12.75 ? 4.69 : 4.06),x < 12.75 ? 5.55 : 5.87])
         cube([0.13,0.39,0.23],center = true);
     }
-    // The broad drip ledge over the ground floor on the south side.
-    box([6.61,-5.51,3.23],[12.94,-4.45,3.51]);
-    box([12.68,-4.94,3.23],[21.37,-3.92,3.51]);
-    box([6.61,-5.51,3.23],[7.15,-2.38,3.51]);
+    // The pitched skirts show in both courtyard photographs. A shadow
+    // line below each one separates the slope from the upper storey.
+    for (side = [-1,1]) scale([1,side,1]) {
+      for (strip = [[6.51,12.97,4.68],[12.67,21.45,4.05]]) {
+        x0 = strip.x;
+        x1 = strip.y;
+        y = strip.z;
+        hull() {
+          box([x0,y-0.12,3.29],[x1,y+0.05,3.53]);
+          box([x0,y+0.62,2.75],[x1,y+0.76,2.93]);
+        }
+        box([x0,y+0.6,2.68],[x1,y+0.79,2.83]);
+      }
+      hull() {
+        box([6.72,1.85,3.3],[6.94,4.69,3.53]);
+        box([6.12,1.85,2.72],[6.3,5.42,2.92]);
+      }
+    }
     box([6.77,-4.76,3.56],[12.86,4.76,3.76]);
     box([12.6,-4.14,3.56],[21.2,4.14,3.76]);
     translate([6.88,0,0]) rotate(-90) slab(0.18,0.12) difference() {
@@ -110,7 +124,9 @@ part("house") {
   }
   translate([16.12,0,7.15]) chimney_stack([1.53,1.12],4.02,stone = STONE,trim = TRIM,pots = 3,pot_height = 0.19);
   openings() {
-    house([2.52,-1.99],[7.2,1.99],2.67,3.62,STONE,"lead",overhang = 0.06);
+    // The passage has a pale full-width pitched covering. The 2024
+    // returns put the ridge near 3.94 m and the eaves near 2.7 m.
+    house([2.52,-1.99],[7.2,1.99],2.6,3.82,STONE,TRIM,overhang = 0.14);
     for (s = [-1,1]) translate([5.2,s*1.99,0]) rotate(s > 0 ? 180 : 0) {
       translate([0,0,0.2]) opening("flat",1.46,2.12,fill = "door",sides = TRIM);
       for (x = [-1.16,1.16]) translate([x,0,1.04]) sash_window(0.49,1.15,panes = [2,2],sides = TRIM);
@@ -143,6 +159,11 @@ part("store") translate([0,19.75,0]) rotate(57.5) {
     for (x = [-3.19,-0.41,4.78])
       translate([x,-2.55,0.23]) sash_window(1.07,1.31,panes = [3,2],sides = TRIM,sill = TRIM,lintel = TRIM);
     translate([2.42,-2.55,-0.51]) opening("flat",1.01,2.06,fill = "door",sides = TRIM,ring = TRIM);
+    // The single white sash at the opposite end of the store is visible
+    // just above the wall on the left of commons-170505134.
+    translate([-7.69,-0.1,0.65]) rotate(-90)
+      sash_window(1.22,1.37,panes = [3,2],frame = "fresh-white-paint",sides = TRIM,
+        sill = TRIM,lintel = TRIM,ring = "pale-granite",ring_width = 0.105);
     for (y = [-1.41,0.63]) translate([6.7,y,0.32]) rotate(90)
       sash_window(0.87,1.12,panes = [2,2],sides = TRIM,sill = TRIM,lintel = TRIM);
   }
@@ -178,7 +199,7 @@ module yard_wall(stations) {
     dx = b.x-a.x;
     dy = b.y-a.y;
     span = norm([dx,dy]);
-    count = round(span/0.51);
+    count = round(span/0.398);
     translate([a.x,a.y,a.z]) rotate(atan2(dy,dx)) {
       material("granite-rubble") hull() {
         box([-0.056,-0.26,-2.16],[0.03,0.26,-0.18]);
@@ -189,7 +210,7 @@ module yard_wall(stations) {
         l = (i+(i ? 0.14*sin(k*77) : 0))*span/count;
         r = (i+1+(i+1 < count ? 0.14*sin((k+1)*77) : 0))*span/count;
         t = (l+r)/(2*span);
-        h = 0.035+0.083*sin(141*k)+0.047*cos(99*k);
+        h = 0.01+0.061*sin(141*k)+0.035*cos(99*k);
         material(k%5 == 1 ? "lichened-stone" : k%3 ? "pale-granite" : STONE)
           translate([(l+r)/2,0,t*(b.z-a.z)]) rotate([6*sin(29*k),10*cos(107*k),4*sin(47*k)])
             hull() {
@@ -205,6 +226,17 @@ part("yard") {
   yard_wall([[-4.94,14.17,1.16],[-6.75,12.08,0.88],[-9.8,6.8,0.61],[-14,-0.47,0.6],
     [-17.13,-5.89,0.47],[-16.29,-8.59,0.65],[-9.54,-12.75,0.94],[-6.08,-14.42,1.02],
     [-2.51,-16.39,0.83],[0.52,-18.32,0.84],[3.2,-20.38,1.48],[5.57,-21.94,1.51],[9.64,-24.45,1.5]]);
-  yard_wall([[32.81,7.25,1.2],[26.68,10.55,1.16],[21.51,14.22,1.1],[16.3,17.15,1.37],
+  // The mapped stile, OSM node 391935933, coincides with a drop in
+  // 2024 returns and a break in the north wall in commons-165699201.
+  yard_wall([[32.81,7.25,1.2],[26.68,10.55,1.16],[22.14,13.64,1.24]]);
+  yard_wall([[20.94,14.66,0.89],[20.02,15.05,1.16],[16.3,17.15,1.37],
     [10.98,20.78,1.18],[6.49,24.36,1.18]]);
+  translate([21.51,14.22,0]) rotate(146.88) {
+    material("granite-rubble") for (side = [-1,1])
+      translate([side*0.641,0,-0.036]) cube([0.274,0.53,2.21],center = true);
+    material("timber") {
+      for (side = [-1,1]) translate([side*0.49,0,0.21]) cube([0.1,0.14,1.46],center = true);
+      for (z = [-0.07,0.22]) translate([0,0,z]) cube([1.13,0.19,0.09],center = true);
+    }
+  }
 }
