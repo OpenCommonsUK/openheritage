@@ -98,6 +98,14 @@ def surveys(tmp_path):
     return [made("new", 10, 100), made("old", 11, 140), made("empty", 0, 0)]
 
 
+def test_a_tile_with_no_grid_written_in_it_is_on_the_same_one_as_the_others(tmp_path):
+    west, south, east, north = BOX
+    files = [tmp_path / "a.tif", tmp_path / "b.tif"]
+    write_tif(files[0], None, (west, south, west + 100, north), 1, np.full((1, 100, 100), 10, "f4"))
+    write_tif(files[1], BRITISH.crs, (west + 100, south, east, north), 1, np.full((1, 100, 100), 20, "f4"))
+    assert heights.mosaic(files, BOX, 1)[50, [0, 50, 99, 100, 199]] == pytest.approx([10, 10, 10, 20, 20])
+
+
 def test_the_best_survey_wins_and_the_map_fills_what_is_left(tmp_path, surveys, capsys):
     place = job(tmp_path)
     flat = lambda box, size: np.full(heights.shape_of(box, size), 20.0)
