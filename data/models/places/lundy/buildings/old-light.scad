@@ -165,7 +165,7 @@ part("house") translate([9.6,-24.4,0]) rotate(-31.8) {
 }
 
 // A separate store beside the courtyard, OSM 233486722. The single pitch
-// falls towards the yard. A plane fitted to 352 returns from the 2024
+// falls towards the yard. A plane fitted to 176 distinct returns from the 2024
 // flight gives z = 3.018 + 0.299y - 0.003x in this frame.
 // The tall blind wall and two end windows show in commons-165699201.
 // The other face, with a door and three windows, is in commons-170891361.
