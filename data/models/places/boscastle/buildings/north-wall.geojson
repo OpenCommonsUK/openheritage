@@ -8,8 +8,8 @@
     "osm": "w1206024483",
     "ele": 3.1,
     "group": "Buildings",
-    "description": "The shorter wall turns in towards the harbour entrance.",
-    "how": "The [first photograph](commons-162369933) and [another view](commons-114259412) show the form and materials. The quay is near 3 m and the curved parapet near 5 m above sea level. Coping depth and the foot of the wall below water are estimated.",
+    "description": "The outer breakwater has a rounded head. Projecting bands of masonry run around the seaward wall below a pale stone cap.",
+    "how": "The [rounded end](commons-175398291) and [view across the entrance](commons-156423328) show the bands and the lower walkway. The [laser returns](environment-agency-lidar) put the deck near 3 m and its parapet near 5 m above sea level.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "outline": {
@@ -25,12 +25,12 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The quay is near 3 m and the curved parapet near 5 m above sea level. Coping depth and the foot of the wall below water are estimated."
+        "note": "The curve, courses, projecting stone bands, coping and shape of the submerged foot are estimates."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
-    "photos": ["commons-162369933", "commons-114259412", "commons-16439183"],
-    "view": {"center": [-4.69893307, 50.69223881], "zoom": 18.1, "pitch": 56, "bearing": -25}
+    "photos": ["commons-175398291", "commons-156423328", "commons-123101629", "commons-16439183"],
+    "view": {"center": [-4.69893307, 50.69223881], "zoom": 19.56, "pitch": 60, "bearing": -42}
   },
-  "model": {"file": "north-wall.glb", "turn": 0}
+  "model": {"file": "north-wall.glb", "turn": 0, "holds_ground": true}
 }

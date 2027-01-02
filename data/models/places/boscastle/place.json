@@ -5,6 +5,7 @@
   "extent": [209300, 91000, 210100, 91800],
   "core": [209500, 91200, 209900, 91600],
   "laser": {"survey": 2022},
+  "sea": -2.8,
   "sun": {"azimuth": 218, "altitude": 40},
   "materials": {"walls": "stone", "roof": "slate"},
   "view": {"center": [-4.695721, 50.690802], "zoom": 17.7, "pitch": 60, "bearing": -20},
