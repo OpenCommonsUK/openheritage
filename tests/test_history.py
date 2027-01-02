@@ -272,6 +272,8 @@ def test_the_template_asks_what_it_was_built_using():
     assert f"## {h.TOOLS}\n" in template and h.built_using(template) is None
     filled = template.replace("\nAgent:\n", "\nAgent: Claude Code\n")
     assert h.built_using(filled) == {"agent": "Claude Code"}
+    filled = template.replace("Agent:\nModel:\nVersion:", "Agent: Example\nModel: Example Model\nVersion: 2.10.0")
+    assert h.built_using(filled) == {"agent": "Example", "models": [{"model": "Example Model", "version": "2.10.0"}]}
 
 
 def test_the_template_asks_for_the_sentence():

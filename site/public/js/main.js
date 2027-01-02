@@ -7,6 +7,7 @@ import {
   setPlace,
   findLatest,
   hasHistory,
+  gridIn,
   insideOf,
   itselfAt,
   modelOf,
@@ -18,12 +19,13 @@ import {
   json,
 } from './frame.js';
 import { tagId, tagName } from './tags.js';
-import { elevFlat, elevGrid } from './terrain.js';
-import { startNation, nationTile, startTiles, prepareTiles, groundTile, hillTile, COUNTRY, UNDER } from './tiles.js';
+import { elevFlat, elevGrid, knownTerrain } from './terrain.js';
+import { startNation, nationTile, startTiles, prepareTiles, groundTile, hillTile, joinGround, leaveGround, besideTile, COUNTRY, UNDER } from './tiles.js';
 import { shade, whiten, DARK } from './streets.js';
-import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade, snowFade, deepSnow } from './scene.js';
+import { around as closeTo, loadBeside } from './beside.js';
+import { layer, addNear, forget, reframe, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade, snowFade, deepSnow } from './scene.js';
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
-import { EVERY, addPlaces, allHere, follow as openPlace, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, closePopup, country } from './places.js';
+import { EVERY, addPlaces, allHere, everyPlace, follow as openPlace, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, closePopup, country } from './places.js';
 import { licence, listing, referred } from './credits.js';
 import { enlarge } from './lightbox.js';
 import { sayView, readView } from './camera-link.js';
@@ -102,13 +104,13 @@ async function words() {
   if (!S.all) credit3D();
   lists();
   if (location.pathname !== HOME) $('detail').before($('load')); // the loading bar is in the part that is hidden
-  follows(false);
+  if (wanted === PLACE) follows(false); // or somebody has gone back since, and this would change the address again
 }
 // Who to thank, and what the map is called, while a place is open.
 function credit3D() {
   $('credits').href = `${HOME}/sources`;
   $('map').setAttribute('aria-label', `3D map of ${D.name}`);
-  $('ground-credit').textContent = [...new Set(D.sources.map((s) => s.on_map).filter(Boolean))]
+  $('ground-credit').textContent = [...new Set([...D.sources, ...THANKS].map((s) => s.on_map).filter(Boolean))]
     .map((name) => `, ${name}`)
     .join('');
 }
@@ -159,6 +161,10 @@ async function makeMap() {
   ml.addProtocol('ground', async (r, { signal }) => {
     const [, z, x, y, s] = part(r.url);
     return got((await groundTile(+z, +x, +y, s, signal)) ?? (await blank()));
+  });
+  ml.addProtocol('beside', async (r, { signal }) => {
+    const [id, z, x, y, s] = part(r.url);
+    return got((await besideTile(id, +z, +x, +y, s, signal)) ?? (await blank()));
   });
   ml.addProtocol('hills', async (r, { signal }) => {
     const [, z, x, y] = part(r.url);
@@ -306,7 +312,10 @@ async function load(slug) {
 }
 async function bring(slug) {
   const other = () => wanted && wanted !== slug; // somebody has chosen another one since
-  clear();
+  // To a place close by, what is on the map stays there. A phone hasn't the memory for two whole models.
+  const hop = W && NEAR.some((near) => near.id === slug),
+    ground = hop ? knownTerrain().filter(({ extent }) => extent.join() !== NEAR.find((near) => near.id === slug).extent.join()) : [];
+  clear(hop ? new Map([...(phone ? [] : [[PLACE, W.built.group]]), ...NEAR.map((near) => [near.id, near.group])]) : undefined);
   setPlace(slug);
   HOME = homeOf(slug);
   step.start();
@@ -315,11 +324,12 @@ async function bring(slug) {
   await words();
   if (other()) return;
   setFrame(D.frame);
+  reframe();
   framed = true;
   whenSwitch();
   const direct = !begun, // the address was this place's, so the map opens on it
     base = begin();
-  await startTiles(D.extent, phone);
+  await startTiles(D.extent, phone, ground);
   measured = !other();
   const scones = D.organisations?.some((o) => o.id === 'national-trust');
   step(scones ? 'Baking the scones' : 'Loading the map');
@@ -350,6 +360,7 @@ async function bring(slug) {
   await whereItIs(); // it can have been chosen while this was loading
   if (other()) return;
   W = w;
+  forget(slug); // the simple copy of it
   layGround();
   FE = fe;
   prepare(FE, tags, D, W.built);
@@ -360,8 +371,10 @@ async function bring(slug) {
   far();
   $('load').hidden = true;
   ready();
-  window.heritage = { map, W, S, go, open, stand: (v) => looking.raised(stand(v)), room: (v) => showInside(roomOf(v)), view, D };
-  loadPlaces().catch((e) => console.log(e)); // the others, for when somebody looks further out
+  window.heritage = { map, W, S, near: NEAR, go, open, stand: (v) => looking.raised(stand(v)), room: (v) => showInside(roomOf(v)), view, D };
+  loadPlaces() // the others, for when somebody looks further out
+    .then(() => beside(slug))
+    .catch((e) => console.log(e));
   if (S.all) return; // and it is there if somebody comes back to it
   if (S.past) {
     const here = S.pastHere;
@@ -375,13 +388,73 @@ async function bring(slug) {
     open({ ...S.open, key: false }, S.early, null);
     $('main-content').scrollTop = top;
   } else follows(false);
-  if (!S.moved) go(linked(D.view), 6500);
+  if (!S.moved && !(hop && own)) go(linked(D.view), hop ? 1200 : 6500);
   if (arriving && touched) keepView(); // it wasn't kept while this was loading
   arriving = false;
   hint();
 }
+// Shows what stands at the places close by. They come last, so nobody waits for them.
+const ALONE = location.search === '?pictures'; // pipeline/camera.py wants the same picture every time
+let NEAR = [];
+async function beside(slug) {
+  const here = placeOf(slug);
+  try {
+    if (slug === PLACE) liftBeside(); // its own ground is there now
+    if (!here || ALONE || slug !== PLACE) return;
+    await loadBeside(closeTo(everyPlace(), here), D, W.built, phone, (near) => {
+      if (!near) return map.getSource(hills).setTiles([`${hillsOf(slug)}?beside`]);
+      layBeside(near.id, near.ground);
+      NEAR.push(near);
+      addNear(near);
+      nameNear(near);
+    });
+  } finally {
+    if (slug === PLACE) forget(); // what was left of the others
+  }
+}
+// The ground of the places close by, over the blurred surroundings of the one that is open.
+let GROUNDS = [], // their ids
+  THANKS = []; // and the sources of what is shown of them
+const besideOf = (id) => `beside://${id}/{z}/{x}/{y}?${groundLook()}`;
+function layBeside(id, { credits, ...ground }) {
+  joinGround(id, ground, phone);
+  const { frame, extent } = ground,
+    at = extent.map((v, i) => v - frame.origin[i % 2]),
+    corners = [0, 2].flatMap((i) => [1, 3].map((k) => gridIn(frame, at[i], at[k]))),
+    [lngs, lats] = [0, 1].map((k) => corners.map((c) => c[k]));
+  map.addSource(`beside-${id}`, {
+    type: 'raster',
+    tiles: [besideOf(id)],
+    tileSize: phone ? 1024 : 512,
+    bounds: [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)],
+    minzoom: UNDER,
+    maxzoom: 19,
+  });
+  map.addLayer({ id: `beside-${id}`, type: 'raster', source: `beside-${id}`, paint: { 'raster-fade-duration': 0 } }, 'water');
+  GROUNDS.push(id);
+  fetch(credits)
+    .then((r) => r.json())
+    .then(({ sources }) => {
+      if (!GROUNDS.includes(id)) return;
+      THANKS.push(...sources);
+      if (D && !S.all) credit3D(); // there is none while another place is on its way
+    })
+    .catch((e) => console.log(e));
+}
+// Takes them off again, but for one that is being gone to, whose own ground takes a while.
+function liftBeside(but) {
+  for (const id of GROUNDS) {
+    if (id === but) continue;
+    map.removeLayer(`beside-${id}`);
+    map.removeSource(`beside-${id}`);
+    leaveGround(id);
+  }
+  GROUNDS = GROUNDS.filter((id) => id === but);
+  THANKS = [];
+}
 // The ground and hills of a place, which replace those of the place before.
 let hills;
+const hillsOf = (slug) => `hills://${slug}/{z}/{x}/{y}`;
 function lay(slug) {
   for (const id of ['under', 'ground'])
     if (map.getLayer(id)) {
@@ -395,12 +468,14 @@ function lay(slug) {
   map.addSource('ground', { ...picture, minzoom: phone ? COUNTRY : COUNTRY + 1, maxzoom: 19 });
   map.addLayer({ id: 'under', type: 'raster', source: 'under', paint }, 'water'); // seen until sharper ground is ready
   map.addLayer({ id: 'ground', type: 'raster', source: 'ground', paint }, 'water');
+  liftBeside(slug);
+  for (const id of GROUNDS) map.moveLayer(`beside-${id}`, 'water');
   const before = hills;
   hills = `hills-${slug}`;
   if (before !== hills) {
     const heights = {
       type: 'raster-dem',
-      tiles: [`hills://${slug}/{z}/{x}/{y}`],
+      tiles: [hillsOf(slug)],
       tileSize: 256,
       maxzoom: 15,
       encoding: 'terrarium',
@@ -412,7 +487,7 @@ function lay(slug) {
   map.getSource('former').setData(formerPlan());
 }
 // Takes the place that was open off the map.
-function clear() {
+function clear(keep) {
   if (S.past) showPast(false);
   if (map) {
     if (S.walking) stop();
@@ -423,9 +498,11 @@ function clear() {
   }
   for (const l of L.splice(0)) l.n.remove();
   pin.uv = null;
-  unloadScene();
+  unloadScene(keep);
+  if (map && !keep) liftBeside();
   framed = measured = false;
   standing = null;
+  NEAR = [];
   D = W = FE = TH = whenMenu = null;
   Object.assign(S, { sel: null, walk: null, open: null, inside: null, moved: false, top: 0, list: null, kind: null });
   const when = $('when').cloneNode(false); // without its menu, and what that listens for
@@ -544,6 +621,7 @@ function enter(id, address = true) {
   if (address && location.pathname !== path) {
     const kept = ['season', 'snow'].map((name) => [name, OPTIONS[name].say()]).filter(([, value]) => value);
     history.pushState(null, '', kept.length ? `${path}?${new URLSearchParams(kept)}` : path);
+    at = spot(); // so that Back is noticed while it loads
   }
   if (slug === PLACE && D && (W || busy)) {
     // it is still there
@@ -558,7 +636,8 @@ function enter(id, address = true) {
     if (W) hint();
     return;
   }
-  const it = placeOf(id);
+  const it = placeOf(id),
+    near = W && NEAR.find((one) => one.id === slug);
   $('detail').hidden = true;
   $('home').hidden = false;
   $('home').querySelector('.about').after($('load'));
@@ -572,7 +651,8 @@ function enter(id, address = true) {
   $('lead').textContent = it?.description || '';
   document.title = it ? `${it.name} - OpenHeritage` : 'OpenHeritage';
   step.start();
-  if (it) go({ center: it.at, zoom: 9, pitch: 0, bearing: 0 }, 2500); // nearer, while it loads
+  if (near) go(near.view, 4000);
+  else if (it) go({ center: it.at, zoom: 9, pitch: 0, bearing: 0 }, 2500); // nearer, while it loads
   $('main-content').focus({ preventScroll: true });
   queue = queue
     .then(() => wanted === slug && !(W && PLACE === slug) && load(slug)) // it can have been loading already
@@ -973,6 +1053,9 @@ let box; // that they are in
 const OUT = 12.4; // the zoom from which the names in a place show, and the other places don't
 // Where a name can go to keep clear of the others: how many pixels up, and how far along the name its line is.
 const SPOTS = [0, 24, 48, 72, 96].flatMap((up) => [0.5, 0.12, 0.88].map((along) => [up, along]));
+// A place close by is often at the top of the map, where the buttons are, so its name can also go under it.
+const BELOW = -1;
+const NEAR_SPOTS = [...SPOTS, ...[0.5, 0.12, 0.88].map((along) => [BELOW, along])];
 const pin = { z0: 0, z1: 30, p: 0, uv: null }; // where a photograph was taken
 function names() {
   const add = (n, o) => {
@@ -1010,6 +1093,14 @@ function names() {
     for (const l of L) l.w = 0;
     place();
   });
+}
+// A place close by has its name on the map too, which goes there.
+function nameNear({ id, name, uv, height }) {
+  const n = el('a', { className: 'lab near', href: homeOf(id), tabIndex: -1, onclick: (e) => (e.stopPropagation(), openPlace(e, id)) }, name);
+  box.append(n);
+  L.push({ n, w: 0, near: true, uv, height, z0: OUT, z1: 30, p: 19 });
+  L.sort((a, b) => a.p - b.p);
+  place();
 }
 // The parts of the map that buttons cover. They are only measured again when something could have moved.
 function controls() {
@@ -1053,9 +1144,10 @@ function place() {
         s = pin.uv && screenOf(...pin.uv, elevFlat(...pin.uv));
       } else {
         const g = elevFlat(l.uv[0], l.uv[1]);
-        s = screenOf(l.uv[0], l.uv[1], g + (l.place.former && !S.past ? 1.5 : l.place.height + 2));
+        s = screenOf(l.uv[0], l.uv[1], g + (l.place?.former && !S.past ? 1.5 : (l.place ?? l).height + 2));
         if (
           s &&
+          !l.near &&
           Math.hypot(eye[0] - l.uv[0], eye[1] - l.uv[1], eye[2] - g) > 500 + 40 * Math.max(0, eye[2] - g) // from the ground, far names would only pile up on the horizon
         )
           s = null;
@@ -1068,26 +1160,31 @@ function place() {
         l.h = l.n.offsetHeight;
       }
       // The words, and the line from them down to the spot.
-      const boxes = ([up, along], gap = 0) => [
-          [s[0] - l.w * along - gap, s[1] - l.h - up + 5 - gap, s[0] + l.w * (1 - along) + gap, s[1] - up - 13 + gap],
-          [s[0] - 2, s[1] - up, s[0] + 2, s[1]],
-        ],
-        inside = (b) => b[0][0] > x0 && b[0][2] < w && b[0][1] > 0,
+      const boxes = ([up, along], gap = 0) => {
+          const y = up === BELOW ? s[1] + l.h : s[1] - up; // where the words' own box ends
+          const [a, b] = up === BELOW ? [13, 5] : [5, 13]; // the empty part of it above and below them
+          return [
+            [s[0] - l.w * along - gap, y - l.h + a - gap, s[0] + l.w * (1 - along) + gap, y - b + gap],
+            up === BELOW ? [s[0] - 2, s[1], s[0] + 2, s[1] + 12] : [s[0] - 2, s[1] - up, s[0] + 2, s[1]],
+          ];
+        },
+        inside = (b) => b[0][0] > x0 && b[0][2] < w && b[0][1] > 0 && (!l.near || b[0][3] < y1),
         free = (b) => !used.some((u) => b.some((c) => c[0] < u[2] && c[2] > u[0] && c[1] < u[3] && c[3] > u[1]));
       // A name that has moved stays there until there is plenty of room in the usual spot, so that it doesn't jump about.
       let spot =
         l.on && l.spot && !free(boxes(SPOTS[0], 8)) && free(boxes(l.spot))
           ? l.spot
-          : (l.place ? SPOTS : SPOTS.slice(0, 1)).find((n) => (inside(boxes(n)) || !l.place) && free(boxes(n)));
+          : (l === pin ? SPOTS.slice(0, 1) : l.near ? NEAR_SPOTS : SPOTS).find((n) => (inside(boxes(n)) || l === pin) && free(boxes(n)));
       if (!spot && sel) spot = SPOTS[0];
       on = !!spot;
       if (on) {
         const [up, along] = spot;
         used.push(...boxes(spot));
-        l.n.style.transform = `translate(${(s[0] - l.w * along).toFixed(1)}px,${(s[1] - l.h - up).toFixed(1)}px)`;
+        l.n.style.transform = `translate(${(s[0] - l.w * along).toFixed(1)}px,${(up === BELOW ? s[1] : s[1] - l.h - up).toFixed(1)}px)`;
         if (spot !== l.spot) {
           l.spot = spot;
-          l.n.style.setProperty('--up', `${up}px`);
+          l.n.classList.toggle('under', up === BELOW);
+          l.n.style.setProperty('--up', `${up === BELOW ? 0 : up}px`);
           l.n.style.setProperty('--along', `${along * 100}%`);
         }
       }
@@ -1906,6 +2003,8 @@ function tap(e) {
     max = g ? g.t + 1 : 1e4,
     b = W.built.pick(ray.o, ray.d, max),
     p = W.plants.visible && map.getZoom() > 13.5 ? W.plants.pick(ray.o, ray.d, b ? b.t : max) : null;
+  const far = NEAR.map((near) => [near.pick(ray.o, ray.d, max), near.id]).sort((a, b) => a[0] - b[0])[0];
+  if (far?.[0] < Math.min(b?.t ?? Infinity, p?.t ?? Infinity)) return enter(far[1]);
   if (p && p.t < opt.far) return open({ plant: p, key: false }, false);
   if (b) {
     return open({ ...building(b.id.split('/')[0]), key: false }, false);
@@ -2026,6 +2125,7 @@ function layGround() {
   if (tiles() === laid) return;
   laid = tiles();
   for (const source of ['ground', 'under']) map.getSource(source)?.setTiles([laid]);
+  for (const id of GROUNDS) map.getSource(`beside-${id}`).setTiles([besideOf(id)]);
 }
 // Which country it is in is on the list of places, which the page can do without until then.
 const whereItIs = () => snowing() && loadPlaces().catch((e) => console.log(e));

@@ -44,6 +44,20 @@ These fill the gaps in the rules above. They were used to choose the first place
 | Small modern lights on posts and frames, and lightships | No | The list is for lighthouse buildings |
 | Leeds Town Hall, Auchindrain, Newport Transporter Bridge | Not yet | Closed to visitors when checked in December 2026 |
 
+## Writing its description
+
+The `description` is one sentence about the place, shown on its page and in lists. **Keep it to facts.** Friendly and interesting is good, and opinion isn't.
+
+- **Leave out praise**, such as superb, fine, grand, beautiful, dramatic, impressive or "one of the finest". People can judge that for themselves from the photographs.
+- **Say what is interesting instead**: who built it and why, how old or how big it is, what happened there, or what is odd about it.
+- **Look up anything you add**, as for any other fact. If you can't find it, leave it out.
+- **A superlative is fine if it can be checked**, such as the tallest, the oldest or the only one.
+
+| Instead of | Write |
+| --- | --- |
+| Superb castle with eight great towers, built for Edward I between 1283 and 1287. | Castle with eight huge towers, built for Edward I in just four years, between 1283 and 1287. |
+| Spectacular 60-metre waterfall in the hills near Moffat. | Waterfall that drops 60 metres in the hills near Moffat. |
+
 ## Before adding one
 
 Check each of these on the website of whoever runs the place, not from memory:

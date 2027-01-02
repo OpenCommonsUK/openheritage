@@ -66,6 +66,7 @@ OpenSCAD files say which version of our library they use in their first line, `u
 | `scans.glb`, `scan-*.jpg` | [Scans by other people](scans.md), each under its own licence, and the pictures wrapped round them |
 | `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |
 | `map-model.json`, `map-model.bin` | The models again, as small as they go, for the map. The first has the names, what to say about each building and what the numbers mean. The second has [the triangles](#the-maps-own-copy-of-the-models) |
+| `near-model.json`, `near-model.bin` | [A simpler copy](#the-copy-for-places-close-by), in the same form, which the maps of places close by show |
 | `latest.json` | Which folder holds each kind of file. On the public map it also has [a version for each, and a fingerprint of what it was made from](publishing.md) |
 | `landscape/` | The ground, trees, water and paths. Made by [`landscape`](landscape.md) |
 | `photos/` | Small copies of the photographs, made the same way |
@@ -82,6 +83,12 @@ It has no header. `map-model.json` says how many `triangles` and `corners` there
 In every list, all the lowest bytes come first, then all the next. This makes long runs of zeros, which gzip squeezes to almost nothing.
 
 `frames` has five numbers for each feature: its middle in metres from `origin`, how many steps of x, y and z there are in a metre, and how many of the pattern. A corner is kept once for all the triangles in one plane that meet there, and again for each side of a sharp edge.
+
+### The copy for places close by
+
+The map of a place also shows the buildings of other places whose edges are within a kilometre, such as Wellington Arch from Buckingham Palace. It would take too long to send all of them whole, so [pipeline/nearby.py](../pipeline/nearby.py) makes a simpler copy: corners within 40 cm of each other become one, and loose pieces under 70 cm are left out. Former buildings, rooms and scans aren't in it. `near-model.json` also has the place's `name`, `extent`, `frame` and `view`, and the `osm` ids of its buildings, so nothing else has to be read.
+
+[site/public/js/beside.js](../site/public/js/beside.js) chooses which places to show. Nobody has to list them. Where two places have drawn the same building, the one that is open wins, and after that the nearer one. Each place's own ground, rivers and lakes show too, from its `landscape/` folder, cut off where the ground of the one that wins begins. Its trees and its sea don't.
 
 ### Clocks
 

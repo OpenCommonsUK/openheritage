@@ -1080,10 +1080,26 @@ dd {
   background: #fff;
   box-shadow: 0 0 3px #000;
 }
+.lab.under {
+  padding: 15px 8px 8px;
+}
+.lab.under::after {
+  top: 0;
+  bottom: auto;
+}
 .lab.viewpoint {
   display: flex;
   align-items: center;
   gap: 5px;
+}
+/* Another place, which this goes to */
+.lab.near,
+.lab.near:hover {
+  color: #fff;
+  text-decoration: none;
+}
+.lab.near:hover {
+  text-decoration: underline;
 }
 .lab .rays svg {
   width: 18px;
@@ -1118,6 +1134,9 @@ dd {
     0 0 3px #fff,
     0 0 6px #fff,
     0 0 6px #fff;
+}
+.snowy .lab.near {
+  color: #17212b;
 }
 .snowy .lab::after {
   background: #17212b;
