@@ -93,6 +93,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 
 ## Coasts and islands
 
+- **Check for trees on exposed rock in a view from the sea.** At Lundy the survey put conifers on the bare headland behind North Light. Comparing the positions in `trees.npz` with photographs showed which to leave out with [`no_tree`](landscape.md#what-a-place-needs).
 - **Take in whole islands, and the headlands that make the skyline from the beach.** The first area at Sidmouth stopped short of Peak Hill, and a fresh reader saw it at once.
 - **If the shore is missing from the survey, look for a flight at low tide.** The newest heights of St Michael's Mount have water over its causeway. One from 2018 has every rock of it, and [`low_tide`](landscape.md#what-a-place-needs) takes the shore from there.
 - **Try the sea at the height that most photographs show.** At the height the survey found, Canna's harbour was mostly mud. At 1.2 metres it looked right.
