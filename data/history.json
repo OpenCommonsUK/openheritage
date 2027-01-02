@@ -184,6 +184,12 @@
       "pull-393": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}], "tokens": 529071}},
       "pull-394": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}
     },
+    "painshill": {
+      "pull-684": {
+        "title": "Painshill is on the map, with its lake, its Crystal Grotto and all the follies round it.",
+        "built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}
+      }
+    },
     "palace-of-westminster": {"pull-452": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
     "penshaw-monument": {"pull-521": {"built_using": {"agent": "Codex", "models": [{"model": "GPT", "version": "6.3"}]}}},
     "pitmedden-garden": {
